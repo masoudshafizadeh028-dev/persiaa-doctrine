@@ -1,0 +1,9 @@
+# ورودی‌های خام کاربر (منابع اولیه شخصی)
+uploads/
+# محیط‌های اجرا
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*.log
+.tmp/
