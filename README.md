@@ -1,8 +1,10 @@
 # 🏛️ موتور دکترین — منظومه فکری و دکترین راهبردی
 
-> **نسخه ۶.۱.۰** — سامانه تحلیلی چندلایه با معماری پلاگین قابل توسعه
+> **نسخه ۶.۲.۰** — سامانه تحلیلی چندلایه با معماری پلاگین قابل توسعه · کارخانه نرم‌افزاری (تست property + ناوردایی)
 
-[![tests](https://img.shields.io/badge/selftest-51%2F51-brightgreen)]() [![python](https://img.shields.io/badge/python-3.10%2B-blue)]() [![license](https://img.shields.io/badge/license-MIT-lightgrey)]()
+[![tests](https://img.shields.io/badge/selftest-51%2F51-brightgreen)]()
+[![property-tests](https://img.shields.io/badge/tests-79%20pytest%20%2B%20node-green)]()
+[![CI](https://img.shields.io/badge/CI-flake8%20%2B%20pytest%20%2B%20selftest-blue)]() [![python](https://img.shields.io/badge/python-3.10%2B-blue)]() [![license](https://img.shields.io/badge/license-MIT-lightgrey)]()
 
 ## 📦 چه چیزی در این مخزن است؟
 
@@ -14,6 +16,11 @@
 | `doctrine_api.py` | سرویس API — ۵۱ مسیر، دو بک‌اند (FastAPI / stdlib) |
 | `ocr_pipeline.py` | خط لوله OCR فارسی PDF (tesseract fas+eng + لایه متنی NFKC) |
 | `pdf_texts.json` | پایگاه متن استخراج‌شده ۸ سند (۱۱۴ صفحه) |
+| `doctrine_data.json` | داده‌های seed موتور (اسناد/درخت/گراف) — تفکیک داده از کد [v6.2] |
+| `tests/` | تست‌های property (hypothesis) + ناوردایی + تست node — ۷۹+۶ | [v6.2] |
+| `Makefile` | درگاه‌های یک‌فرمانی: `make verify` / `make test` / `make release` | [v6.2] |
+| `COMPLAINTS.md` | گزارش شکایت عامل‌ها + شاخص بدهی ماژول‌ها | [v6.2] |
+| `CHANGELOG.md` | سیر نسخه‌ها و باگ‌ها (B1–B13) | [v6.2] |
 
 ## ✨ قابلیت‌های شاخص
 
@@ -29,6 +36,9 @@
 ## 🚀 شروع سریع
 
 ```bash
+# درگاه کیفیت کامل (خودتست + تست‌ها + داشبورد) — پیشنهادی قبل از هر کامیت
+make verify          # یا: make test / make selftest / make dashboard / make stats
+
 # خودآزمایی (۵۱/۵۱)
 python3 doctrine_engine.py --selftest
 
@@ -57,6 +67,17 @@ curl -X POST localhost:8000/api/wargame \
      -H "Content-Type: application/json" \
      -d '{"action":"play","option":"strait_drill","game":"player-1"}'
 ```
+
+## 🧪 تست و ناوردایی (v6.2)
+
+```bash
+make test            # pytest: باگ‌های تاریخی B1–B13 → property test + ناوردایی I1–I10
+node tests/test_store_js.mjs   # باگ B9 (opaque origin) سمت JS
+```
+
+- هر باگی که روزی رفع شده = یک property test دائمی (`tests/test_bugs_properties.py`)
+- ناوردایی‌های ضمنی (جدول ارسال ≡ spec، جاکارد ∈ [0,1]، ...) صریح تست می‌شوند (`tests/test_invariants.py`)
+- تست فازی I9: هر نوع ارزیابی × payload بازگشتی دلخواه → هیچ exception
 
 ## 🗂️ نقشه ارزیابی‌ها (۵۲ نوع)
 

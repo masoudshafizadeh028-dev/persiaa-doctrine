@@ -1,0 +1,1406 @@
+{
+ "_meta": {
+  "version": "6.2.0",
+  "generated": "2026-06-27",
+  "method": "شکایت‌های تجربه‌شده توسط عامل توسعه‌دهنده (agentic) در همین نشست + آنالیز AST",
+  "total_complaints": 14,
+  "fixed": 12,
+  "open": 1,
+  "partial": 1
+ },
+ "modules_debt": [
+  {
+   "module": "DoctrineEngine",
+   "start_line": 2126,
+   "loc": 1366,
+   "methods": 62,
+   "avg_method_loc": 20.2,
+   "longest_method": 133,
+   "complaint_ids": [
+    "C1",
+    "C3",
+    "C4",
+    "C5",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14"
+   ],
+   "debt_open": 30,
+   "debt_index": 232.3
+  },
+  {
+   "module": "SkillPluginSystem",
+   "start_line": 7579,
+   "loc": 215,
+   "methods": 11,
+   "avg_method_loc": 17.5,
+   "longest_method": 112,
+   "complaint_ids": [
+    "C5",
+    "C6"
+   ],
+   "debt_open": 45,
+   "debt_index": 143.2
+  },
+  {
+   "module": "PoliticalDoctrine",
+   "start_line": 620,
+   "loc": 163,
+   "methods": 6,
+   "avg_method_loc": 23.7,
+   "longest_method": 99,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 80.2
+  },
+  {
+   "module": "ScenarioSimulator",
+   "start_line": 7282,
+   "loc": 126,
+   "methods": 1,
+   "avg_method_loc": 101.0,
+   "longest_method": 101,
+   "complaint_ids": [
+    "C7"
+   ],
+   "debt_open": 0,
+   "debt_index": 77.8
+  },
+  {
+   "module": "ForeignPolicyDoctrine",
+   "start_line": 1593,
+   "loc": 236,
+   "methods": 6,
+   "avg_method_loc": 36.2,
+   "longest_method": 84,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 68.8
+  },
+  {
+   "module": "MissionDossierCompiler",
+   "start_line": 8127,
+   "loc": 109,
+   "methods": 2,
+   "avg_method_loc": 47.0,
+   "longest_method": 92,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 68.5
+  },
+  {
+   "module": "EconomicDoctrine",
+   "start_line": 1082,
+   "loc": 201,
+   "methods": 7,
+   "avg_method_loc": 26.1,
+   "longest_method": 80,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 63.5
+  },
+  {
+   "module": "OntologicalSystem",
+   "start_line": 385,
+   "loc": 115,
+   "methods": 3,
+   "avg_method_loc": 33.0,
+   "longest_method": 85,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 62.2
+  },
+  {
+   "module": "SkillRegistry",
+   "start_line": 4648,
+   "loc": 100,
+   "methods": 6,
+   "avg_method_loc": 15.2,
+   "longest_method": 46,
+   "complaint_ids": [
+    "C5",
+    "C10"
+   ],
+   "debt_open": 30,
+   "debt_index": 54.0
+  },
+  {
+   "module": "EnemyStudiesDoctrine",
+   "start_line": 6972,
+   "loc": 130,
+   "methods": 4,
+   "avg_method_loc": 29.8,
+   "longest_method": 69,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 47.5
+  },
+  {
+   "module": "SpiderDoctrine",
+   "start_line": 5775,
+   "loc": 195,
+   "methods": 5,
+   "avg_method_loc": 35.4,
+   "longest_method": 65,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 47.2
+  },
+  {
+   "module": "DecisionMakingAlgorithm",
+   "start_line": 1856,
+   "loc": 266,
+   "methods": 9,
+   "avg_method_loc": 25.8,
+   "longest_method": 56,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 43.8
+  },
+  {
+   "module": "EpistemologicalSystem",
+   "start_line": 521,
+   "loc": 80,
+   "methods": 2,
+   "avg_method_loc": 34.5,
+   "longest_method": 66,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 41.0
+  },
+  {
+   "module": "DocumentComparator",
+   "start_line": 7415,
+   "loc": 71,
+   "methods": 1,
+   "avg_method_loc": 63.0,
+   "longest_method": 63,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 37.0
+  },
+  {
+   "module": "TransformationRoadmap",
+   "start_line": 4461,
+   "loc": 90,
+   "methods": 5,
+   "avg_method_loc": 16.6,
+   "longest_method": 58,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 35.0
+  },
+  {
+   "module": "IntelSkillChain",
+   "start_line": 6774,
+   "loc": 100,
+   "methods": 5,
+   "avg_method_loc": 17.6,
+   "longest_method": 56,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 33.5
+  },
+  {
+   "module": "StrategicMindMap",
+   "start_line": 4347,
+   "loc": 85,
+   "methods": 7,
+   "avg_method_loc": 10.9,
+   "longest_method": 52,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 29.8
+  },
+  {
+   "module": "NexusArchitecture",
+   "start_line": 5985,
+   "loc": 82,
+   "methods": 3,
+   "avg_method_loc": 23.7,
+   "longest_method": 54,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 29.6
+  },
+  {
+   "module": "CulturalDoctrine",
+   "start_line": 1297,
+   "loc": 166,
+   "methods": 8,
+   "avg_method_loc": 18.5,
+   "longest_method": 47,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 29.3
+  },
+  {
+   "module": "SkillOrchestrator",
+   "start_line": 7109,
+   "loc": 79,
+   "methods": 1,
+   "avg_method_loc": 53.0,
+   "longest_method": 53,
+   "complaint_ids": [
+    "C7"
+   ],
+   "debt_open": 0,
+   "debt_index": 27.4
+  },
+  {
+   "module": "WargameEngine",
+   "start_line": 7910,
+   "loc": 127,
+   "methods": 5,
+   "avg_method_loc": 16.2,
+   "longest_method": 33,
+   "complaint_ids": [
+    "C6"
+   ],
+   "debt_open": 15,
+   "debt_index": 26.9
+  },
+  {
+   "module": "StrategicDesignOS",
+   "start_line": 5527,
+   "loc": 120,
+   "methods": 4,
+   "avg_method_loc": 25.5,
+   "longest_method": 48,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 26.0
+  },
+  {
+   "module": "MultiAgentResearchPipeline",
+   "start_line": 6888,
+   "loc": 69,
+   "methods": 1,
+   "avg_method_loc": 52.0,
+   "longest_method": 52,
+   "complaint_ids": [
+    "C7"
+   ],
+   "debt_open": 0,
+   "debt_index": 25.9
+  },
+  {
+   "module": "IntelMissionBuilder",
+   "start_line": 4920,
+   "loc": 63,
+   "methods": 1,
+   "avg_method_loc": 52.0,
+   "longest_method": 52,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 25.6
+  },
+  {
+   "module": "DigitalAgentTeam",
+   "start_line": 7816,
+   "loc": 87,
+   "methods": 5,
+   "avg_method_loc": 15.0,
+   "longest_method": 47,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 23.9
+  },
+  {
+   "module": "SecurityDoctrine",
+   "start_line": 948,
+   "loc": 119,
+   "methods": 4,
+   "avg_method_loc": 25.0,
+   "longest_method": 45,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 22.9
+  },
+  {
+   "module": "VictoryCriteriaDoctrine",
+   "start_line": 5664,
+   "loc": 94,
+   "methods": 4,
+   "avg_method_loc": 20.2,
+   "longest_method": 46,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 22.7
+  },
+  {
+   "module": "CognitiveDefenseDoctrine",
+   "start_line": 4119,
+   "loc": 90,
+   "methods": 4,
+   "avg_method_loc": 19.8,
+   "longest_method": 46,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 22.5
+  },
+  {
+   "module": "SystemBuildingAlgorithm",
+   "start_line": 5269,
+   "loc": 102,
+   "methods": 5,
+   "avg_method_loc": 18.0,
+   "longest_method": 44,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 21.6
+  },
+  {
+   "module": "NarrativeArchitect",
+   "start_line": 6447,
+   "loc": 86,
+   "methods": 2,
+   "avg_method_loc": 27.0,
+   "longest_method": 46,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 21.3
+  },
+  {
+   "module": "ContentStudio",
+   "start_line": 6555,
+   "loc": 199,
+   "methods": 13,
+   "avg_method_loc": 13.5,
+   "longest_method": 31,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 17.4
+  },
+  {
+   "module": "HybridWarfareDoctrine",
+   "start_line": 3811,
+   "loc": 102,
+   "methods": 6,
+   "avg_method_loc": 15.0,
+   "longest_method": 39,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 17.1
+  },
+  {
+   "module": "SevenDomainsFramework",
+   "start_line": 5151,
+   "loc": 100,
+   "methods": 4,
+   "avg_method_loc": 22.2,
+   "longest_method": 40,
+   "complaint_ids": [
+    "C10"
+   ],
+   "debt_open": 0,
+   "debt_index": 17.0
+  },
+  {
+   "module": "ConflictAnalysisEngine",
+   "start_line": 5396,
+   "loc": 116,
+   "methods": 5,
+   "avg_method_loc": 19.0,
+   "longest_method": 38,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 16.3
+  },
+  {
+   "module": "DemographicDoctrine",
+   "start_line": 787,
+   "loc": 64,
+   "methods": 2,
+   "avg_method_loc": 23.0,
+   "longest_method": 41,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 15.2
+  },
+  {
+   "module": "EpistemicEngine",
+   "start_line": 3580,
+   "loc": 104,
+   "methods": 7,
+   "avg_method_loc": 12.7,
+   "longest_method": 35,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 13.7
+  },
+  {
+   "module": "TheoryFrameworks",
+   "start_line": 8243,
+   "loc": 46,
+   "methods": 2,
+   "avg_method_loc": 21.0,
+   "longest_method": 40,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 13.3
+  },
+  {
+   "module": "DocumentDatabase",
+   "start_line": 253,
+   "loc": 113,
+   "methods": 13,
+   "avg_method_loc": 6.1,
+   "longest_method": 15,
+   "complaint_ids": [
+    "C2",
+    "C8",
+    "C10"
+   ],
+   "debt_open": 0,
+   "debt_index": 12.2
+  },
+  {
+   "module": "PersianNLP",
+   "start_line": 6266,
+   "loc": 174,
+   "methods": 7,
+   "avg_method_loc": 19.7,
+   "longest_method": 29,
+   "complaint_ids": [
+    "C7"
+   ],
+   "debt_open": 0,
+   "debt_index": 12.2
+  },
+  {
+   "module": "SocialDoctrine",
+   "start_line": 1467,
+   "loc": 111,
+   "methods": 5,
+   "avg_method_loc": 18.2,
+   "longest_method": 32,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 10.1
+  },
+  {
+   "module": "CivilizationalClashMatrix",
+   "start_line": 3931,
+   "loc": 81,
+   "methods": 5,
+   "avg_method_loc": 13.8,
+   "longest_method": 33,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 9.6
+  },
+  {
+   "module": "CivilizationPath",
+   "start_line": 4028,
+   "loc": 85,
+   "methods": 6,
+   "avg_method_loc": 12.0,
+   "longest_method": 32,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 9.2
+  },
+  {
+   "module": "DoctrineTreeSystem",
+   "start_line": 6078,
+   "loc": 78,
+   "methods": 10,
+   "avg_method_loc": 6.1,
+   "longest_method": 12,
+   "complaint_ids": [
+    "C2"
+   ],
+   "debt_open": 0,
+   "debt_index": 8.9
+  },
+  {
+   "module": "WargameSessionManager",
+   "start_line": 8044,
+   "loc": 76,
+   "methods": 10,
+   "avg_method_loc": 5.5,
+   "longest_method": 14,
+   "complaint_ids": [
+    "C7",
+    "C8"
+   ],
+   "debt_open": 0,
+   "debt_index": 8.8
+  },
+  {
+   "module": "AIGovernanceDoctrine",
+   "start_line": 4224,
+   "loc": 87,
+   "methods": 4,
+   "avg_method_loc": 18.5,
+   "longest_method": 32,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 8.3
+  },
+  {
+   "module": "DiscourseGraphSystem",
+   "start_line": 6163,
+   "loc": 79,
+   "methods": 8,
+   "avg_method_loc": 8.0,
+   "longest_method": 14,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 8.0
+  },
+  {
+   "module": "PDFKnowledgeBase",
+   "start_line": 7195,
+   "loc": 80,
+   "methods": 7,
+   "avg_method_loc": 9.4,
+   "longest_method": 23,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 7.5
+  },
+  {
+   "module": "AsyncTaskManager",
+   "start_line": 5018,
+   "loc": 41,
+   "methods": 6,
+   "avg_method_loc": 5.5,
+   "longest_method": 7,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 5.0
+  },
+  {
+   "module": "GapAnalysis",
+   "start_line": 4569,
+   "loc": 41,
+   "methods": 5,
+   "avg_method_loc": 6.8,
+   "longest_method": 23,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 4.5
+  },
+  {
+   "module": "MissionQueue",
+   "start_line": 4821,
+   "loc": 38,
+   "methods": 5,
+   "avg_method_loc": 5.8,
+   "longest_method": 11,
+   "complaint_ids": [
+    "C10"
+   ],
+   "debt_open": 0,
+   "debt_index": 4.4
+  },
+  {
+   "module": "DimensionMappings",
+   "start_line": 8291,
+   "loc": 47,
+   "methods": 3,
+   "avg_method_loc": 12.3,
+   "longest_method": 21,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 3.9
+  },
+  {
+   "module": "EventBus",
+   "start_line": 7541,
+   "loc": 36,
+   "methods": 4,
+   "avg_method_loc": 6.0,
+   "longest_method": 17,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 3.8
+  },
+  {
+   "module": "StrategistProtocol",
+   "start_line": 3735,
+   "loc": 52,
+   "methods": 2,
+   "avg_method_loc": 21.0,
+   "longest_method": 26,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 3.6
+  },
+  {
+   "module": "MissionContract",
+   "start_line": 4769,
+   "loc": 50,
+   "methods": 2,
+   "avg_method_loc": 17.0,
+   "longest_method": 19,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 3.5
+  },
+  {
+   "module": "AppIntegrationSpec",
+   "start_line": 5061,
+   "loc": 56,
+   "methods": 1,
+   "avg_method_loc": 8.0,
+   "longest_method": 8,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 3.3
+  },
+  {
+   "module": "SkillPlugin",
+   "start_line": 7495,
+   "loc": 44,
+   "methods": 2,
+   "avg_method_loc": 11.5,
+   "longest_method": 16,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 3.2
+  },
+  {
+   "module": "IdentityDoctrine",
+   "start_line": 856,
+   "loc": 38,
+   "methods": 2,
+   "avg_method_loc": 11.0,
+   "longest_method": 18,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 2.9
+  },
+  {
+   "module": "JudiciaryDoctrine",
+   "start_line": 899,
+   "loc": 33,
+   "methods": 2,
+   "avg_method_loc": 10.5,
+   "longest_method": 17,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 2.6
+  },
+  {
+   "module": "CertaintyLevel",
+   "start_line": 3507,
+   "loc": 24,
+   "methods": 2,
+   "avg_method_loc": 7.0,
+   "longest_method": 7,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 2.2
+  },
+  {
+   "module": "StrategicLens",
+   "start_line": 3691,
+   "loc": 25,
+   "methods": 1,
+   "avg_method_loc": 18.0,
+   "longest_method": 18,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.8
+  },
+  {
+   "module": "MindMapNode",
+   "start_line": 4320,
+   "loc": 25,
+   "methods": 1,
+   "avg_method_loc": 13.0,
+   "longest_method": 13,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.8
+  },
+  {
+   "module": "KnowledgeSource",
+   "start_line": 506,
+   "loc": 13,
+   "methods": 2,
+   "avg_method_loc": 2.0,
+   "longest_method": 2,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.6
+  },
+  {
+   "module": "SkillDefinition",
+   "start_line": 4624,
+   "loc": 22,
+   "methods": 1,
+   "avg_method_loc": 11.0,
+   "longest_method": 11,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.6
+  },
+  {
+   "module": "Document",
+   "start_line": 233,
+   "loc": 18,
+   "methods": 1,
+   "avg_method_loc": 3.0,
+   "longest_method": 3,
+   "complaint_ids": [
+    "C10"
+   ],
+   "debt_open": 0,
+   "debt_index": 1.4
+  },
+  {
+   "module": "KnowledgeClaim",
+   "start_line": 3561,
+   "loc": 17,
+   "methods": 1,
+   "avg_method_loc": 9.0,
+   "longest_method": 9,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.4
+  },
+  {
+   "module": "TransformationPhase",
+   "start_line": 4441,
+   "loc": 18,
+   "methods": 1,
+   "avg_method_loc": 9.0,
+   "longest_method": 9,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.4
+  },
+  {
+   "module": "AsyncTask",
+   "start_line": 4999,
+   "loc": 17,
+   "methods": 1,
+   "avg_method_loc": 8.0,
+   "longest_method": 8,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.4
+  },
+  {
+   "module": "SourceLedgerEntry",
+   "start_line": 3542,
+   "loc": 16,
+   "methods": 1,
+   "avg_method_loc": 8.0,
+   "longest_method": 8,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.3
+  },
+  {
+   "module": "ProblemFraming",
+   "start_line": 3719,
+   "loc": 14,
+   "methods": 1,
+   "avg_method_loc": 7.0,
+   "longest_method": 7,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.2
+  },
+  {
+   "module": "OntologyNode",
+   "start_line": 371,
+   "loc": 12,
+   "methods": 1,
+   "avg_method_loc": 3.0,
+   "longest_method": 3,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.1
+  },
+  {
+   "module": "DigitalAgent",
+   "start_line": 7802,
+   "loc": 12,
+   "methods": 1,
+   "avg_method_loc": 4.0,
+   "longest_method": 4,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 1.1
+  },
+  {
+   "module": "DocumentCategory",
+   "start_line": 202,
+   "loc": 18,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.9
+  },
+  {
+   "module": "GapItem",
+   "start_line": 4559,
+   "loc": 8,
+   "methods": 1,
+   "avg_method_loc": 2.0,
+   "longest_method": 2,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.9
+  },
+  {
+   "module": "DoctrineComponent",
+   "start_line": 80,
+   "loc": 16,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.8
+  },
+  {
+   "module": "IntelModule",
+   "start_line": 4904,
+   "loc": 14,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.7
+  },
+  {
+   "module": "ContentFormat",
+   "start_line": 6541,
+   "loc": 12,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.6
+  },
+  {
+   "module": "Priority",
+   "start_line": 48,
+   "loc": 9,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.5
+  },
+  {
+   "module": "PoliticalPrinciple",
+   "start_line": 608,
+   "loc": 10,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.5
+  },
+  {
+   "module": "DecisionOutput",
+   "start_line": 1844,
+   "loc": 10,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.5
+  },
+  {
+   "module": "IntelSkillSpec",
+   "start_line": 6762,
+   "loc": 10,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.5
+  },
+  {
+   "module": "ResistanceLayer",
+   "start_line": 938,
+   "loc": 8,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.4
+  },
+  {
+   "module": "InternationalRelation",
+   "start_line": 1583,
+   "loc": 8,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.4
+  },
+  {
+   "module": "ClashAxis",
+   "start_line": 3921,
+   "loc": 8,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.4
+  },
+  {
+   "module": "DoctrineDomain",
+   "start_line": 5141,
+   "loc": 8,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.4
+  },
+  {
+   "module": "SystemBuildingStep",
+   "start_line": 5259,
+   "loc": 8,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.4
+  },
+  {
+   "module": "RelationType",
+   "start_line": 64,
+   "loc": 7,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "ThreatLevel",
+   "start_line": 72,
+   "loc": 7,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "EconomicPillar",
+   "start_line": 1073,
+   "loc": 7,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "CivilizationStage",
+   "start_line": 1288,
+   "loc": 7,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "DecisionInput",
+   "start_line": 1834,
+   "loc": 7,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "ClaimType",
+   "start_line": 3533,
+   "loc": 6,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "WarfareDomain",
+   "start_line": 3794,
+   "loc": 6,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "HybridWarfareLayer",
+   "start_line": 3803,
+   "loc": 6,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "PathStage",
+   "start_line": 4020,
+   "loc": 6,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "TaskStatus",
+   "start_line": 4990,
+   "loc": 6,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "ScenarioType",
+   "start_line": 5378,
+   "loc": 7,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "SCAEPhase",
+   "start_line": 5388,
+   "loc": 6,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "VictoryStage",
+   "start_line": 5656,
+   "loc": 6,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "AttributionLevel",
+   "start_line": 5766,
+   "loc": 7,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.3
+  },
+  {
+   "module": "AnalysisLayer",
+   "start_line": 58,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "ImplementationPhase",
+   "start_line": 97,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "DocumentConcept",
+   "start_line": 226,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "Metaprogram",
+   "start_line": 4217,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "SkillStatus",
+   "start_line": 4616,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "ExecutionMode",
+   "start_line": 4755,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "ApprovalLevel",
+   "start_line": 4762,
+   "loc": 4,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "DesignLayer",
+   "start_line": 5520,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "NexusLayer",
+   "start_line": 5978,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "ResearchDepth",
+   "start_line": 6881,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  },
+  {
+   "module": "EnemyAxis",
+   "start_line": 6965,
+   "loc": 5,
+   "methods": 0,
+   "avg_method_loc": 0.0,
+   "longest_method": 0,
+   "complaint_ids": [],
+   "debt_open": 0,
+   "debt_index": 0.2
+  }
+ ],
+ "complaints": [
+  {
+   "id": "C1",
+   "severity": "high",
+   "module": "doctrine_engine.py (سطح ماژول)",
+   "title": "فایل غول‌پیکر: ۱۰,۳۴۹ خط در یک فایل",
+   "complaint": "هیچ ابزار diff/review/move-class با این حجم معنا ندارد؛ هر gedit/vim کند باز می‌کند؛ مرج‌ها فقط conflict می‌شوند.",
+   "evidence": "wc -l پیش از جراحی = 10349؛ بزرگ‌ترین کلاس DoctrineEngine با 1366 خط.",
+   "status": "fixed",
+   "fix": "داده‌ها به doctrine_data.json (97KB) منتقل شد + حذف کد مرده → 8503 خط (−18%)؛ ادامه تفکیک در v6.3 با split به بسته‌ها."
+  },
+  {
+   "id": "C2",
+   "severity": "critical",
+   "module": "DocumentDatabase / DOCTRINE_TREE / DISCOURSE_GRAPH",
+   "title": "داده و کد قاطی: ۱۵ سند + درخت ۱۵۶ گره + گراف ۴۰ گره به‌صورت literal در کد",
+   "complaint": "برای تغییر یک عنوان سند باید کد را ادیت و کامیت کنم؛ grep برای یافتن متن فارسی بین 10k خط کد لازم است؛ diff داده در review کد دفن می‌شود.",
+   "evidence": "~1450 خط literal داده (DOCTRINE_TREE در 6776، DISCOURSE_GRAPH در 7755، لودرهای 351-757).",
+   "status": "fixed",
+   "fix": "استخراج به doctrine_data.json؛ لودرهای _load_documents/_load_patterns/_load_framework/_load_roadmap از _SEED می‌خوانند."
+  },
+  {
+   "id": "C3",
+   "severity": "critical",
+   "module": "DoctrineEngine.evaluate_comprehensive",
+   "title": "زنجیره elif ۵۲ شاخه‌ای: افزودن ارزیابی جدید = ادیت ۳ محل",
+   "complaint": "برای هر ارزیابی جدید باید (۱) elif جدید، (۲) فهرست APP_SPEC، (۳) payload نمونه selftest ادیت شود — و فراموشی هرکدام بی‌صدا fail می‌شود.",
+   "evidence": "dispatch قدیمی: 52 elif متوالی؛ supported_evaluation_types دست‌نویس ۴۰+ خط.",
+   "status": "fixed",
+   "fix": "جدول _EVALUATION_DISPATCH (۴۹ ورودی) + sorted(self._EVALUATION_DISPATCH) در APP_SPEC؛ تست I1/I2 هم‌ارزی جدول↔متد↔spec را قفل می‌کند."
+  },
+  {
+   "id": "C4",
+   "severity": "high",
+   "module": "DoctrineEngine.selftest",
+   "title": "خودتست فهرست spec را به‌عنوان «تست قابل اجرا» مصرف می‌کند",
+   "complaint": "هر رشته راهنما که به supported_evaluation_types اضافه شود، selftest سعی می‌کند آن را اجرا کند و قرمز می‌شود — قرارداد پنهان و شکننده.",
+   "evidence": "types = list(APP_SPEC...supported_evaluation_types) سپس اجرای همه؛ افزودن 'PLUGIN:<skill_id>' به spec نرخ را 51/52 کرد.",
+   "status": "fixed",
+   "fix": "spec فقط انواع واقعی برمی‌گرداند؛ راهنمای PLUGIN فقط در پیام error می‌ماند."
+  },
+  {
+   "id": "C5",
+   "severity": "high",
+   "module": "SkillRegistry vs SkillPluginSystem",
+   "title": "دو رجیستری با نام‌های قابل‌اشتباه: skill_registry ≠ skill_plugins",
+   "complaint": "skill_registry (کاتالوگ توانایی‌های داخلی) و skill_plugins (سیستم پلاگین SKILL.md) — هر دو «رجیستری مهارت» به نظر می‌رسند؛ API هر دو متد register دارند با قرارداد متفاوت (یکی False برمی‌گرداند، دیگری ValueError پرتاب می‌کند).",
+   "evidence": "engine.skill_plugins.register → ValueError برای بومی؛ engine.skill_registry.register → قرارداد دیگر؛ تست B6/B8 اول با آشنمایی نوشته شد.",
+   "status": "open",
+   "fix": "پیشنهاد v6.3: بازنام‌گذاری skill_registry → ability_catalog (یا ادغام)."
+  },
+  {
+   "id": "C6",
+   "severity": "high",
+   "module": "WargameEngine / SkillPluginSystem",
+   "title": "گزینه‌های معتبر از بیرون قابل کشف نیستند",
+   "complaint": "برای صدا زدن play باید OWN_OPTIONS را در سورس خواندم؛ ۳ گزینه غلط حدس زدم و تست کرش کرد. رابط‌ها enum/لیست عمومی ندارند.",
+   "evidence": "OWN_OPTIONS فقط کلاس-داخلی؛ خطای «گزینه نامعتبر» فهرست valid برمی‌گرداند ولی فقط بعد از شکست.",
+   "status": "partial",
+   "fix": "خطای گزینه نامعتبر اکنون valid را برمی‌گرداند (قبلاً بود)؛ WARGAME state باید options را هم بدهد — backlog."
+  },
+  {
+   "id": "C7",
+   "severity": "critical",
+   "module": "6 فراخوانی پراکنده (query/request/text/name)",
+   "title": "کلاس باگ `(x or \"\").strip()`: ورودی غیررشته‌ای → کرش",
+   "complaint": "الگوی مشابه در ۶ محل: هرجا فراخواننده int/None/لیست بفرستد AttributeError می‌گیریم. باگ‌های B11+B13 همین‌جا ریشه داشتند.",
+   "evidence": "grep '(or \"\").strip()' → lines 6103, 7125, 7229, 7750, 7841, 8063 (پیش از رفع).",
+   "status": "fixed",
+   "fix": "کوکرک _s(value, fallback) امن؛ همه ۶ محل جایگزین شدند؛ تست B2 property رد می‌کند اگر برگردند."
+  },
+  {
+   "id": "C8",
+   "severity": "medium",
+   "module": "DocumentDatabase.get_document / WargameSessionManager._get",
+   "title": "کلیدهای غیرقابل‌هش/غیررشته‌ای → TypeError خام",
+   "complaint": "doc_id=[0] یا game=[0] مستقیم کرش می‌کند؛ مرزهای عمومی ورودی فیلتر نشده‌اند (B12).",
+   "evidence": "TypeError: unhashable type: 'list' در ۲ نقطه.",
+   "status": "fixed",
+   "fix": "isinstance(str) در get_document و _get؛ تست B2 پوشش می‌دهد."
+  },
+  {
+   "id": "C9",
+   "severity": "medium",
+   "module": "ClashMatrix.evaluate_alignment",
+   "title": "کلید غیرعددی positions → ValueError خام (باگ B3 ناقص رفع شده بود)",
+   "complaint": "رفع قبلی فقط نوع-level-بالا را گرفته بود؛ dict با کلید '' هنوز کرش می‌کرد. اولین نمونه نقضِ تست property جدید!",
+   "evidence": "int('') → ValueError در line 3963؛ hypothesis در ۶۰ نمونه پیدا کردش.",
+   "status": "fixed",
+   "fix": "try/except (TypeError, ValueError) → skip کلید خراب؛ تست B3 قفل کرده."
+  },
+  {
+   "id": "C10",
+   "severity": "high",
+   "module": "کل مخزن",
+   "title": "۱۸ متد مرده + ۱ enum مرده + ۱ تابع دمو ۱۶۰ خطی nobody-call",
+   "complaint": "get_layer/approve/reject/add_skill/... هیچ مرجعی ندارند؛ «API عمومی» خیالی‌اند و هزینه فهم/نگهداری واقعی.",
+   "evidence": "آنالیز AST: تعریف بدون هیچ مرجع در engine/api/build_app (18 متد، StrategicPattern، create_sample_assessment).",
+   "status": "fixed",
+   "fix": "حذف با گواهی selftest 51/51 پس از هر مرحله."
+  },
+  {
+   "id": "C11",
+   "severity": "high",
+   "module": "DoctrineEngine.export_as_json / get_strategic_map",
+   "title": "۳۰ خط export تکراری در دو متد",
+   "complaint": "هر زیرسیستم جدید باید در «دو» محل به فهرست اضافه شود؛ فراموشی = خروجی ناقص بی‌هشدار.",
+   "evidence": "diff دو متد: بلوک to_dict مشترک ~30 خط.",
+   "status": "fixed",
+   "fix": "منبع واحد _full_export()؛ هر دو متد از آن می‌خوانند."
+  },
+  {
+   "id": "C12",
+   "severity": "critical",
+   "module": ".github/workflows/python-package.yml",
+   "title": "CI از روز اول قرمز: pytest exit 5 (no tests)",
+   "complaint": "badge قرمز دائم = عادت خراب؛ هیچ‌کس سیگنال CI را جدی نمی‌گیرد وقتی همیشه fail است.",
+   "evidence": "سه نسخه پایتون، هر سه exit 5؛ CodeQL Setup هم failure.",
+   "status": "fixed",
+   "fix": "اکنون ۷۹ تست واقعی + گام hypothesis + selftest؛ سبز دائم (target)."
+  },
+  {
+   "id": "C13",
+   "severity": "low",
+   "module": "سطح ماژول",
+   "title": "بنرهای تزئینی ═══ ۵۰ کاراکتری: ~۳۰۰ خط نویز",
+   "complaint": "grep نتایج کثیف می‌دهد؛ خطوط واقعی کد را در diff پر می‌کند.",
+   "evidence": "regex شمارش قبل/بعد: 8699→... پس از فشرده‌سازی به تک‌خط.",
+   "status": "fixed",
+   "fix": "فشرده‌سازی به کامنت تک‌خطی."
+  },
+  {
+   "id": "C14",
+   "severity": "medium",
+   "module": "historyچهسته docstring فایل (V1..V6.1)",
+   "title": "سیر ۱۵۰ خطی نسخه‌ها در سربرگ فایل",
+   "complaint": "هر خواننده باید برای یافتن «این فایل چیست» ۱۵۰ خط تاریخ رد کند.",
+   "evidence": "docstring قدیمی 150+ خط.",
+   "status": "fixed",
+   "fix": "docstring ۱۵ خطی معماری + CHANGELOG.md به‌عنوان منبع تاریخ."
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+# Changelog — منظومه فکری و دکترین راهبردی
+
+تمام تغییرات قابل‌اکتشاف این پروژه در این فایل مستند می‌شود.
+نسخه‌ها از [SemVer](https://semver.org) پیروی می‌کنند و تاریخ به تقویم میلادی است.
+
+## [6.2.0] — 2026-06-27 — «Software Factory»
+
+اعمال ۵ اصل کارخانه نرم‌افزار. خلاصه در یک نگاه:
+
+| اصل | نتیجه |
+|---|---|
+| Make agents complain | [`COMPLAINTS.md`](COMPLAINTS.md) + `complaints.json` — ۱۴ شکایت واقعی با شاخص بدهی ماژول‌ها |
+| Automate yourself out | [`Makefile`](Makefile) — verify/test/release یک‌فرمانی |
+| Delete half the codebase | ۱۰,۳۴۹ → ۸,۵۰۳ خط موتور (−۱۸٪) + ۹۷KB داده از کد جدا؛ رفتار بی‌تغییر (selftest 51/51) |
+| Bug → property test | ۹ باگ تاریخی + ۴ باگ تازه → ۷۹ تست hypothesis/pytest + تست node |
+| Invariant proof | ۱۰ ناوردایی صریح (I1–I10) + فازی؛ ۴ نمونه نقض پیدا و رفع شد |
+
+### تبدیل ساختار (رفع شکایت‌های C1–C4, C7–C14)
+- **تفکیک داده از کد:** `doctrine_data.json` (۱۵ سند، ۳ الگو، درخت ۱۵۶ گره، گراف ۴۰ گره، چارچوب، نقشه راه). موتور بدون آن بالا نمی‌آید.
+- **جدول ارسال:** `_EVALUATION_DISPATCH` جایگزین زنجیره elif ۵۲شاخه‌ای؛ افزودن ارزیابی جدید = یک خط.
+- **دی‌داپ:** `_full_export()` منبع واحد `export_as_json`/`get_strategic_map`.
+- **حذف کد مرده:** ۱۸ متد بی‌مرجع + enum `StrategicPattern` + `create_sample_assessment` (~۱۶۰ خط) + ~۳۰۰ خط بنر تزئینی + docstring سربرگ ۱۵۰ خطی.
+- **کوکرک امن `_s()`:** رفع کلاس باگ `(x or "").strip()` در ۶ محل.
+
+### باگ‌ها — تاریخی (B1–B9) و تازه‌یافته توسط تست property (B10–B13)
+هر باگ یک تست property دارد (`tests/test_bugs_properties.py`):
+
+- **B1** پارس enum با ورودی خراب/فارسی — `parse_threat_level` و خواهران.
+- **B2** خروجی‌های غیرقابل سریال‌سازی (TypeError) — اکنون: هر خروجیِ هر نوعِ ارزیابی با هر payload → JSON-serializable.
+- **B3** positions غیرdict در CLASH/DOMAINS → خطای ساخت‌یافته.
+- **B4** فاز غیرعددی TRANSFORM_ROADMAP → بدون کرش.
+- **B5** ورگیمینگ: امتیازها ∈ [0,100]، log=2×turn، پایان فقط طبق قاعده آستانه.
+- **B6** اعتبارسنجی id پلاگین: `^[a-z0-9][a-z0-9_-]{1,39}$` + بومی‌ها بدون force رد.
+- **B7** ورودی SIMULATE clamp به [0,1].
+- **B8** درون‌ریزی مهارت تکراری → جایگزینی نه رکورد تکراری.
+- **B9** store در opaque origin (JS) — تست مستقل node (`tests/test_store_js.mjs`).
+- **B10** 🆕 `ClashMatrix.evaluate_alignment` با کلید غیرعددی positions → `ValueError` خام (نمونه نقض hypothesis: `{'': None}`).
+- **B11** 🆕 `MissionDossierCompiler.compile` با `request` غیررشته‌ای → `AttributeError`.
+- **B12** 🆕 `get_document`/`_get` با کلید غیرقابل‌هش → `TypeError` خام.
+- **B13** 🆕 کلاس باگ `(x or "").strip()` — ریشه مشترک B11؛ کوکرک `_s()`.
+
+### ناوردایی‌های اثبات‌شده (I1–I10) — `tests/test_invariants.py`
+1. هر مقدار `_EVALUATION_DISPATCH` متد واقعی است (پیمایش کامل).
+2. `APP_SPEC.supported_evaluation_types` ≡ کلیدهای جدول ارسال.
+3. selftest همیشه ۱۰۰٪.
+4. نوع ناشناخته → خطای ساخت‌یافته + فهرست مجاز.
+5. `PLUGIN:<هرچی>` → یا اجرا یا «یافت نشد».
+6. payload غیرdict → بسته‌بندی، نه کرش.
+7. صحت داده seed: ۱۵ سند/۱۵۶ گره/۴۰ گره.
+8. جاکارد ∈ [0,1] برای هر جفت سند.
+9. فازی: هر نوع × payload بازگشتی → dict بدون exception.
+10. smoke پارامتری همه انواع.
+
+### CI
+- workflow به‌روز شد: نصب hypothesis + pytest + گام selftest (قبلاً exit 5 «no tests»).
+
+### شکسته‌ها (Breaking)
+- `doctrine_data.json` باید کنار `doctrine_engine.py` باشد (مخزن/پیاده‌سازی: هر دو فایل با هم).
+- متدهای حذف‌شده بی‌مرجع (C10) «API عمومی» محسوب نمی‌شوند — اگر کسی استفاده می‌کرد، issue بزند.
+
+## [6.1.0] — 2026 (قبل)
+نشست‌های موازی ورگیمینگ + کامپایلر دوسیه + تیم عامل + رفع باگ‌های B1–B9.
+
+## [6.0.0] — 2026 (قبل)
+سیستم پلاگین مهارت (SKILL.md) + تیم عامل + تئوری/رویدادها.
+
+## [5.x] — 2026 (قبل)
+NLP فارسی، استودیوی محتوا، قیف روایی، مهارت‌زنجیره، خط لوله، دشمن‌شناسی، PDFKB، SIMULATE/COMPARE.
+
+## [3–4] — 2026 (قبل)
+۷ دامنه، SYSBUILD، SCAE، DESIGN، VICTORY، SPIDER، ATTRIBUTION، NEXUS، درخت دکترین، گراف گفتمان.
+
+## [2] — 2026 (قبل)
+سیستم اسناد + پایگاه داده اسناد.
+
+## [1] — 2026 (قبل)
+هسته: POLICY/THREAT/ECONOMIC/CIVILIZATION/FOREIGN_POLICY/SOCIAL/DECISION.

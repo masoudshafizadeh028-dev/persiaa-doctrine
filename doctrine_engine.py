@@ -1,106 +1,49 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-╔══════════════════════════════════════════════════════════════════════════════╗
-║                                                                              ║
-║         منظومه فکری و دکترین راهبردی رهبر جمهوری اسلامی ایران              ║
-║         IDEOLOGICAL SYSTEM & STRATEGIC DOCTRINE OF IRAN'S SUPREME LEADER     ║
-║                                                                              ║
-║         نسخه: 3.0.0 - تلفیق نقشه ذهنی تمدنی + اتاق فرمان + پروتکل استراتژیست║
-║         تاریخ: ۱۴۰۵/۰۶/۰۹                                                    ║
-║                                                                              ║
-╚══════════════════════════════════════════════════════════════════════════════╝
+"""منظومه فکری و دکترین راهبردی — موتور تحلیل جامع (نسخه ۶.۲.۰)
 
-نسخه ۲.۰ شامل:
-    ✔ تلفیق ۱۳ سند رهبری (doc-001 تا doc-013)
-    ✔ الگوهای راهبردی (pattern-001 تا pattern-003)
-    ✔ چارچوب تحلیل سه‌لایه (زیرین/روبنایی/کلان)
-    ✔ نقشه راه اجرایی سه‌فازی
-    ✔ دکترین‌های جمعیتی، هویتی و قضایی
+معماری:
+    - داده‌های seed در doctrine_data.json (تفکیک داده از کد)
+    - جدول ارسال _EVALUATION_DISPATCH برای افزودن ارزیابی جدید
+    - سیستم پلاگین مهارت + تیم عامل + ورگیمینگ نشستی + کامپایلر دوسیه
 
-نسخه ۳.۰ شامل (توسعه با ۵ فایل ورودی جدید):
-    ✔ سیستم اطمینان معرفتی [F]/[I]/[H]/[M] + دفتر منبع (Source Ledger)
-        منبع: civilizational_mind_map_strategic_roadmap.html
-    ✔ پروتکل استراتژیست چندرشته‌ای + تحلیل سه‌لایه (تمدنی/ساختاری/رفتاری)
-        منبع: system prompt استراتژیست چند مهارته. skill.md
-    ✔ دکترین جنگ ترکیبی ۴لایه (سخت/نیمه‌سخت/نرم/هوشمند) + ۸ پرسش تحلیلی
-    ✔ ماتریس ۱۰ محوری تقابل گفتمانی
-    ✔ الگوی ۵ مرحله‌ای تمدن‌سازی + ۷ سرفصل گام دوم
-    ✔ پدافند شناختی (Deepfake / AI Propaganda) + پروتکل Shadow Audit
-    ✔ حاکمیت الگوریتمیک تمدنی (PerShiA) + فرابرنامه‌ها
-    ✔ نقشه ذهنی یکپارچه (m1 تا m8) با شکاف و ریسک هر گره
-    ✔ نقشه راه تحول ۵ فازی با نقطه شکست هر فاز
-    ✔ عارضه‌یابی شکاف‌ها (۴ خلأ سند اولیه)
-    ✔ کاتالوگ توانایی‌ها (۱۵ مهارت) + قرارداد مأموریت + صف تأیید
-    ✔ سوپرایجنت اطلاعاتی (۱۲ ماژول) با پادمان‌های اجرایی
-    ✔ مدل وظیفه ناهمگام + مشخصات API برنامه
-        منبع: agent-command-center (1)/(2).html و index.html
+اجرای سریع:
+    python3 doctrine_engine.py --selftest    # خودآزمایی ۵۱ ارزیابی
+    python3 doctrine_engine.py --simulate threat_level=0.8
+    python3 doctrine_engine.py               # دمو
 
-نسخه ۵.۰ شامل (توسعه با بسته سوم - استودیوی محتوا و روایت):
-    ✔ موتور NLP فارسی: نرمال‌سازی، توکن‌سازی، ایست‌واژه، کلمات کلیدی TF، عبارات
-      + تکمیل full_text هر ۱۵ سند (اجرای step2/step3 از upgrade_guide)
-    ✔ استودیوی تولید محتوا: ۱۰ قالب (مقاله، ارائه، پادکست دومجری، اسکریپت
-      یوتیوب، متن گویندگی TTS، توییت/پوستر، کاروسل ۷+۱، اینفوگرافیک،
-      خلاصه تصمیم‌یار، بازخورد تیم قرمز)
-    ✔ معمار روایت: قیف ۷ لایه + DNA پیام + ۵ قلاب رسانه‌ای + درخت تکثیر محتوا
-    ✔ زنجیره ۱۰ مهارت اطلاعاتی (بسط پرس‌وجو تا خلاصه تصمیم‌یار)
-    ✔ پژوهش چندعاملی ۵ فازی (PM Planner → پژوهش → سنتز → بازبینی → گزارش)
-    ✔ دشمن‌شناسی «هندسه نبرد»: ۹ محور + گروه‌های هدف + خط امام
-    ✔ کارخانه ارکستراسیون مهارت: درخواست مبهم → گردش‌کار مهارت‌ها
-    ✔ ارزیابی‌های جدید: NLP / CONTENT / NARRATIVE / SKILLCHAIN /
-      PIPELINE / ENEMY / ORCHESTRATE
-
-نسخه ۴.۰ شامل (توسعه با بسته دوم فایل‌های ورودی - ۱۱ منبع):
-    ✔ درخت جامع منظومه فکری: ۱۵۶ گره، ۱۲ رکن، ۴ سطح عمق
-        منبع: منظومه فکری رهبری در حال ارتقا.html
-    ✔ گراف گفتمانی کلان PerShiaA: ۴۰ گره، ۷ دسته، ۶۲ پیوند
-        منبع: a530013e8460441ca9afd86d5f42a1df.html
-    ✔ ساحت‌های هفت‌گانه منظومه فکری تمدن‌ساز
-    ✔ الگوریتم ۶ مرحله‌ای نظام‌سازی تمدنی (از گفتمان تا اجرا)
-        منبع: تحلیل_جامع_استراتژیک_فرامتن (1).md
-    ✔ موتور تحلیل تعارض SCAE (۱۰ فاز + فرمول‌های Reality/Future)
-        منبع: Strategic_Conflict_Analysis_Engine-3.md
-    ✔ سیستم‌عامل طراحی راهبرد SCAE 3.1 (۶ لایه، تیم قرمز/آبی)
-        منبع: تبدیل آگاهی راهبردی به طراحی راهبرد.md
-    ✔ دکترین عنکبوت: زنجیره تشدید ۷ مرحله‌ای + ۵ سطح انتساب
-        + داشبورد هشدار زودهنگام ۸ شاخصه + پادزهر سپر/سنجه/پاسخ
-        منبع: دکترین_عنکبوت_بازنویسی_تحلیلی.md
-    ✔ دکترین پایان جنگ و شاخصه‌های فتح (۴ مرحله فتح مبین)
-        منبع: پایان جنگ و شاخصه‌های فتح براساس قرآن کریم.pdf
-    ✔ معماری PerShiaA Nexus (۴ لایه + شبکه اتوماسیون + نقشه راه)
-        منبع: خلاصه اجرایی.pdf + AGENTS.md
-    ✔ دو سند جدید: doc-014 (انتصابات فرماندهان) + doc-015 (هفته وحدت)
-        منبع: content_28823_[Leader.ir].pdf و پیام هفته وحدت.md
-
-اصلاح‌های نسخه ۳ (باگ‌های V2):
-    ✔ افزودن HIGH/MEDIUM به Priority
-    ✔ اصلاح add_child هستی‌شناسی (حذف خودوالدی TAWHID)
-    ✔ افزودن EconomicDoctrine.evaluate_economic_policy
-    ✔ افزودن ForeignPolicyDoctrine.evaluate_foreign_policy
-    ✔ افزودن DoctrineEngine.evaluate_roadmap عمومی
-    ✔ توابع تبدیل enum (parse_threat_level / parse_doctrine_component / ...)
-    ✔ سازگاری ورودی‌های انگلیسی (HIGH/CRITICAL/SECURITY/phase1/...)
-
-نکته روش‌شناختی:
-    محتوای گره‌ها/فازهای برگرفته از فایل‌های ورودی، به‌عنوان «داده تحلیلی ورودی»
-    با همان برچسب اطمینان سند مبنا ([F]/[I]/[H]/[M]) ذخیره شده است.
+سیر نسخه‌ها: CHANGELOG.md
 """
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # IMPORTS & DEPENDENCIES
-# ═══════════════════════════════════════════════════════════════════════════════
+
+import json
+import os as _os
 
 from enum import Enum
 from typing import Dict, List, Optional, Tuple, Any, Callable, Union, Set
+
+
+def _load_seed_data() -> Dict[str, Any]:
+    """[V6.2] بارگذاری داده‌های seed از doctrine_data.json (تفکیک داده از کد)"""
+    path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "doctrine_data.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(
+            f"فایل داده doctrine_data.json کنار doctrine_engine.py لازم است ({exc})"
+        ) from exc
+
+
+_SEED = _load_seed_data()
 from dataclasses import dataclass, field
 from abc import ABC, abstractmethod
 import json
 from datetime import datetime
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # CORE DATA STRUCTURES & ENUMS
-# ═══════════════════════════════════════════════════════════════════════════════
 
 class Priority(Enum):
     """سطوح اولویت در سیستم"""
@@ -158,9 +101,7 @@ class ImplementationPhase(Enum):
     PHASE3_CIVILIZATION = "تمدن‌سازی"         # ۱۰ ساله
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # [V3] ENUM PARSING HELPERS - توابع کمکی تبدیل ورودی به enum
-# ═══════════════════════════════════════════════════════════════════════════════
 
 def _enum_lookup(enum_cls, value, default=None):
     """تبدیل ورودی (enum / name / value فارسی یا انگلیسی / کلیدهای مستعار) به عضو enum"""
@@ -206,6 +147,19 @@ def _enum_lookup(enum_cls, value, default=None):
     return default
 
 
+
+
+def _s(value, fallback: str = "") -> str:
+    """[V6.2 B13] تبدیل امن هر ورودی به رشته — کوکرک کلاس باگ `(x or "").strip()`"""
+    if value is None:
+        return fallback
+    if isinstance(value, str):
+        return value.strip() or fallback
+    if isinstance(value, (int, float, bool)):
+        return str(value)
+    return fallback
+
+
 def parse_threat_level(value, default=ThreatLevel.MEDIUM) -> ThreatLevel:
     """[V3] تبدیل ورودی به ThreatLevel - تحمل HIGH/بالا/CRITICAL/بحرانی و..."""
     return _enum_lookup(ThreatLevel, value, default)
@@ -229,11 +183,6 @@ def parse_implementation_phase(value, default=ImplementationPhase.PHASE1_STABILI
     return _enum_lookup(ImplementationPhase, value, default)
 
 
-def parse_priority(value, default=Priority.STRATEGIC) -> Priority:
-    """[V3] تبدیل ورودی به Priority"""
-    return _enum_lookup(Priority, value, default)
-
-
 def serialize(obj: Any) -> Any:
     """[V3] تبدیل بازگشتی داده‌کلاس/enum به ساختار JSON-پذیر"""
     
@@ -248,9 +197,7 @@ def serialize(obj: Any) -> Any:
     return obj
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # NEW ENUMS FOR V2 - الگوهای راهبردی و اسناد
-# ═══════════════════════════════════════════════════════════════════════════════
 
 class DocumentCategory(Enum):
     """دسته‌بندی اسناد"""
@@ -271,16 +218,9 @@ class DocumentCategory(Enum):
     DEFENSE_COMMAND = "فرماندهی-دفاعی"        # doc-014
     RELIGIOUS_UNITY = "مذهبی-وحدت"            # doc-015
 
-class StrategicPattern(Enum):
-    """الگوهای راهبردی"""
-    NATIONAL_UNITY = "الگوی وحدت ملی"
-    RESISTANCE_ECONOMY = "الگوی اقتصاد مقاومتی"
-    CIVILIZATION_BUILDING = "الگوی تمدن‌سازی نوین اسلامی"
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # DOCUMENT SYSTEM - سیستم مدیریت اسناد (جدید در V2)
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class DocumentConcept:
@@ -304,18 +244,10 @@ class Document:
     key_quotes: List[str] = field(default_factory=list)
     full_text: str = ""
 
-    def get_layer_concepts(self, layer: AnalysisLayer) -> List[str]:
-        """دریافت مفاهیم یک لایه"""
-        layer_name = layer.value
-        return self.analysis_layers.get(layer_name, [])
 
     def get_core_concepts(self, min_weight: float = 8.0) -> List[DocumentConcept]:
         """دریافت مفاهیم کلیدی"""
         return [c for c in self.concepts if c.weight >= min_weight]
-
-    def get_document_network(self) -> Dict[str, List[str]]:
-        """شبکه ارتباطی سند"""
-        return self.links
 
 
 class DocumentDatabase:
@@ -349,432 +281,51 @@ class DocumentDatabase:
         self._load_roadmap()
     
     def _load_documents(self) -> None:
-        """بارگذاری ۱۳ سند"""
+        """[V6.2] بارگذاری اسناد از doctrine_data.json"""
         
-        # doc-001: پیام اولین رهبری
-        self.documents["doc-001"] = Document(
-            id="doc-001",
-            title="اولین پیام حضرت آیت‌الله سیدمجتبی حسینی خامنه‌ای",
-            category=DocumentCategory.POLITICAL_LEADERSHIP,
-            themes=["ولایت", "گام دوم انقلاب", "تمدن‌سازی"],
-            concepts=[
-                DocumentConcept("استمرار راه", 10.0, 5),
-                DocumentConcept("تداوم انقلاب", 9.0, 4),
-                DocumentConcept("تمدن نوین", 10.0, 3)
-            ],
-            analysis_layers={
-                "زیرین": ["تداوم ولایت", "پیوند نسل‌ها", "هویت راهبردی"],
-                "روبنایی": ["مدیریت راهبردی", "هدایت تمدنی", "ثبات سیاسی"]
-            },
-            links={"internal": ["doc-005", "doc-009"], "external": []},
-            strategic_weight=10.0,
-            summary="این پیام بر استمرار خط راهبردی انقلاب و پیوند میان نسل‌های انقلاب تأکید دارد."
-        )
-        
-        # doc-002: زبان فارسی
-        self.documents["doc-002"] = Document(
-            id="doc-002",
-            title="پیام رهبر انقلاب به مناسبت روز پاسداشت زبان فارسی",
-            category=DocumentCategory.CULTURAL_IDENTITY,
-            themes=["زبان فارسی", "هویت ملی", "فردوسی"],
-            concepts=[
-                DocumentConcept("زبان به عنوان هویت", 9.0, 6),
-                DocumentConcept("شاهنامه", 8.0, 4),
-                DocumentConcept("پاسداشت زبان", 7.0, 3)
-            ],
-            analysis_layers={
-                "زیرین": ["زیربنای هویتی", "انتقال ارزش‌ها", "پیوند تاریخی"],
-                "روبنایی": ["سیاست‌های فرهنگی", "دیپلماسی فرهنگی", "نفوذ زبانی"]
-            },
-            links={"internal": ["doc-007"], "external": []},
-            strategic_weight=9.0,
-            summary="زبان فارسی به عنوان حامل تمدن و هویت ایرانی-اسلامی معرفی شده است."
-        )
-        
-        # doc-003: شهادت رئیسی
-        self.documents["doc-003"] = Document(
-            id="doc-003",
-            title="پیام دومین سالگرد شهادت شهید رئیسی",
-            category=DocumentCategory.POLITICAL_SOCIAL,
-            themes=["شهادت", "خدمت", "ایثار"],
-            concepts=[
-                DocumentConcept("شهید رئیسی", 9.0, 7),
-                DocumentConcept("شهدای خدمت", 8.0, 5),
-                DocumentConcept("تداوم راه شهدا", 9.0, 4)
-            ],
-            analysis_layers={
-                "زیرین": ["فرهنگ ایثار", "اخلاق خدمت", "معنویت مدیریتی"],
-                "روبنایی": ["مدیریت جهادی", "عدالت‌محوری", "کارآمدی نظام"]
-            },
-            links={"internal": ["doc-005", "doc-010"], "external": []},
-            strategic_weight=9.0,
-            summary="شهید رئیسی به عنوان الگوی خدمت و عدالت‌محوری معرفی شده است."
-        )
-        
-        # doc-004: سیاست جمعیتی
-        self.documents["doc-004"] = Document(
-            id="doc-004",
-            title="پاسخ به فعالان مردمی حوزه جمعیت",
-            category=DocumentCategory.SOCIAL_DEMOGRAPHIC,
-            themes=["جمعیت", "خانواده", "جوانان"],
-            concepts=[
-                DocumentConcept("سیاست جمعیتی", 10.0, 8),
-                DocumentConcept("توسعه انسانی", 9.0, 5),
-                DocumentConcept("آینده‌نگری", 8.0, 4)
-            ],
-            analysis_layers={
-                "زیرین": ["زیربنای انسانی", "سرمایه انسانی", "پویایی جمعیتی"],
-                "روبنایی": ["سیاست‌گذاری اجتماعی", "حمایت از خانواده", "تسهیل ازدواج"]
-            },
-            links={"internal": ["doc-001", "doc-012"], "external": []},
-            strategic_weight=10.0,
-            summary="جمعیت به عنوان ثروت ملی و ظرفیت تمدن‌ساز معرفی شده است."
-        )
-        
-        # doc-005: جنگ تحمیلی سوم
-        self.documents["doc-005"] = Document(
-            id="doc-005",
-            title="پیام چهلمین روز شهادت و جنگ تحمیلی سوم",
-            category=DocumentCategory.MILITARY_SECURITY,
-            themes=["دفاع مقدس", "جنگ تحمیلی", "امنیت ملی"],
-            concepts=[
-                DocumentConcept("شهید قائد", 9.0, 6),
-                DocumentConcept("جنگ تحمیلی سوم", 8.0, 4),
-                DocumentConcept("بازدارندگی", 10.0, 7)
-            ],
-            analysis_layers={
-                "زیرین": ["فرهنگ دفاعی", "عزت ملی", "هوشیاری"],
-                "روبنایی": ["توان بازدارندگی", "امنیت پایدار", "اقتدار دفاعی"]
-            },
-            links={"internal": ["doc-001", "doc-013"], "external": []},
-            strategic_weight=10.0,
-            summary="امنیت ملی و بازدارندگی به عنوان بستر تمدن‌سازی معرفی شده است."
-        )
-        
-        # doc-006: حج
-        self.documents["doc-006"] = Document(
-            id="doc-006",
-            title="پیام به حجاج بیت‌الله الحرام",
-            category=DocumentCategory.RELIGIOUS_INTERNATIONAL,
-            themes=["حج", "وحدت اسلامی", "دیپلماسی حج"],
-            concepts=[
-                DocumentConcept("حج ابراهیمی", 8.0, 5),
-                DocumentConcept("وحدت مسلمانان", 9.0, 6),
-                DocumentConcept("سیاست خارجی", 8.0, 4)
-            ],
-            analysis_layers={
-                "زیرین": ["وحدت امت اسلامی", "هویت دینی", "پیوند امت"],
-                "روبنایی": ["دیپلماسی حج", "نفوذ منطقه‌ای", "قدرت نرم"]
-            },
-            links={"internal": ["doc-002", "doc-007"], "external": []},
-            strategic_weight=8.0,
-            summary="حج به عنوان ظرفیت وحدت‌بخشی و دیپلماسی عمومی معرفی شده است."
-        )
-        
-        # doc-007: خلیج فارس
-        self.documents["doc-007"] = Document(
-            id="doc-007",
-            title="پیام روز ملی خلیج فارس",
-            category=DocumentCategory.POLITICAL_GEOGRAPHIC,
-            themes=["خلیج فارس", "تمامیت ارضی", "هویت ملی"],
-            concepts=[
-                DocumentConcept("نام خلیج فارس", 9.0, 7),
-                DocumentConcept("حاکمیت ملی", 10.0, 6),
-                DocumentConcept("جغرافیای سیاسی", 8.0, 4)
-            ],
-            analysis_layers={
-                "زیرین": ["هویت سرزمینی", "تاریخ ملی", "غیرت ملی"],
-                "روبنایی": ["سیاست خارجی", "دیپلماسی منطقه‌ای", "حفظ تمامیت ارضی"]
-            },
-            links={"internal": ["doc-002", "doc-006"], "external": []},
-            strategic_weight=9.0,
-            summary="خلیج فارس به عنوان نماد حاکمیت ملی و هویت جغرافیایی معرفی شده است."
-        )
-        
-        # doc-008: مجلس
-        self.documents["doc-008"] = Document(
-            id="doc-008",
-            title="پیام به مناسبت افتتاح مجلس و آغاز مجلس دوازدهم",
-            category=DocumentCategory.POLITICAL_LEGISLATIVE,
-            themes=["مجلس", "قانون‌گذاری", "مردم‌سالاری"],
-            concepts=[
-                DocumentConcept("نقش مجلس", 8.0, 5),
-                DocumentConcept("قانون‌گذاری اسلامی", 9.0, 4),
-                DocumentConcept("نظارت", 7.0, 3)
-            ],
-            analysis_layers={
-                "زیرین": ["مردم‌سالاری دینی", "مشارکت سیاسی", "نقش مردم"],
-                "روبنایی": ["کارآمدی نهادهای قانونی", "تقنین اسلامی", "نظارت مجلس"]
-            },
-            links={"internal": ["doc-010"], "external": []},
-            strategic_weight=8.0,
-            summary="مجلس به عنوان نهاد قانون‌گذاری و پیوند میان مردم و حاکمیت معرفی شده است."
-        )
-        
-        # doc-009: غدیر
-        self.documents["doc-009"] = Document(
-            id="doc-009",
-            title="پیام عید غدیر و سالگرد ارتحال امام خمینی",
-            category=DocumentCategory.RELIGIOUS_POLITICAL,
-            themes=["غدیر", "امام خمینی", "رهبری"],
-            concepts=[
-                DocumentConcept("ولایت", 10.0, 8),
-                DocumentConcept("تداوم راه امام", 9.0, 6),
-                DocumentConcept("گام دوم", 10.0, 5)
-            ],
-            analysis_layers={
-                "زیرین": ["استمرار ولایت", "پیوند نسل‌ها", "مشروعیت رهبری"],
-                "روبنایی": ["هدایت تمدنی", "تداوم انقلاب", "گام دوم انقلاب"]
-            },
-            links={"internal": ["doc-001", "doc-005"], "external": []},
-            strategic_weight=10.0,
-            summary="غدیر به عنوان منبع مشروعیت رهبری و پیوند میان انقلاب و اسلام ناب معرفی شده است."
-        )
-        
-        # doc-010: قوه قضائیه
-        self.documents["doc-010"] = Document(
-            id="doc-010",
-            title="پیام هفته قوه قضائیه",
-            category=DocumentCategory.POLITICAL_JUDICIARY,
-            themes=["قوه قضائیه", "عدالت", "حقوق"],
-            concepts=[
-                DocumentConcept("عدالت قضایی", 9.0, 7),
-                DocumentConcept("امنیت حقوقی", 8.0, 5),
-                DocumentConcept("مبارزه با فساد", 9.0, 6)
-            ],
-            analysis_layers={
-                "زیرین": ["عدالت‌محوری", "امنیت حقوقی", "اعتماد عمومی"],
-                "روبنایی": ["کارآمدی قضایی", "مبارزه با فساد", "استقلال قضایی"]
-            },
-            links={"internal": ["doc-003", "doc-008"], "external": []},
-            strategic_weight=9.0,
-            summary="قوه قضائیه به عنوان پشتیبان عدالت و ضامن امنیت حقوقی معرفی شده است."
-        )
-        
-        # doc-011: تفاهم‌نامه
-        self.documents["doc-011"] = Document(
-            id="doc-011",
-            title="پیام درباره تفاهم‌نامه رئیس‌جمهوران ایران و آمریکا",
-            category=DocumentCategory.POLITICAL_INTERNATIONAL,
-            themes=["سیاست خارجی", "استقلال", "آمریکا"],
-            concepts=[
-                DocumentConcept("تفاهم‌نامه", 8.0, 4),
-                DocumentConcept("عزت ملی", 10.0, 7),
-                DocumentConcept("استقلال سیاسی", 10.0, 6)
-            ],
-            analysis_layers={
-                "زیرین": ["عزت و حکمت", "استقلال راهبردی", "هوشیاری"],
-                "روبنایی": ["دیپلماسی هوشمند", "مذاکره هسته‌ای", "منافع ملی"]
-            },
-            links={"internal": ["doc-007", "doc-012"], "external": []},
-            strategic_weight=10.0,
-            summary="استقلال سیاست خارجی و عزت ملی در دیپلماسی تأکید شده است."
-        )
-        
-        # doc-012: سال ۱۴۰۵
-        self.documents["doc-012"] = Document(
-            id="doc-012",
-            title="پیام نوروزی سال ۱۴۰۵ - اقتصاد مقاومتی در سایه وحدت ملی",
-            category=DocumentCategory.ECONOMIC_POLITICAL,
-            themes=["اقتصاد مقاومتی", "وحدت ملی", "امنیت ملی"],
-            concepts=[
-                DocumentConcept("اقتصاد درون‌زا", 10.0, 9),
-                DocumentConcept("وحدت ملی", 9.0, 7),
-                DocumentConcept("استقلال اقتصادی", 10.0, 8)
-            ],
-            analysis_layers={
-                "زیرین": ["زیربنای اقتصادی", "استقلال مادی", "امنیت اقتصادی"],
-                "روبنایی": ["سیاست‌گذاری اقتصادی", "توسعه پایدار", "رونق تولید"]
-            },
-            links={"internal": ["doc-004", "doc-011"], "external": []},
-            strategic_weight=10.0,
-            summary="اقتصاد مقاومتی به عنوان زیربنای استقلال و بستر امنیت معرفی شده است."
-        )
-        
-        # doc-013: ارتش
-        self.documents["doc-013"] = Document(
-            id="doc-013",
-            title="پیام فرمانده کل قوا به مناسبت ۲۹ فروردین - روز ارتش",
-            category=DocumentCategory.MILITARY_DEFENSIVE,
-            themes=["ارتش", "دفاع مقدس", "بازدارندگی"],
-            concepts=[
-                DocumentConcept("نقش ارتش", 9.0, 6),
-                DocumentConcept("بازدارندگی دفاعی", 10.0, 8),
-                DocumentConcept("امنیت ملی", 10.0, 7)
-            ],
-            analysis_layers={
-                "زیرین": ["امنیت پایدار", "اقتدار دفاعی", "هوشیاری"],
-                "روبنایی": ["توان بازدارندگی", "هم‌افزایی نیروهای مسلح", "آمادگی دفاعی"]
-            },
-            links={"internal": ["doc-005", "doc-012"], "external": []},
-            strategic_weight=10.0,
-            summary="ارتش به عنوان حافظ استقلال و تمامیت ارضی معرفی شده است."
-        )
-        
-        # ─── [V4] doc-014: انتصابات فرماندهان (سند چهاردهم) ───
-        # منبع: content_28823_[Leader.ir].pdf + تحلیل_جامع_استراتژیک_فرامتن (بخش ۵)
-        self.documents["doc-014"] = Document(
-            id="doc-014",
-            title="احکام انتصاب شش فرماندهان عالی‌رتبه در ستاد کل، سپاه و بسیج",
-            category=DocumentCategory.DEFENSE_COMMAND,
-            themes=["بازآرایی فرماندهی", "هم‌پوشانی ارتش و سپاه", "حاکمیت دفاعی"],
-            concepts=[
-                DocumentConcept("زنجیره فرماندهی نوین", 10.0, 6),
-                DocumentConcept("هم‌افزایی نیروهای مسلح", 9.0, 5),
-                DocumentConcept("مهندسی قدرت نظامی", 10.0, 4)
-            ],
-            analysis_layers={
-                "زیرین": ["تثبیت اقتدار دفاعی", "پیوستگی فرماندهی", "اعتماد نهادی"],
-                "روبنایی": ["رئیس ستاد کل: سرلشکر عبداللهی", "فرمانده کل سپاه: سرتیپ وحیدی",
-                          "بسیج: حجت‌الاسلام طائب", "جانشینان: حیدری، ایزدی، ظمایری"]
-            },
-            links={"internal": ["doc-005", "doc-013", "doc-001"], "external": []},
-            strategic_weight=10.0,
-            summary=("بازآرایی کلان فرماندهی نیروهای مسلح پس از جنگ؛ انتصاب سرلشکر خلبان "
-                     "علی عبداللهی به ریاست ستاد کل، سرتیپ احمد وحیدی به فرماندهی کل سپاه، "
-                     "سرلشکر مصطفی ایزدی به جانشینی فرماندهی کل سپاه، امیر کیومرث حیدری به "
-                     "جانشینی ستاد کل، سردار دریادار علی ظمایری به فرماندهی نیروی دریایی سپاه "
-                     "و حجت‌الاسلام حسین طائب به سازمان بسیج مستضعفین.")
-        )
-        
-        # ─── [V4] doc-015: پیام هفته وحدت (۱۴۰۵/۶/۷) ───
-        # منبع: پیام رهبری به مناسبت هفته وحدت ۱۴۰۵.۶.۷.md
-        self.documents["doc-015"] = Document(
-            id="doc-015",
-            title="پیام رهبری به مناسبت هفته وحدت ۱۴۰۵/۶/۷",
-            category=DocumentCategory.RELIGIOUS_UNITY,
-            themes=["وحدت", "اتحاد کلمه", "تمدن نوین اسلامی"],
-            concepts=[
-                DocumentConcept("وحدت به‌مثابه راهبرد قدرت", 10.0, 7),
-                DocumentConcept("اتحاد کلمه مسلمین", 10.0, 5),
-                DocumentConcept("هم‌افزایی امت اسلامی", 9.0, 4)
-            ],
-            analysis_layers={
-                "زیرین": ["هویت اسلامی", "اخوت و برادری", "مشترکات قرآنی"],
-                "روبنایی": ["دفع تفرقه‌افکنی دشمن", "تعاون و همکاری", "پیش‌شرط تمدن‌سازی"]
-            },
-            links={"internal": ["doc-001", "doc-006", "doc-009"], "external": []},
-            strategic_weight=10.0,
-            summary=("فرمول مرکزی پیام: وحدت ← انسجام ← قدرت جمعی ← دفع سلطه و تهدید ← "
-                     "همکاری و هم‌افزایی ← پیشرفت ← تمدن نوین اسلامی. وحدت از مفهوم عاطفی "
-                     "به مفهوم قدرت‌ساز و تمدن‌ساز ارتقا می‌یابد.")
-        )
+        for d in _SEED.get("documents", []):
+            self.documents[d["id"]] = Document(
+                id=d["id"], title=d["title"],
+                category=DocumentCategory(d["category"]),
+                themes=d["themes"],
+                concepts=[DocumentConcept(c["concept"], c["weight"], c["frequency"])
+                          for c in d["concepts"]],
+                analysis_layers=d["analysis_layers"],
+                links=d["links"],
+                strategic_weight=d["strategic_weight"],
+                summary=d["summary"],
+            )
     
     def _load_patterns(self) -> None:
-        """بارگذاری الگوهای راهبردی"""
+        """[V6.2] الگوهای راهبردی از داده"""
         
-        self.strategic_patterns = {
-            "pattern-001": {
-                "name": "الگوی وحدت ملی",
-                "components": ["همبستگی ملی", "انسجام اجتماعی", "پرهیز از تفرقه"],
-                "function": "ایجاد قدرت نرم و سخت همزمان",
-                "related_docs": ["doc-001", "doc-006", "doc-009"],
-                "strategic_depth": "زیربنایی-روبنایی",
-                "implementation_phase": "میان‌مدت"
-            },
-            "pattern-002": {
-                "name": "الگوی اقتصاد مقاومتی",
-                "components": ["درون‌زایی", "برون‌نگری", "مردم‌محوری"],
-                "function": "خودکفایی و استقلال",
-                "related_docs": ["doc-012", "doc-004"],
-                "strategic_depth": "زیربنایی",
-                "implementation_phase": "کوتاه‌مدت"
-            },
-            "pattern-003": {
-                "name": "الگوی تمدن‌سازی نوین اسلامی",
-                "components": ["عدالت", "معنویت", "پیشرفت مادی و معنوی"],
-                "function": "ارائه الگوی جایگزین تمدن مادی",
-                "related_docs": ["doc-001", "doc-009", "doc-012"],
-                "strategic_depth": "کلان",
-                "implementation_phase": "بلندمدت"
-            }
-        }
+        self.strategic_patterns = dict(_SEED.get("patterns", {}))
     
     def _load_framework(self) -> None:
-        """بارگذاری چارچوب تحلیل"""
+        """[V6.2] چارچوب تحلیل از داده"""
         
-        self.analysis_framework = {
-            "layers": {
-                "زیرین": {
-                    "description": "زیربناهای تمدنی شامل هویت، فرهنگ، جمعیت، اقتصاد",
-                    "elements": ["هویت ملی", "زبان فارسی", "خانواده", "جمعیت", "اقتصاد مقاومتی"],
-                    "weight": 10
-                },
-                "روبنایی": {
-                    "description": "نهادها و ساختارهای تمدنی شامل سیاست، دفاع، قضاء",
-                    "elements": ["نهادهای سیاسی", "نهادهای دفاعی", "نهادهای قضایی", "دیپلماسی"],
-                    "weight": 9
-                },
-                "کلان": {
-                    "description": "هدف غایی و آرمانی تمدن‌سازی",
-                    "elements": ["تمدن نوین اسلامی", "الگوی جایگزین", "عزت جهانی"],
-                    "weight": 10
-                }
-            },
-            "strategic_connections": [
-                {"from": "doc-002", "to": "doc-007", "type": "هویتی", "strength": 0.9},
-                {"from": "doc-004", "to": "doc-012", "type": "جمعیتی-اقتصادی", "strength": 0.95},
-                {"from": "doc-005", "to": "doc-013", "type": "دفاعی-امنیتی", "strength": 0.98}
-            ]
-        }
+        self.analysis_framework = _SEED.get("framework", {})
     
     def _load_roadmap(self) -> None:
-        """بارگذاری نقشه راه اجرایی"""
+        """[V6.2] نقشه راه از داده"""
         
-        self.roadmap = {
-            "phase1": {
-                "name": "تثبیت زیربناها",
-                "duration": "۱ تا ۲ سال",
-                "priority": "بسیار بالا",
-                "actions": [
-                    {"action": "تقویت زبان و هویت ملی", "doc_ref": "doc-002", "impact": 9},
-                    {"action": "سیاست‌های تشویقی جمعیت", "doc_ref": "doc-004", "impact": 10},
-                    {"action": "بهبود فضای کسب‌وکار و تولید داخلی", "doc_ref": "doc-012", "impact": 10}
-                ]
-            },
-            "phase2": {
-                "name": "توسعه نهادی",
-                "duration": "۳ تا ۵ سال",
-                "priority": "بالا",
-                "actions": [
-                    {"action": "اصلاح ساختارهای اداری و قضایی", "doc_ref": "doc-008,doc-010", "impact": 8},
-                    {"action": "تقویت بنیه دفاعی و بازدارندگی", "doc_ref": "doc-013", "impact": 9},
-                    {"action": "گسترش دیپلماسی منطقه‌ای", "doc_ref": "doc-007", "impact": 8}
-                ]
-            },
-            "phase3": {
-                "name": "تمدن‌سازی",
-                "duration": "۱۰ ساله",
-                "priority": "متوسط",
-                "actions": [
-                    {"action": "ارائه الگوی تمدنی نوین", "doc_ref": "doc-001", "impact": 10},
-                    {"action": "رهبری علمی و فناوری در منطقه", "doc_ref": "doc-012", "impact": 9},
-                    {"action": "تحقق عدالت تمدنی", "doc_ref": "doc-010", "impact": 9}
-                ]
-            }
-        }
+        self.roadmap = _SEED.get("roadmap", {})
     
     def get_document(self, doc_id: str) -> Optional[Document]:
-        """دریافت یک سند"""
+        """دریافت یک سند — [B12] تحمل doc_id غیررشته‌ای/غیرقابل‌هش"""
+        if not isinstance(doc_id, str):
+            return None
         return self.documents.get(doc_id)
     
     def get_all_documents(self) -> List[Document]:
         """دریافت همه اسناد"""
         return list(self.documents.values())
     
-    def get_documents_by_category(self, category: DocumentCategory) -> List[Document]:
-        """فیلتر اسناد بر اساس دسته"""
-        return [d for d in self.documents.values() if d.category == category]
     
     def get_documents_by_theme(self, theme: str) -> List[Document]:
         """فیلتر اسناد بر اساس موضوع"""
         return [d for d in self.documents.values() if theme in d.themes]
     
-    def get_documents_by_layer(self, layer: AnalysisLayer) -> List[Document]:
-        """فیلتر اسناد بر اساس لایه"""
-        layer_name = layer.value
-        return [d for d in self.documents.values() 
-                if layer_name in d.analysis_layers]
     
     def get_pattern(self, pattern_id: str) -> Optional[Dict[str, Any]]:
         """دریافت یک الگوی راهبردی"""
@@ -814,9 +365,7 @@ class DocumentDatabase:
         }
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # ONTOLOGICAL SYSTEM - هستی‌شناختی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class OntologyNode:
@@ -949,21 +498,9 @@ class OntologicalSystem:
             current = current.parent
         return False
     
-    def get_ontology_chain(self, concept: str) -> List[str]:
-        """دریافت زنجیره هستی‌شناختی یک مفهوم"""
-        if concept not in self.nodes:
-            return []
-        chain = []
-        current = self.nodes[concept]
-        while current:
-            chain.append(current.persian_name)
-            current = current.parent
-        return list(reversed(chain))
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # EPISTEMOLOGICAL SYSTEM - معرفت‌شناختی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class KnowledgeSource:
@@ -1062,26 +599,10 @@ class EpistemologicalSystem:
             authority=0.70
         )
     
-    def get_primary_sources(self) -> List[KnowledgeSource]:
-        """دریافت منابع اصلی"""
-        return [s for s in self.sources.values() if s.is_primary()]
     
-    def get_total_authority(self, source_names: List[str]) -> float:
-        """محاسبه مجموع اعتبار منابع"""
-        if not source_names:
-            return 0.0
-        total = 0.0
-        count = 0
-        for name in source_names:
-            if name in self.sources:
-                total += self.sources[name].get_authority()
-                count += 1
-        return total / count if count > 0 else 0.0
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # POLITICAL DOCTRINE - دکترین سیاسی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class PoliticalPrinciple:
@@ -1238,9 +759,6 @@ class PoliticalDoctrine:
             return self.principles[principle_name].is_negotiable
         return False
     
-    def get_fundamental_principles(self) -> List[PoliticalPrinciple]:
-        """دریافت اصول بنیادین"""
-        return [p for p in self.principles.values() if p.is_fundamental]
     
     def evaluate_policy(self, policy: Dict[str, Any]) -> Dict[str, Any]:
         """ارزیابی یک سیاست بر اساس دکترین سیاسی"""
@@ -1264,9 +782,7 @@ class PoliticalDoctrine:
         }
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # DEMOGRAPHIC DOCTRINE - دکترین جمعیتی (جدید در V2)
-# ═══════════════════════════════════════════════════════════════════════════════
 
 class DemographicDoctrine:
     """
@@ -1333,32 +849,9 @@ class DemographicDoctrine:
             "MARRIAGE_RATE": 0.0         # نرخ ازدواج
         }
     
-    def evaluate_demographic_policy(self, policy: Dict[str, Any]) -> Dict[str, Any]:
-        """ارزیابی سیاست جمعیتی"""
-        
-        alignment_score = 0.0
-        aligned_goals = []
-        
-        policy_goals = policy.get("goals", [])
-        for goal_key, goal_name in self.goals.items():
-            if goal_key in policy_goals or goal_name in policy_goals:
-                aligned_goals.append(goal_name)
-                alignment_score += 1.0
-        
-        max_score = len(self.goals)
-        score = alignment_score / max_score if max_score > 0 else 0.0
-        
-        return {
-            "policy_name": policy.get("name", "نامشخص"),
-            "aligned_goals": aligned_goals,
-            "score": score,
-            "is_recommended": score >= 0.4
-        }
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # IDENTITY DOCTRINE - دکترین هویتی (جدید در V2)
-# ═══════════════════════════════════════════════════════════════════════════════
 
 class IdentityDoctrine:
     """
@@ -1399,19 +892,9 @@ class IdentityDoctrine:
             "پیوند نسل‌ها"
         ]
     
-    def get_identity_score(self, elements: Dict[str, bool]) -> float:
-        """محاسبه شاخص هویتی"""
-        
-        if not elements:
-            return 0.5
-        
-        achieved = sum(1 for v in elements.values() if v)
-        return achieved / len(elements)
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # JUDICIARY DOCTRINE - دکترین قضایی (جدید در V2)
-# ═══════════════════════════════════════════════════════════════════════════════
 
 class JudiciaryDoctrine:
     """
@@ -1447,25 +930,9 @@ class JudiciaryDoctrine:
             "استقلال"
         ]
     
-    def evaluate_justice_policy(self, policy: Dict[str, Any]) -> Dict[str, Any]:
-        """ارزیابی سیاست قضایی"""
-        
-        alignment = []
-        for goal_key in self.goals.keys():
-            if goal_key in policy.get("targets", []):
-                alignment.append(self.goals[goal_key])
-        
-        return {
-            "policy_name": policy.get("name", "نامشخص"),
-            "aligned_goals": alignment,
-            "score": len(alignment) / len(self.goals),
-            "is_recommended": len(alignment) >= 3
-        }
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # SECURITY & STRATEGIC DOCTRINE - دکترین امنیتی و راهبردی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class ResistanceLayer:
@@ -1598,17 +1065,9 @@ class SecurityDoctrine:
         
         return response
     
-    def get_layer(self, level: int) -> Optional[ResistanceLayer]:
-        """دریافت یک لایه خاص"""
-        for layer in self.layers:
-            if layer.level == level:
-                return layer
-        return None
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # ECONOMIC DOCTRINE - دکترین اقتصادی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class EconomicPillar:
@@ -1823,9 +1282,7 @@ class EconomicDoctrine:
         }
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # CULTURAL & CIVILIZATIONAL DOCTRINE - دکترین فرهنگی و تمدنی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class CivilizationStage:
@@ -1947,11 +1404,6 @@ class CulturalDoctrine:
             }
         }
     
-    def get_layer_elements(self, layer: str) -> List[str]:
-        """دریافت عناصر یک لایه"""
-        if layer in self.layers:
-            return self.layers[layer]["elements"]
-        return []
     
     def evaluate_civilization_progress(self, indicators: Dict[str, Any]) -> Dict[str, Any]:
         """ارزیابی پیشرفت تمدنی"""
@@ -2010,9 +1462,7 @@ class CulturalDoctrine:
         return None
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # SOCIAL DOCTRINE - دکترین اجتماعی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 class SocialDoctrine:
     """
@@ -2127,9 +1577,7 @@ class SocialDoctrine:
         return recommendations
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # FOREIGN POLICY DOCTRINE - دکترین سیاست خارجی
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class InternationalRelation:
@@ -2380,9 +1828,7 @@ class ForeignPolicyDoctrine:
         }
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # DECISION MAKING ALGORITHM - الگوریتم تصمیم‌گیری
-# ═══════════════════════════════════════════════════════════════════════════════
 
 @dataclass
 class DecisionInput:
@@ -2675,9 +2121,7 @@ class DecisionMakingAlgorithm:
         return []
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # COMPREHENSIVE DOCTRINE ENGINE - موتور دکترین جامع
-# ═══════════════════════════════════════════════════════════════════════════════
 
 class DoctrineEngine:
     """
@@ -2828,121 +2272,51 @@ class DoctrineEngine:
             "dimension_maps": self.dimension_maps,
         }
     
+    # [V6.2] جدول ارسال متمرکز: افزودن ارزیابی جدید = یک خط (نه سه محل)
+    _EVALUATION_DISPATCH = {
+        "POLICY": "_evaluate_policy", "THREAT": "_evaluate_threat",
+        "ECONOMIC": "_evaluate_economic", "CIVILIZATION": "_evaluate_civilization",
+        "FOREIGN_POLICY": "_evaluate_foreign_policy", "SOCIAL": "_evaluate_social",
+        "DECISION": "_make_decision", "DOCUMENT": "_evaluate_document",
+        "PATTERN": "_evaluate_pattern", "ROADMAP": "_evaluate_roadmap",
+        "EPISTEMIC": "_evaluate_epistemic", "STRATEGIC_ANALYSIS": "_evaluate_strategic_analysis",
+        "HYBRID_WAR": "_evaluate_hybrid_war", "CLASH": "_evaluate_clash",
+        "CIVILIZATION_PATH": "_evaluate_civilization_path",
+        "COGNITIVE_DEFENSE": "_evaluate_cognitive_defense",
+        "AI_GOVERNANCE": "_evaluate_ai_governance", "MINDMAP": "_evaluate_mindmap",
+        "TRANSFORM_ROADMAP": "_evaluate_transformation_roadmap", "GAP": "_evaluate_gap",
+        "SKILL": "_evaluate_skill", "MISSION": "_evaluate_mission", "INTEL": "_evaluate_intel",
+        "APP_SPEC": "_evaluate_app_spec", "DOMAINS": "_evaluate_domains",
+        "SYSBUILD": "_evaluate_sysbuild", "SCAE": "_evaluate_scae", "DESIGN": "_evaluate_design",
+        "VICTORY": "_evaluate_victory", "SPIDER": "_evaluate_spider",
+        "ATTRIBUTION": "_evaluate_attribution", "NEXUS": "_evaluate_nexus",
+        "TREE": "_evaluate_tree", "DISCOURSE": "_evaluate_discourse",
+        "NLP": "_evaluate_nlp", "CONTENT": "_evaluate_content",
+        "NARRATIVE": "_evaluate_narrative", "SKILLCHAIN": "_evaluate_skillchain",
+        "PIPELINE": "_evaluate_pipeline", "ENEMY": "_evaluate_enemy",
+        "ORCHESTRATE": "_evaluate_orchestrate", "PDFKB": "_evaluate_pdfkb",
+        "SIMULATE": "_evaluate_simulate", "COMPARE": "_evaluate_compare",
+        "PLUGINS": "_evaluate_plugins", "AGENTS": "_evaluate_agents",
+        "WARGAME": "_evaluate_wargame", "THEORY": "_evaluate_theory",
+        "EVENTS": "_evaluate_events", "DOSSIER": "_evaluate_dossier",
+    }
+    
     def evaluate_comprehensive(
         self,
         evaluation_type: str,
-        data: Dict[str, Any]
+        data: Any,
     ) -> Dict[str, Any]:
-        """ارزیابی جامع بر اساس نوع"""
+        """ارزیابی جامع [V6.2] — مسیریابی از جدول ارسال"""
         
-        if evaluation_type == "POLICY":
-            return self._evaluate_policy(data)
-        elif evaluation_type == "THREAT":
-            return self._evaluate_threat(data)
-        elif evaluation_type == "ECONOMIC":
-            return self._evaluate_economic(data)
-        elif evaluation_type == "CIVILIZATION":
-            return self._evaluate_civilization(data)
-        elif evaluation_type == "FOREIGN_POLICY":
-            return self._evaluate_foreign_policy(data)
-        elif evaluation_type == "SOCIAL":
-            return self._evaluate_social(data)
-        elif evaluation_type == "DECISION":
-            return self._make_decision(data)
-        elif evaluation_type == "DOCUMENT":
-            return self._evaluate_document(data)
-        elif evaluation_type == "PATTERN":
-            return self._evaluate_pattern(data)
-        elif evaluation_type == "ROADMAP":
-            return self._evaluate_roadmap(data)
-        # [V3] انواع ارزیابی نسخه ۳
-        elif evaluation_type == "EPISTEMIC":
-            return self._evaluate_epistemic(data)
-        elif evaluation_type == "STRATEGIC_ANALYSIS":
-            return self._evaluate_strategic_analysis(data)
-        elif evaluation_type == "HYBRID_WAR":
-            return self._evaluate_hybrid_war(data)
-        elif evaluation_type == "CLASH":
-            return self._evaluate_clash(data)
-        elif evaluation_type == "CIVILIZATION_PATH":
-            return self._evaluate_civilization_path(data)
-        elif evaluation_type == "COGNITIVE_DEFENSE":
-            return self._evaluate_cognitive_defense(data)
-        elif evaluation_type == "AI_GOVERNANCE":
-            return self._evaluate_ai_governance(data)
-        elif evaluation_type == "MINDMAP":
-            return self._evaluate_mindmap(data)
-        elif evaluation_type == "TRANSFORM_ROADMAP":
-            return self._evaluate_transformation_roadmap(data)
-        elif evaluation_type == "GAP":
-            return self._evaluate_gap(data)
-        elif evaluation_type == "SKILL":
-            return self._evaluate_skill(data)
-        elif evaluation_type == "MISSION":
-            return self._evaluate_mission(data)
-        elif evaluation_type == "INTEL":
-            return self._evaluate_intel(data)
-        elif evaluation_type == "APP_SPEC":
-            return self._evaluate_app_spec(data)
-        # [V4] انواع ارزیابی نسخه ۴
-        elif evaluation_type == "DOMAINS":
-            return self._evaluate_domains(data)
-        elif evaluation_type == "SYSBUILD":
-            return self._evaluate_sysbuild(data)
-        elif evaluation_type == "SCAE":
-            return self._evaluate_scae(data)
-        elif evaluation_type == "DESIGN":
-            return self._evaluate_design(data)
-        elif evaluation_type == "VICTORY":
-            return self._evaluate_victory(data)
-        elif evaluation_type == "SPIDER":
-            return self._evaluate_spider(data)
-        elif evaluation_type == "ATTRIBUTION":
-            return self._evaluate_attribution(data)
-        elif evaluation_type == "NEXUS":
-            return self._evaluate_nexus(data)
-        elif evaluation_type == "TREE":
-            return self._evaluate_tree(data)
-        elif evaluation_type == "DISCOURSE":
-            return self._evaluate_discourse(data)
-        # [V5] انواع ارزیابی نسخه ۵
-        elif evaluation_type == "NLP":
-            return self._evaluate_nlp(data)
-        elif evaluation_type == "CONTENT":
-            return self._evaluate_content(data)
-        elif evaluation_type == "NARRATIVE":
-            return self._evaluate_narrative(data)
-        elif evaluation_type == "SKILLCHAIN":
-            return self._evaluate_skillchain(data)
-        elif evaluation_type == "PIPELINE":
-            return self._evaluate_pipeline(data)
-        elif evaluation_type == "ENEMY":
-            return self._evaluate_enemy(data)
-        elif evaluation_type == "ORCHESTRATE":
-            return self._evaluate_orchestrate(data)
-        elif evaluation_type == "PDFKB":
-            return self._evaluate_pdfkb(data)  # [V5.1]
-        elif evaluation_type == "SIMULATE":  # [V5.2]
-            return self._evaluate_simulate(data)
-        elif evaluation_type == "COMPARE":  # [V5.2]
-            return self._evaluate_compare(data)
-        # [V6] ارزیابی‌های هسته قابل توسعه
-        elif evaluation_type == "PLUGINS":
-            return self._evaluate_plugins(data)
-        elif evaluation_type.startswith("PLUGIN:"):
+        if not isinstance(data, dict):
+            data = {} if data is None else {"payload": data}
+        if isinstance(evaluation_type, str) and evaluation_type.startswith("PLUGIN:"):
             return self._evaluate_plugin_run(evaluation_type[7:], data)
-        elif evaluation_type == "AGENTS":
-            return self._evaluate_agents(data)
-        elif evaluation_type == "WARGAME":
-            return self._evaluate_wargame(data)
-        elif evaluation_type == "DOSSIER":  # [V6.1]
-            return self._evaluate_dossier(data)
-        elif evaluation_type == "THEORY":
-            return self._evaluate_theory(data)
-        elif evaluation_type == "EVENTS":
-            return self._evaluate_events(data)
-        else:
-            return {"error": "نوع ارزیابی نامعتبر"}
+        method = self._EVALUATION_DISPATCH.get(evaluation_type)
+        if method is None:
+            return {"error": "نوع ارزیابی نامعتبر",
+                    "supported": sorted(self._EVALUATION_DISPATCH) + ["PLUGIN:<skill_id>"]}
+        return getattr(self, method)(data)
     
     def _evaluate_document(self, data: Dict[str, Any]) -> Dict[str, Any]:
         """ارزیابی یک سند"""
@@ -3425,24 +2799,8 @@ class DoctrineEngine:
         
         spec = self.app_spec.full_spec()
         spec["evaluation_type"] = "APP_SPEC"
-        spec["supported_evaluation_types"] = [
-            "POLICY", "THREAT", "ECONOMIC", "CIVILIZATION", "FOREIGN_POLICY",
-            "SOCIAL", "DECISION", "DOCUMENT", "PATTERN", "ROADMAP",
-            "EPISTEMIC", "STRATEGIC_ANALYSIS", "HYBRID_WAR", "CLASH",
-            "CIVILIZATION_PATH", "COGNITIVE_DEFENSE", "AI_GOVERNANCE",
-            "MINDMAP", "TRANSFORM_ROADMAP", "GAP", "SKILL", "MISSION",
-            "INTEL", "APP_SPEC",
-            # [V4]
-            "DOMAINS", "SYSBUILD", "SCAE", "DESIGN", "VICTORY",
-            "SPIDER", "ATTRIBUTION", "NEXUS", "TREE", "DISCOURSE",
-            # [V5]
-            "NLP", "CONTENT", "NARRATIVE", "SKILLCHAIN",
-            "PIPELINE", "ENEMY", "ORCHESTRATE", "PDFKB",
-            "SIMULATE", "COMPARE",
-            # [V6]
-            "PLUGINS", "AGENTS", "WARGAME", "THEORY", "EVENTS",
-            "DOSSIER"
-        ]
+        # [V6.2] این فهرست مستقیماً توسط selftest اجرا می‌شود — فقط انواع واقعی
+        spec["supported_evaluation_types"] = sorted(self._EVALUATION_DISPATCH)
         return spec
     
     # ───────────────────────── [V4] روش‌های ارزیابی نسخه ۴ ─────────────────────────
@@ -4018,7 +3376,7 @@ class DoctrineEngine:
         
         return {
             "name": "موتور دکترین جامع",
-            "version": "6.1.0",
+            "version": "6.2.0",
             "subsystems": list(self.subsystems.keys()),
             "documents_count": len(self.document_database.documents),
             "patterns_count": len(self.document_database.strategic_patterns),
@@ -4060,85 +3418,13 @@ class DoctrineEngine:
             "flexibilities": self.decision_algorithm.FLEXIBILITIES
         }
     
-    def export_as_json(self) -> str:
-        """خروجی JSON"""
-        
-        data = {
-            "system_info": self.get_system_info(),
-            "documents": [
-                {
-                    "id": d.id,
-                    "title": d.title,
-                    "category": d.category.value,
-                    "strategic_weight": d.strategic_weight
-                }
-                for d in self.document_database.get_all_documents()
-            ],
-            "strategic_patterns": self.document_database.strategic_patterns,
-            "framework": self.document_database.analysis_framework,
-            "roadmap": self.document_database.roadmap,
-            "doctrine_components": {
-                "pillars": {
-                    "ontological": "توحید محور",
-                    "political": "ولایت فقیه + مردم‌سالاری + وحدت ملی",
-                    "security": "مقاومت + بازدارندگی",
-                    "economic": "درون‌زا + مردم‌محور + عدالت‌محور",
-                    "cultural": "بیداری + تمدن‌سازی",
-                    "demographic": "جمعیت = ثروت ملی"
-                },
-                "goals": {
-                    "ultimate": "حیات طیبه + عدالت + اقتدار + تمدن نوین اسلامی"
-                },
-                "red_lines": list(self.decision_algorithm.RED_LINES)
-            },
-            # [V3] خروجی‌های نسخه ۳
-            "mind_map": self.mind_map.to_dict(),
-            "transformation_roadmap": self.transformation_roadmap.to_dict(),
-            "clash_matrix": self.clash_matrix.to_dict(),
-            "civilization_path": self.civilization_path.to_dict(),
-            "hybrid_warfare": self.hybrid_warfare.to_dict(),
-            "cognitive_defense": self.cognitive_defense.to_dict(),
-            "ai_governance": self.ai_governance.to_dict(),
-            "gaps": self.gap_analysis.to_dict(),
-            "epistemic": self.epistemic_engine.to_dict(),
-            "skills": self.skill_registry.to_dict(),
-            "app_spec": self.app_spec.full_spec(),
-            # [V4] خروجی‌های نسخه ۴
-            "seven_domains": self.seven_domains.to_dict(),
-            "system_building": self.system_building.to_dict(),
-            "conflict_engine": self.conflict_engine.to_dict(),
-            "design_os": self.design_os.to_dict(),
-            "victory_criteria": self.victory_criteria.to_dict(),
-            "spider_doctrine": self.spider_doctrine.to_dict(),
-            "nexus": self.nexus.to_dict(),
-            "doctrine_tree": self.doctrine_tree.to_dict(),
-            "discourse_graph": self.discourse_graph.to_dict(),
-            # [V5]
-            "content_studio": {
-                "formats": [f.value for f in ContentFormat],
-                "narrative_funnel": [n for n, _ in NarrativeArchitect.NARRATIVE_FUNNEL],
-                "content_multiplication": [
-                    {"format": f, "recipe": r, "horizon": h}
-                    for f, r, h in NarrativeArchitect.CONTENT_MULTIPLICATION
-                ],
-            },
-            "intel_skill_chain": self.intel_skill_chain.to_dict(),
-            "enemy_studies": self.enemy_studies.to_dict(),
-            "nlp_enrichment": self.nlp_enrichment,
-            "pdf_knowledge": self.pdf_knowledge.to_dict()  # [V5.1]
-        }
-        
-        return json.dumps(data, ensure_ascii=False, indent=2)
-    
-    def get_strategic_map(self) -> Dict[str, Any]:
-        """نقشه راهبردی کامل"""
+    def _full_export(self) -> Dict[str, Any]:
+        """[V6.2] خروجی کامل همه زیرسیستم‌ها — منبع واحد برای export و strategic_map"""
         
         return {
-            "documents": self.document_database.get_strategic_map(),
             "patterns": self.document_database.get_all_patterns(),
             "framework": self.document_database.analysis_framework,
             "roadmap": self.document_database.roadmap,
-            # [V3]
             "mind_map": self.mind_map.to_dict(),
             "transformation_roadmap": self.transformation_roadmap.to_dict(),
             "clash_matrix": self.clash_matrix.to_dict(),
@@ -4150,7 +3436,6 @@ class DoctrineEngine:
             "epistemic_profile": self.epistemic_engine.epistemic_profile(),
             "skills": self.skill_registry.to_dict(),
             "app_spec": self.app_spec.full_spec(),
-            # [V4]
             "seven_domains": self.seven_domains.to_dict(),
             "system_building": self.system_building.to_dict(),
             "conflict_engine": self.conflict_engine.to_dict(),
@@ -4160,25 +3445,52 @@ class DoctrineEngine:
             "nexus": self.nexus.to_dict(),
             "doctrine_tree": self.doctrine_tree.to_dict(),
             "discourse_graph": self.discourse_graph.to_dict(),
-            # [V5]
             "content_studio": {
                 "formats": [f.value for f in ContentFormat],
                 "narrative_funnel": [n for n, _ in NarrativeArchitect.NARRATIVE_FUNNEL],
-                "content_multiplication": [
-                    {"format": f, "recipe": r, "horizon": h}
-                    for f, r, h in NarrativeArchitect.CONTENT_MULTIPLICATION
-                ],
             },
             "intel_skill_chain": self.intel_skill_chain.to_dict(),
             "enemy_studies": self.enemy_studies.to_dict(),
             "nlp_enrichment": self.nlp_enrichment,
-            "pdf_knowledge": self.pdf_knowledge.to_dict()  # [V5.1]
+            "pdf_knowledge": self.pdf_knowledge.to_dict(),
+        }
+    
+    def export_as_json(self) -> str:
+        """خروجی JSON کامل"""
+        
+        data = {
+            "system_info": self.get_system_info(),
+            "documents": [
+                {"id": d.id, "title": d.title, "category": d.category.value,
+                 "strategic_weight": d.strategic_weight}
+                for d in self.document_database.get_all_documents()
+            ],
+            "strategic_patterns": self.document_database.strategic_patterns,
+            "doctrine_components": {
+                "pillars": {
+                    "ontological": "توحید محور",
+                    "political": "ولایت فقیه + مردم‌سالاری + وحدت ملی",
+                    "security": "مقاومت + بازدارندگی",
+                    "economic": "درون‌زا + مردم‌محور + عدالت‌محور",
+                    "cultural": "بیداری + تمدن‌سازی",
+                    "demographic": "جمعیت = ثروت ملی"
+                },
+                "goals": {"ultimate": "حیات طیبه + عدالت + اقتدار + تمدن نوین اسلامی"},
+                "red_lines": list(self.decision_algorithm.RED_LINES)
+            },
+            **self._full_export(),
+        }
+        return json.dumps(data, ensure_ascii=False, indent=2)
+    
+    def get_strategic_map(self) -> Dict[str, Any]:
+        """نقشه راهبردی کامل"""
+        
+        return {
+            "documents": self.document_database.get_strategic_map(),
+            **self._full_export(),
         }
 
 
-
-
-# ════════════════════════════════════════════════════════════════════════════════
 # [V3] NEW SUBSYSTEMS - ماژول‌های افزوده نسخه ۳
 # منابع تلفیق:
 #   ۱) system prompt استراتژیست چند مهارته. skill.md → پروتکل استراتژیست سه‌لایه
@@ -4663,9 +3975,13 @@ class CivilizationalClashMatrix:
         
         evaluated = []
         for axis_id, alignment in (positions or {}).items():
-            axis = self.get_axis(int(axis_id))
-            if axis:
+            # [B10] رفع نمونه نقض property test: کلید غیرعددی/مقدار غیرعددی → رد بی‌کرش
+            try:
+                axis = self.get_axis(int(axis_id))
                 a = min(max(float(alignment), 0.0), 1.0)
+            except (TypeError, ValueError):
+                continue
+            if axis:
                 evaluated.append({
                     "axis": axis.title,
                     "alignment_with_islamic_side": a,
@@ -5426,8 +4742,6 @@ class SkillRegistry:
     def list_by_status(self, status: SkillStatus) -> List[SkillDefinition]:
         return [s for s in self.skills.values() if s.status == status]
     
-    def add_skill(self, definition: SkillDefinition) -> None:
-        self.skills[definition.skill_id] = definition
     
     def to_dict(self) -> Dict[str, Any]:
         return {"skills": [s.to_dict() for s in self.skills.values()]}
@@ -5527,19 +4841,7 @@ class MissionQueue:
         self._queue[mission_id] = entry
         return entry
     
-    def approve(self, mission_id: str) -> Optional[Dict[str, Any]]:
-        entry = self._queue.get(mission_id)
-        if entry:
-            entry["status"] = "تأیید شد - در حال اجرا"
-            entry["logs"].append("تأیید انسانی دریافت شد")
-        return entry
     
-    def reject(self, mission_id: str) -> Optional[Dict[str, Any]]:
-        entry = self._queue.get(mission_id)
-        if entry:
-            entry["status"] = "رد شد"
-            entry["logs"].append("مأموریت توسط ناظر رد شد")
-        return entry
     
     def complete(self, mission_id: str, result: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         entry = self._queue.get(mission_id)
@@ -5814,8 +5116,6 @@ class AppIntegrationSpec:
         }
 
 
-
-
 # ════════════════════════════════════════════════════════════════════════════════
 # [V4] NEW SUBSYSTEMS - ماژول‌های افزوده نسخه ۴
 # منابع تلفیق (بسته دوم فایل‌های ورودی کاربر):
@@ -5900,8 +5200,6 @@ class SevenDomainsFramework:
         for did, name, en, principle, goals, docs in definitions:
             self.domains[did] = DoctrineDomain(did, name, en, principle, goals, docs)
     
-    def get_domain(self, domain_id: str) -> Optional[DoctrineDomain]:
-        return self.domains.get(domain_id)
     
     def assess_alignment(self, positions: Dict[str, float]) -> Dict[str, Any]:
         """
@@ -6773,1102 +6071,8 @@ class NexusArchitecture:
 # منبع: منظومه فکری رهبری در حال ارتقا.html (ورودی کاربر)
 # ═══════════════════════════════════════════════════════════════════════════════
 
-DOCTRINE_TREE = {
-    "id": "root",
-    "title": 'منظومه فکری و راهبردی رهبری انقلاب اسلامی',
-    "description": 'این نقشه ذهنی جامع، چارچوب کامل منظومه فکری، راهبردی و تمدنی رهبری انقلاب اسلامی را به صورت ساختاریافته نمایش می\u200cدهد. این سند شامل پنج رکن اصلی، ارکان تمدنی، دکترین تمدن\u200cسازی، راهبردهای مواجهه با جنگ تمدنی، ابزارهای راهبردی، ساختار امت و امامت، جهاد تبیین، منشور دوره سوم، و مشخصات رهبری جدید است.\n\nهر گره قابل گسترش بوده و می\u200cتواند محتوای توضیحی بیشتری را در خود جای دهد. برای ویرایش در مخزن GitHub،',
-    "children": [
-        {
-            "id": 'pillar1',
-            "title": 'پنج رکن اصلی منظومه فکری',
-            "description": 'پنج رکن بنیادین که کل منظومه فکری رهبری بر آن\u200cها بنا شده است. این ارکان، ستون\u200cهای اصلی اندیشه و عمل در نظام اسلامی بوده و تمام استراتژی\u200cها در چارچوب آن\u200cها شکل می\u200cگیرند.',
-            "children": [
-                {
-                    "id": 'p1-1',
-                    "title": 'تداوم مکتب و قیام لله',
-                    "description": 'استمرار مسیر مکتبی و انقلابی که با شعار «قیام لله» آغاز شده و باید در طول زمان و در تمام دوره\u200cها حفظ و تداوم یابد. این رکن تأکید بر پیوستگی نسلی و عدم انحراف از اصول بنیادین دارد.',
-                    "children": [
-                        {
-                            "id": 'p1-1-1',
-                            "title": 'پیوستگی گشتاسفی با امام خمینی',
-                            "description": 'تأکید بر تداوم مسیر امام خمینی و حفظ اصالت انقلاب در دوره جدید رهبری.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p1-1-2',
-                            "title": 'مشروعیت الهی و تاریخی',
-                            "description": 'مشروعیت نظام بر پایه شرع الهی و تأیید تاریخ و ملت.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p1-2',
-                    "title": 'بعثت مردمی و نقش محوری مردم',
-                    "description": 'برتری دیدگاه مردم\u200cمحور و پذیرش نقش محوری اقشار مختلف مردم در پیشبرد اهداف نظام و انقلاب. مردم نه تنها انتخاب\u200cکننده\u200cاند بلکه صاحب اصلی قدرت و عامل اصلی پیشرفت هستند.',
-                    "children": [
-                        {
-                            "id": 'p1-2-1',
-                            "title": 'مردم به عنوان صاحب اصلی قدرت',
-                            "description": 'در نظام جمهوری اسلامی، مردم منبع اصلی قدرت و مشروعیت حکومت هستند.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p1-2-2',
-                            "title": 'حضور مؤثر در میدان و مذاکره',
-                            "description": 'تأکید بر حضور فعال مردم در صحنه\u200cهای مختلف سیاسی، اجتماعی و بین\u200cالمللی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p1-2-3',
-                            "title": 'قدرت نرم و سپید سیاسی',
-                            "description": 'استفاده از قدرت مردمی به عنوان ابزار قدرت نرم و سپید در سیاست داخلی و خارجی.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p1-3',
-                    "title": 'مقاومت فعال و بازدارندگی هوشمند',
-                    "description": 'ترکیب مقاومت فعال در برابر تهدیدات با استراتژی بازدارندگی هوشمندانه که بر مبنای قدرت، حکمت و هزینه\u200cسازی برای دشمن بنا شده است.',
-                    "children": [
-                        {
-                            "id": 'p1-3-1',
-                            "title": 'تنگه هرمز به عنوان اهرم دائمی',
-                            "description": 'توانایی مسدودسازی تنگه استراتژیک هرمز به عنوان مهم\u200cترین اهرم بازدارنده کشور.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p1-3-2',
-                            "title": 'آمادگی گشودن جبهه\u200cهای جدید',
-                            "description": 'توانایی و آمادگی برای گشودن جبهه\u200cهای جدید در برابر تهدیدات.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p1-3-3',
-                            "title": 'اصل انتقام و غرامت',
-                            "description": 'تعهد به انتقام سخت و متناسب از هرگنه\u200cکار و دریافت غرامت.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p1-4',
-                    "title": 'وحدت ملی به عنوان سلاح راهبردی',
-                    "description": 'تلقی وحدت ملی و اتحاد اقشار مختلف به عنوان مهم\u200cترین قدرت و سلاح راهبردی کشور در برابر چالش\u200cها و تهدیدات خارجی.',
-                    "children": [
-                        {
-                            "id": 'p1-4-1',
-                            "title": 'وحدت مل به مثابه نعمت خاص الهی',
-                            "description": 'تلقی وحدت ملی به عنوان یک نعمت الهی که باید حفظ و تقویت شود.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p1-4-2',
-                            "title": 'منکر عملی نعمت انسجام',
-                            "description": 'مبارزه با هرگونه تلاشی که هدفش تفرقه و شکاف در میان اقشار مردم است.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p1-5',
-                    "title": 'اقتصاد مقاومتی در سایه امنیت',
-                    "description": 'تأکید بر ساختار اقتصادی مقاوم و پایدار که در کنار تأمین امنیت ملی، استقلال کشور را تضمین می\u200cکند و وابستگی به خارج را کاهش می\u200cدهد.',
-                    "children": [
-                        {
-                            "id": 'p1-5-1',
-                            "title": 'اقتصاد به عنوان ابزار جنگ',
-                            "description": 'تلقی اقتصاد به عنوان یک میدان مهم نبرد و ابزار قدرت در برابر تحریم\u200cها.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p1-5-2',
-                            "title": 'اولویت تولید داخل و بازسازی',
-                            "description": 'تأکید بر تقویت تولید داخلی و بازسازی زیرساخت\u200cهای اقتصادی کشور.',
-                            "children": []
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 'pillar2',
-            "title": 'ارکان تمدنی',
-            "description": 'ارکان و مؤلفه\u200cهای اصلی که تشکیل\u200cدهنده حیات تمدنی در نظام اسلامی هستند و هدف\u200cگذاری در ابعاد مختلف فرهنگی، اجتماعی، اقتصادی و سیاسی بر مبنای آن\u200cها صورت می\u200cگیرد.',
-            "children": [
-                {
-                    "id": 'p2-1',
-                    "title": 'علم و فناوری اخلاق\u200cمحور',
-                    "description": 'توجه به علم و فناوری به عنوان موتور توسعه و پیشرفت، با این شرط که همواره در چارچوب اخلاق و ارزش\u200cهای اسلامی حرکت کرده و انسان\u200cمحور باشد.',
-                    "children": []
-                },
-                {
-                    "id": 'p2-2',
-                    "title": 'عدالت گسترده و حمایت از مستضعفان',
-                    "description": 'محوریت عدالت در تمام ابعاد زندگی اجتماعی، اقتصادی و سیاسی و توجه ویژه به اقشار ضعیف، محروم و مستضعف جامعه.',
-                    "children": []
-                },
-                {
-                    "id": 'p2-3',
-                    "title": 'معنویت و اخلاق',
-                    "description": 'تأکید بر تقویت بستر معنوی و اخلاقی جامعه به عنوان زیرساخت اصلی پیشرفت و تعالی تمدنی و مقابله با فرورفتگی ارزشی.',
-                    "children": []
-                },
-                {
-                    "id": 'p2-4',
-                    "title": 'حکمرانی عادلانه و مردم\u200cسالاری دینی',
-                    "description": 'ترکیب حکمرانی مبتنی بر عدالت و شرع با مشارکت فعال مردم در امور کشور در چارچوب اصول مردم\u200cسالاری دینی.',
-                    "children": []
-                },
-                {
-                    "id": 'p2-5',
-                    "title": 'خانواده و استحکام تربیتی',
-                    "description": 'تأکید بر نهاد خانواده به عنوان هسته اصلی و بنیادین جامعه و لزوم تقویت بنیه تربیتی، اخلاقی و فرهنگی خانواده\u200cها.',
-                    "children": []
-                }
-            ]
-        },
-        {
-            "id": 'pillar3',
-            "title": 'دکترین تمدن\u200cسازی نوین اسلامی',
-            "description": 'چارچوب راهبردی و دکترینی برای تحقق پروژه بزرگ تمدن\u200cسازی نوین اسلامی که هدف آن شکل\u200cگیری تمدنی نوین بر پایه ارزش\u200cهای اسلامی، با تلفیق اصالت و پیشرفت است.',
-            "children": [
-                {
-                    "id": 'p3-1',
-                    "title": 'هویت و اصالت تمدنی',
-                    "description": 'تأکید بر حفظ هویت و اصالت تمدنی اسلامی-ایرانی در برابر جریان\u200cهای همگن\u200cسازی فرهنگی و تهاجم فرهنگی دشمن.',
-                    "children": [
-                        {
-                            "id": 'p3-1-1',
-                            "title": 'زبان فارسی؛ رشته اتصال اندیشه',
-                            "description": 'زبان فارسی به عنوان بستر اصلی انتقال اندیشه و فرهنگ ایرانی-اسلامی و عامل اتصال افکار و نسل\u200cها به هم.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p3-1-2',
-                            "title": 'شاهنامه؛ واقعیت زندگی قهرمانانه',
-                            "description": 'شاهنامه به عنوان میراث فرهنگی گران\u200cبها و بازتاب روح قهرمانانه و مقاومتی ملت ایران در طول تاریخ.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p3-1-3',
-                            "title": 'مقابله با تهاجم سبک زندگی غربی',
-                            "description": 'آگاهی و مقابله هوشمندانه با تلاش\u200cهای سیستماتیک برای تحمیل سبک زندگی غربی و ارزش\u200cهای مغایر با فرهنگ بومی.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p3-2',
-                    "title": 'بازدارندگی فعال (هزینه-فاجعه)',
-                    "description": 'استراتژی بازدارندگی که بر مبنای ایجاد هزینه\u200cهای بسیار سنگین و فاجعه\u200cبار برای دشمن در صورت هرگونه تجاوز یا تهدید علیه کشور بنا شده است.',
-                    "children": []
-                },
-                {
-                    "id": 'p3-3',
-                    "title": 'تاب\u200cآوری چندلایه زیرساختی',
-                    "description": 'تقویت تاب\u200cآوری و مقاومت چندلایه زیرساخت\u200cهای کشور در برابر انواع تهدیدات، تحریم\u200cها، حملات سایبری و عملیات تخریبی دشمن.',
-                    "children": []
-                },
-                {
-                    "id": 'p3-4',
-                    "title": 'ابتکار روایی و حمله روایت\u200cمحور',
-                    "description": 'تغییر از حالت دفاعی و واکنشی به حالت ابتکار و تهاجم در روایت\u200cپردازی و معرفی صحیح واقعیت\u200cها و ارزش\u200cهای نظام به جهان.',
-                    "children": []
-                },
-                {
-                    "id": 'p3-5',
-                    "title": 'دکترین شمشیر و سپر',
-                    "description": 'ترکیب قدرت تهاجمی و ابتکارعمل (شمشیر) با قدرت دفاعی و پشتیبانی (سپر) به صورت هماهنگ، مکمل و پویا در استراتژی نظامی و امنیتی کشور.',
-                    "children": []
-                }
-            ]
-        },
-        {
-            "id": 'pillar4',
-            "title": 'راهبردهای مواجهه با جنگ تمدنی',
-            "description": 'چارچوب\u200cهای راهبردی جامع برای مواجهه مؤثر با جنگ تمدنی که در ابعاد مختلف فرهنگی، اطلاعاتی، اقتصادی، سیاسی و حتی نظامی علیه نظام اسلامی در جریان است.',
-            "children": [
-                {
-                    "id": 'p4-1',
-                    "title": 'تحلیل جنگ ترکیبی (هشت\u200cگانه)',
-                    "description": 'تحلیل جامع و چندبعدی جنگ ترکیبی که در هشت بُعد مختلف علیه کشور در جریان است و درک صحیح ابعاد، لایه\u200cها و مکانیسم\u200cهای آن.',
-                    "children": [
-                        {
-                            "id": 'p4-1-1',
-                            "title": 'جنگ شناختی در صدر',
-                            "description": 'تأکید بر این که جنگ شناختی و اطلاعاتی مهم\u200cترین، تأثیرگذارترین و خطرناک\u200cترین بُعد جنگ ترکیبی در عصر حاضر است.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p4-1-2',
-                            "title": 'مهندسی ادراک و نبرد روایت\u200cها',
-                            "description": 'آگاهی از تلاش\u200cهای سیستماتیک دشمن برای مهندسی ادراک عمومی و لزوم ورود فعال و هوشمندانه به میدان نبرد روایت\u200cها.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p4-1-3',
-                            "title": 'نفاق تمدنی و تغییر ماهیت جامعه',
-                            "description": 'شناخت خطر نفاق تمدنی که هدف نهایی آن تغییر بنیادین ماهیت، هویت و ارزش\u200cهای جامعه و نابودی ارزش\u200cهای بومی است.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p4-2',
-                    "title": 'الگوی نبرد تمدنی (جنگ احزاب)',
-                    "description": 'الگوی خاص نبرد در فضای جنگ تمدنی که ویژگی\u200cها، قواعد و پویایی\u200cهای خاص خود را دارد و نیازمند استراتژی\u200cها، تاکتیک\u200cها و ابزارهای متفاوتی است.',
-                    "children": [
-                        {
-                            "id": 'p4-2-1',
-                            "title": 'ابتکار خندق ذهنی و واکسیناسیون روانی',
-                            "description": 'ایجاد دفاع ذهنی و آگاهی در برابر تزریق افکار سمی، روایت\u200cهای کاذب و شبهات دشمن، به شکلی که جامعه در برابر نفوذ مصون بماند.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p4-2-2',
-                            "title": 'سنتهای الهی (ایلام، نصرت، استدراج)',
-                            "description": 'استفاده از سنن الهی و الگوهای قرآنی در مواجهه با دشمن، شامل ایلام (هشدار و آگاهی\u200cدهی)، نصرت (یاری الهی) و استدراج (تدریجی قهر کردن دشمن).',
-                            "children": []
-                        },
-                        {
-                            "id": 'p4-2-3',
-                            "title": 'تیپ\u200cشناسی فاتحگران (خواص، منافقین، مرجفون)',
-                            "description": 'شناخت دقیق گروه\u200cهای مختلف در جامعه و نحوه مواجهه صحیح با هر گروه بر اساس تیپ\u200cشناسی قرآنی و اصول حکمت.',
-                            "children": []
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 'pillar5',
-            "title": 'ابزارهای راهبردی و بازدارندگی',
-            "description": 'ابزارها، ظرفیت\u200cها و قدرت\u200cهای راهبردی کشور که به عنوان نیروی بازدارنده، قدرت مؤثر و ابزار نفوذ در عرصه\u200cهای منطقه\u200cای و بین\u200cالمللی عمل می\u200cکنند.',
-            "children": [
-                {
-                    "id": 'p5-1',
-                    "title": 'اهرم مسدودسازی تنگه هرمز',
-                    "description": 'توانایی و قدرت مسدودسازی تنگه استراتژیک هرمز به عنوان یکی از مهم\u200cترین و حساس\u200cترین اهرم\u200cهای بازدارنده کشور در برابر تهدیدات دریایی.',
-                    "children": []
-                },
-                {
-                    "id": 'p5-2',
-                    "title": 'آمادگی گشودن جبهه\u200cهای جدید',
-                    "description": 'توانایی، آمادگی و انعطاف برای گشودن جبهه\u200cهای جدید در جغرافیای\u200cهای مختلف در برابر تهدیدات و ایجاد تنوع در میدان\u200cهای عملیاتی.',
-                    "children": []
-                },
-                {
-                    "id": 'p5-3',
-                    "title": 'انتقام سخت و دریافت غرامت از دشمن',
-                    "description": 'تعهد قطعی و عملیاتی به انتقام سخت، متناسب و مؤثر از هرگنه\u200cکار و دریافت غرامت، که قدرت اراده، اقتدار و عزم نظام را به جهان نشان می\u200cدهد.',
-                    "children": []
-                },
-                {
-                    "id": 'p5-4',
-                    "title": 'تعمیق جبهه مقاومت (اتحاد راهبردی)',
-                    "description": 'تقویت، تعمیق و گسترش جبهه مقاومت در سطح منطقه و ایجاد اتحادهای راهبردی استوار با کشورها، ملت\u200cها و گروه\u200cهای مقاوم در سراسر جهان اسلامی.',
-                    "children": []
-                },
-                {
-                    "id": 'p5-5',
-                    "title": 'دیپلماسی مشروط و نظارت\u200cشده',
-                    "description": 'ادامه مسیر دیپلماسی و مذاکره اما به صورت مشروط، تحت نظارت دقیق و با رعایت تمام خطوط قرمز، بدون هیچگونه تخطی از اصول بنیادین و منافع ملی.',
-                    "children": []
-                }
-            ]
-        },
-        {
-            "id": 'pillar6',
-            "title": 'ساختار امت و امامت',
-            "description": 'چارچوب نظری، فقهی و عملی رابطه امت و امامت، جایگاه والای ولایت فقیه، مکانیسم\u200cهای مشارکت مردم و ساختار حاکمیت در نظام جمهوری اسلامی.',
-            "children": [
-                {
-                    "id": 'p6-1',
-                    "title": 'ولایت فقیه؛ ثقل وحدت و هدایت',
-                    "description": 'جایگاه والای ولایت فقیه به عنوان ثقل اصلی و محور وحدت امت و عامل هدایت، رهبری و جهت\u200cدهی به جامعه در تمام ابعاد سیاسی، اجتماعی و فرهنگی.',
-                    "children": [
-                        {
-                            "id": 'p6-1-1',
-                            "title": 'ولایت فقیه به عنوان نبض حکمرانی',
-                            "description": 'نقش حیاتی و مرکزی ولایت فقیه در حیات سیاسی و اجتماعی نظام اسلامی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p6-1-2',
-                            "title": 'انتخاب توسط مجلس خبرگان رهبری',
-                            "description": 'مکانیسم قانونی و شرعی انتخاب رهبر توسط مجلس خبرگان که شامل بزرگ\u200cترین مراجع تقلید و فقاهت کشور است.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p6-1-3',
-                            "title": 'جانشینی شهید آیت\u200cالله خامنه\u200cای',
-                            "description": 'تداوم مسیر رهبری با انتخاب جانشین توسط مجلس خبرگان پس از شهادت آیت\u200cالله سیدعلی خامنه\u200cای.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p6-2',
-                    "title": 'حلقه\u200cهای میانی و مشارکت مردمی',
-                    "description": 'اهمیت حیاتی حلقه\u200cهای میانی جامعه، سازمان\u200cها و نهادهای واسطه در تحقق مشارکت واقعی، پویا و مؤثر مردم در امور کشور.',
-                    "children": []
-                },
-                {
-                    "id": 'p6-3',
-                    "title": 'کاوشی، شفافیت و پاسخگویی نهادها',
-                    "description": 'ضرورت کاوشی، شفافیت عملیاتی و پاسخگویی مستمر نهادهای دولتی به مردم به عنوان یکی از اصول اصلی حاکمیت اسلامی و شرط اعتماد عمومی.',
-                    "children": []
-                },
-                {
-                    "id": 'p6-4',
-                    "title": 'جوانگرایی و مدیریت جهانی',
-                    "description": 'توجه ویژه، برنامه\u200cریزی هدفمند و آینده\u200cنگری برای نسل جوان و همچنین دیدگاه فراگیر، فرامرزی و جهانی در امور حاکمیت و رهبری.',
-                    "children": []
-                }
-            ]
-        },
-        {
-            "id": 'pillar7',
-            "title": 'جهاد تبیین و پدافند گفتمانی',
-            "description": 'راهبردهای جامع جهاد تبیین، روشنفکری، دفاع گفتمانی و مقابله با حملات اطلاعاتی که هدف آن روشن\u200cسازی واقعیت\u200cها، پاسخگویی به شبهات و مقابله با روایت\u200cهای کاذب است.',
-            "children": [
-                {
-                    "id": 'p7-1',
-                    "title": 'تولید پاسخ\u200cهای علمی به نسل جدید',
-                    "description": 'تولید محتوای علمی، منطقی، جذاب و قابل فهم برای پاسخگویی به نیازها، سوالات و دغدغه\u200cهای نسل جوان و جدید جامعه.',
-                    "children": []
-                },
-                {
-                    "id": 'p7-2',
-                    "title": 'افشای تکنیک\u200cهای جعل و دروغ دشمن',
-                    "description": 'افشای سیستماتیک روش\u200cها، تکنیک\u200cها و مکانیسم\u200cهای دشمن در جعل حقایق، پخش اخبار دروغین و ایجاد شبهه در minds عمومی.',
-                    "children": []
-                },
-                {
-                    "id": 'p7-3',
-                    "title": 'امیدآفرینی واقعی و روایت پیشرفت',
-                    "description": 'ایجاد امید واقعی، دلگرمی معطوف به عمل و روایت\u200cپردازی صحیح از دستاوردها، موفقیت\u200cها و پیشرفت\u200cهای کشور در عرصه\u200cهای مختلف.',
-                    "children": []
-                }
-            ]
-        },
-        {
-            "id": 'pillar8',
-            "title": 'منشور دوره سوم انقلاب اسلامی',
-            "description": 'چارچوب جامع منشور دوره سوم انقلاب اسلامی و تمدن نوین که شامل مبانی فلسفی، دکترین راهبردی، نبرد ترکیبی، سیاست خارجی، هویت ملی و صیانت است.',
-            "children": [
-                {
-                    "id": 'p8-1',
-                    "title": 'مبانی فلسفی و تمدنی',
-                    "description": 'مبانی فلسفی، هستی\u200cشناختی و معرفتی که پروژه تمدن\u200cسازی دوره سوم بر آن\u200cها بنا شده است.',
-                    "children": [
-                        {
-                            "id": 'p8-1-1',
-                            "title": 'انسان\u200cشناسی دو ساحتی (مادی و معنوی)',
-                            "description": 'تلقی انسان به عنوان موجودی دو ساحتی که هم ابعاد مادی و هم معنوی دارد و هر دو باید تأمین شوند.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-1-2',
-                            "title": 'نظام معرفتی چهارگانه (وحی، عقل، تجربه، شهود)',
-                            "description": 'چهار منبع اصلی معرفت در نظام اندیشی: وحی الهی، عقل بشری، تجربه عملی و شهود درونی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-1-3',
-                            "title": 'هرم ارزش\u200cهای بنیادین (ایمان، عدالت، کرامت)',
-                            "description": 'سه ارزش اصلی و بنیادین که کل ساختار ارزشی نظام بر آن\u200cها بنا شده است.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-1-4',
-                            "title": 'زنجیره تکاملی (انقلاب، نظام، دولت، جامعه، تمدن)',
-                            "description": 'مراحل تکاملی تحقق اهداف انقلاب از انقلاب تا ساخت تمدن نوین اسلامی.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p8-2',
-                    "title": 'دکترین راهبردی رهبری (دوره سوم)',
-                    "description": 'دکترین\u200cهای راهبردی ویژه دوره سوم که هدایت\u200cگر تحقق پروژه تمدن\u200cسازی هستند.',
-                    "children": [
-                        {
-                            "id": 'p8-2-1',
-                            "title": 'گذار به مرحله سوم (تمدن\u200cسازی و الهی\u200cسازی)',
-                            "description": 'حرکت از مرحله استقرار نظام به مرحله ساخت و تحقق تمدن نوین اسلامی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-2-2',
-                            "title": 'الگوی امت و امامت (رهبری ملت\u200cمحور)',
-                            "description": 'الگوی خاص رابطه امت و امامت که در آن رهبری بر مبنای نیازها و خواست\u200cهای واقعی ملت شکل می\u200cگیرد.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-2-3',
-                            "title": 'تبلیث قدرت (بازدارندگی، تاب\u200cآوری، روایت)',
-                            "description": 'نمایش و تبلیث قدرت ملی در سه بُعد اصلی: بازدارندگی نظامی، تاب\u200cآوری اقتصادی و قدرت روایی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-2-4',
-                            "title": 'الگوی تداوم در ارزش\u200cها و تحول در روش\u200cها',
-                            "description": 'اصل مهم حفظ ارزش\u200cهای بنیادین و در عین حال نوآوری و تحول در روش\u200cها و ابزارها.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p8-3',
-                    "title": 'نبرد ترکیبی و دفاع الگوریتمیک',
-                    "description": 'راهبردهای مواجهه با جنگ ترکیبی مدرن و تهدیدات مبتنی بر الگوریتم و هوش مصنوعی.',
-                    "children": [
-                        {
-                            "id": 'p8-3-1',
-                            "title": 'دکترین تبدیل تهدید به فرصت (DCA-10)',
-                            "description": 'الگوریتم استراتژیک ده\u200cمرحله\u200cای تبدیل تهدیدات به فرصت\u200cها و نقاط قوت.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-3-2',
-                            "title": 'مقابله با دمیورژ دیجیتال',
-                            "description": 'دفاع در برابر سلطه و کنترل دیجیتال دشمن بر فضای مجازی و اطلاعات جامعه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p8-3-3',
-                            "title": 'پدافند در برابر نفوذ جدیدیعمدی',
-                            "description": 'دفاع در برابر نفوذ اطلاعاتی، سیاسی، اقتصادی و نظامی که به صورت جدید و مدرن انجام می\u200cشود.',
-                            "children": []
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 'pillar9',
-            "title": 'منظومه تمدن نوین اسلامی-ایرانی',
-            "description": 'چارچوب کامل منظومه تمدن نوین اسلامی-ایرانی که شامل مبانی فلسفی، لایه\u200cهای راهبردی، دکترین دفاعی و نقشه راه اجرایی است.',
-            "children": [
-                {
-                    "id": 'p9-1',
-                    "title": 'مبانی فلسفی و هستی\u200cشناختی',
-                    "description": 'مبانی فلسفی و هستی\u200cشناختی که کل ساختار تمدن نوین بر آن\u200cها بنا شده است.',
-                    "children": [
-                        {
-                            "id": 'p9-1-1',
-                            "title": 'جهان\u200cبینی و انسان\u200cشناسی',
-                            "description": 'توحید به مثابه هسته سخت و انسان دو ساحتی مادی و معنوی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p9-1-2',
-                            "title": 'نظام معرفتی و ارزشی',
-                            "description": 'منابع وحی، عقل، تجربه و شهود و هرم ارزش\u200cهای ایمان، عدالت و اخلاق.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p9-2',
-                    "title": 'لایه\u200cهای پنج\u200cگانه راهبردی',
-                    "description": 'پنج لایه اصلی راهبردی که تشکیل\u200cدهنده بدنه اصلی تمدن نوین هستند.',
-                    "children": [
-                        {
-                            "id": 'p9-2-1',
-                            "title": 'هویت، فرهنگ و جامعه',
-                            "description": 'زبان فارسی و تاریخ ملی، سرمایه انسانی و پیوند نسلی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p9-2-2',
-                            "title": 'اقتصاد و حاکمیت',
-                            "description": 'اقتصاد مقاومتی و استقلال مالی، مردم\u200cسالاری دینی و ولایت فقیه.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p9-3',
-                    "title": 'دکترین دفاعی و صیانت تمدنی',
-                    "description": 'دکترین\u200cهای دفاعی و صیانت از دستاوردهای تمدنی در برابر تهدیدات.',
-                    "children": [
-                        {
-                            "id": 'p9-3-1',
-                            "title": 'مقابله با جنگ ترکیبی',
-                            "description": 'جنگ شناختی و ادراکی، جنگ کنیف الگوریتمی و داده\u200cمحور.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p9-3-2',
-                            "title": 'استراتژی بازدارندگی فعال',
-                            "description": 'تغییر معادله هزینه به فاجعه، انتقام مقدس و عدالت جهانی.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p9-4',
-                    "title": 'نقشه راه و افق تمدنی',
-                    "description": 'نقشه راه اجرایی و افق\u200cهای بلندمدت پروژه تمدن\u200cسازی.',
-                    "children": [
-                        {
-                            "id": 'p9-4-1',
-                            "title": 'فرایند مهندسی تمدن',
-                            "description": 'مدل ۱۰ مرحله\u200cای طراحی تمدن، ساخت قدرت نرم و روایت کلان.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p9-4-2',
-                            "title": 'فازهای اجرایی سه\u200cگانه',
-                            "description": 'تثبیت زیربناها و هویت ملی، تحقق عدالت و تمدن\u200cسازی جهانی.',
-                            "children": []
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 'pillar10',
-            "title": 'رهبری جدید — آیت\u200cالله سیدمجتبی خامنه\u200cای',
-            "description": 'مشخصات، سوابق، انتصابات کلیدی و چارچوب راهبردی رهبری جدید انقلاب اسلامی، آیت\u200cالله سیدمجتبی حسینی خامنه\u200cای.',
-            "children": [
-                {
-                    "id": 'p10-1',
-                    "title": 'انتخاب و جایگاه رهبری',
-                    "description": 'فرآیند انتخاب توسط مجلس خبرگان رهبری، جانشینی از شهید آیت\u200cالله سیدعلی خامنه\u200cای و فرماندهی معظم کل قوا.',
-                    "children": [
-                        {
-                            "id": 'p10-1-1',
-                            "title": 'انتخاب توسط مجلس خبرگان رهبری',
-                            "description": 'انتخاب قانونی و شرعی توسط بزرگ\u200cترین مراجع تقلید و فقاهت کشور.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-1-2',
-                            "title": 'جانشینی شهید آیت\u200cالله سیدعلی خامنه\u200cای',
-                            "description": 'تداوم مسیر رهبری با حفظ اصول و ارزش\u200cهای انقلاب.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-1-3',
-                            "title": 'فرمانده معظم کل قوا',
-                            "description": 'فرماندهی بر تمام نیروهای مسلح و نهادهای امنیتی کشور.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p10-2',
-                    "title": 'انتصابات عالی نیروهای مسلح',
-                    "description": 'انتصابات کلیدی در سطوح عالی نیروهای مسلح پس از آغاز دوره جدید رهبری.',
-                    "children": [
-                        {
-                            "id": 'p10-2-1',
-                            "title": 'ستاد کل نیروهای مسلح',
-                            "description": 'سرلشکر علی عبداللهی (رئیس) و امیر کیومرث حیدری (جانشین).',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-2-2',
-                            "title": 'سپاه پاسداران انقلاب اسلامی',
-                            "description": 'سرلشکر احمد وحیدی (فرمانده کل) و سرلشکر مصطفی ایزدی (جانشین).',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-2-3',
-                            "title": 'سازمان بسیج و نیروی دریایی',
-                            "description": 'حجت\u200cالاسلام حسین طائب (رئیس بسیج) و دریادار علی عظیمی (فرمانده نیروی دریایی).',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p10-3',
-                    "title": 'سوابق و توانمندی\u200cهای علمی',
-                    "description": 'سوابق علمی، تحصیلی و تدریسی رهبری جدید که نشان\u200cدهنده عمق فقهی و علمی ایشان است.',
-                    "children": [
-                        {
-                            "id": 'p10-3-1',
-                            "title": 'تحصیلات و اساتید',
-                            "description": 'شاگرد آیات عظام وحید خراسانی و شبیری زنجانی، تلمذ نزد شیخ جواد تبریزی و آقا مجتبی تهرانی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-3-2',
-                            "title": 'بیش از ۱۷ سال حضور در درس خارج',
-                            "description": 'سابقه طولانی و غنی در بالاترین سطح تحصیلات حوزه علمیه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-3-3',
-                            "title": 'استاد برجسته درس خارج فقه و اصول',
-                            "description": 'تدریس در بالاترین سطوح علمی حوزه و تربیت دانشجویان برجسته.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-3-4',
-                            "title": 'نوآوری در علم رجال و مبانی فقهی',
-                            "description": 'نوآوری\u200cها و نظریه\u200cهای خاص در علم رجال و مبانی فقه که نمایانگر عمق علمی ایشان است.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p10-4',
-                    "title": 'راهبردهای دفاعی و امنیتی',
-                    "description": 'چارچوب راهبردی رهبری جدید در حوزه دفاع، امنیت و مقابله با تهدیدات.',
-                    "children": [
-                        {
-                            "id": 'p10-4-1',
-                            "title": 'مدیریت جنگ تحمیلی سوم',
-                            "description": 'راهبری در شرایط جنگ تحمیلی جدید و مدیریت بحران\u200cهای امنیتی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-4-2',
-                            "title": 'بازدارندگی حداکثری و عملیات تهاجمی',
-                            "description": 'تأکید بر حداکثرسازی قدرت بازدارنده و آمادگی برای عملیات تهاجمی مؤثر.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-4-3',
-                            "title": 'تأکید بر مسدود کردن تنگه هرمز',
-                            "description": 'تأکید خاص بر آمادگی کامل برای مسدودسازی تنگه استراتژیک هرمز در صورت لزوم.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-4-4',
-                            "title": 'انتقام قطعی خون شهدا',
-                            "description": 'تعهد به انتقام قطعی و مؤثر از هرگنه\u200cکار خون شهدای انقلاب و نظام.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-4-5',
-                            "title": 'تکمیل ادغام ستاد کل و قرارگاه خاتم\u200cالانبیاء',
-                            "description": 'تکمیل فرآیند ادغام و هماهنگی بیشتر بین ستاد کل نیروهای مسلح و قرارگاه خاتم\u200cالانبیاء.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p10-5',
-                    "title": 'سیاست\u200cهای داخلی و اقتصاد',
-                    "description": 'چارچوب سیاست\u200cهای داخلی، اجتماعی و اقتصادی رهبری جدید.',
-                    "children": [
-                        {
-                            "id": 'p10-5-1',
-                            "title": 'حفظ وحدت و انسجام اجتماعی',
-                            "description": 'تأکید بر ممنوعیت تفرقه و حفظ انسجام اجتماعی به عنوان مهم\u200cترین سرمایه ملی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-5-2',
-                            "title": 'حمایت از دولت چهاردهم',
-                            "description": 'حمایت از دولت جدید و رئیس جمهور برای تحقق برنامه\u200cهای توسعه و عدالت.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-5-3',
-                            "title": 'اقتصاد مقاومتی: تولید داخلی و اسقاط دلار',
-                            "description": 'تأکید بر تقویت تولید داخلی و کاهش تدریجی وابستگی به دلار در معاملات.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-5-4',
-                            "title": 'مدیریت تورم و معیشت مردم',
-                            "description": 'توجه ویژه به مشکلات معیشتی مردم و مدیریت تورم به عنوان اولویت اصلی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-5-5',
-                            "title": 'تأکید بر نقش مردم (جمهوریت حقیقی)',
-                            "description": 'تأکید بر نقش اصلی و تعیین\u200cکننده مردم در امور کشور و تحقق جمهوریت حقیقی.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p10-6',
-                    "title": 'جبهه مقاومت و سیاست خارجی',
-                    "description": 'چارچوب سیاست خارجی و رویکرد رهبری جدید نسبت به جبهه مقاومت و روابط بین\u200cالملل.',
-                    "children": [
-                        {
-                            "id": 'p10-6-1',
-                            "title": 'حمایت جدایی\u200cناپذیر از حزب\u200cالله، یمن و مقاومت عراق',
-                            "description": 'تأکید بر حمایت مستمر و جدایی\u200cناپذیر از محورهای مختلف مقاومت در منطقه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-6-2',
-                            "title": 'ارتباط گرم با ۱۵ کشور همسایه',
-                            "description": 'تأکید بر تقویت روابط با کشورهای همسایه و توسعه دیپلماسی همسایگی مسئولانه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-6-3',
-                            "title": 'هشدار برای تعطیلی پایگاه\u200cهای آمریکا در منطقه',
-                            "description": 'هشدارهای جدی درباره تعطیلی احتمالی پایگاه\u200cهای نظامی آمریکا در منطقه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p10-6-4',
-                            "title": 'مواجهه راهبردی با استکبار جهانی',
-                            "description": 'چارچوب مواجهه راهبردی و هوشمندانه با استکبار جهانی و سیستم سلطه\u200cگرا.',
-                            "children": []
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 'pillar11',
-            "title": 'ویژگی\u200cهای فردی و سبک رهبری',
-            "description": 'ویژگی\u200cهای شخصیتی، اخلاقی، علمی و سبک خاص رهبری جدید که شکل\u200cدهنده روش حکمرانی و تصمیم\u200cگیری است.',
-            "children": [
-                {
-                    "id": 'p11-1',
-                    "title": 'مبانی هستی\u200cشناختی و فکری',
-                    "description": 'مبانی فلسفی و فکری که شکل\u200cدهنده شخصیت و سبک رهبری هستند.',
-                    "children": [
-                        {
-                            "id": 'p11-1-1',
-                            "title": 'اصالت وجود و واقعیت هستی',
-                            "description": 'باور عمیق به اصالت وجود و واقعیت\u200cهای عینی به عنوان مبنای اندیشه و عمل.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-1-2',
-                            "title": 'تشکیک وجود و مراتب کمال',
-                            "description": 'باور به تشکیک وجود و حرکت همه موجودات به سوی مراتب بالاتر کمال.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-1-3',
-                            "title": 'حرکت جوهری و ضرورت بی\u200cسوی خدا',
-                            "description": 'باور به حرکت جوهری همه موجودات و ضرورت جهت\u200cگیری به سوی خداوند.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-1-4',
-                            "title": 'وجود رابط و فقر الذاته',
-                            "description": 'باور به فقر ذاتی همه موجودات و نیازمندی آن\u200cها به وجود واجب الذات.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-1-5',
-                            "title": 'برهان صدیقین و توحید ذاتی',
-                            "description": 'عمیق داری در برهان صدیقین و مفهوم توحید ذاتی به عنوان هسته اندیشه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-1-6',
-                            "title": 'اتحاد عاقل و معقول در معرفت',
-                            "description": 'باور به اتحاد عاقل و معقول و امکان دستیابی به معرفت حقیقی.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p11-2',
-                    "title": 'راهبردهای کلان (DIME)',
-                    "description": 'چهار بُعد اصلی قدرت ملی در چارچوب راهبردهای کلان: دیپلماسی، اطلاعاتی، نظامی و اقتصادی.',
-                    "children": [
-                        {
-                            "id": 'p11-2-1',
-                            "title": 'دیپلماسی سازگاران مشروط و نظارت\u200cشده',
-                            "description": 'دیپلماسی فعال اما مشروط و تحت نظارت دقیق بر اساس منافع ملی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-2-2',
-                            "title": 'جنگ روانی\u200cها و امیدآفرینی مستمر',
-                            "description": 'مقابله فعال با جنگ\u200cهای روانی و امیدآفرینی مستمر در دل جامعه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-2-3',
-                            "title": 'بازدارندگی نظامی دو لایه',
-                            "description": 'ساختار بازدارندگی نظامی در دو لایه دفاعی و تهاجمی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-2-4',
-                            "title": 'اقتصاد جنگ مقاوم و کاهش وابستگی',
-                            "description": 'ساختار اقتصادی مقاوم با هدف کاهش وابستگی به خارج و افزایش استقلال.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p11-3',
-                    "title": 'ویژگی\u200cهای فردی و سبک عملی',
-                    "description": 'ویژگی\u200cهای شخصیتی و سبک عملی که در تصمیم\u200cگیری و رهبری نمایان می\u200cشود.',
-                    "children": [
-                        {
-                            "id": 'p11-3-1',
-                            "title": 'رهد انتخابی و سامان\u200cدستی بنیادین',
-                            "description": 'رهبری مبتنی بر انتخاب شرعی و قانونی و سامان\u200cدستی بر اساس اصول بنیادین.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-3-2',
-                            "title": 'مسئولیت\u200cپذیری و مردمی بودن',
-                            "description": 'احساس مسئولیت عمیق نسبت به ملت و رویکرد مردمی در امور.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-3-3',
-                            "title": 'صراحت لهجه در امر به معروف و نهی از منکر',
-                            "description": 'صراحت و بی\u200cپروایی در بیان حقایق و امر به معروف و نهی از منکر.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-3-4',
-                            "title": 'علاقه ذاتی و مستمر به مطالعه',
-                            "description": 'عشق و علاقه عمیق به مطالعه و پژوهش مستمر در علوم مختلف.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-3-5',
-                            "title": 'اخلاص و توکل در تصمیم\u200cگیری',
-                            "description": 'اخلاص در نیت و توکل به خداوند در تمام تصمیمات و اقدامات.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p11-3-6',
-                            "title": 'تکریم والدین و روحیه خدمت',
-                            "description": 'تکریم والدین و روحیه خدمت\u200cگزاری به مردم به عنوان ارزش اصلی.',
-                            "children": []
-                        }
-                    ]
-                }
-            ]
-        },
-        {
-            "id": 'pillar12',
-            "title": 'سیاست\u200cهای داخلی و ساختار اجرایی',
-            "description": 'چارچوب سیاست\u200cهای داخلی، ساختار اجرایی، سیاست\u200cهای کلان و نقشه راه عملیاتی برای تحقق اهداف دوره سوم.',
-            "children": [
-                {
-                    "id": 'p12-1',
-                    "title": 'سیاست\u200cهای داخلی و دولت',
-                    "description": 'چارچوب کلی سیاست\u200cهای داخلی و نحوه تعامل با دولت و نهادهای اجرایی.',
-                    "children": [
-                        {
-                            "id": 'p12-1-1',
-                            "title": 'حفظ وحدت و انسجام اجتماعی (ممنوعیت تفرقه)',
-                            "description": 'تأکید بر ممنوعیت هرگونه تفرقه\u200cافکنی و حفظ انسجام اجتماعی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-1-2',
-                            "title": 'حمایت از دولت چهاردهم و رئیس جمهور',
-                            "description": 'حمایت از دولت منتخب مردم برای تحقق وعده\u200cها و برنامه\u200cها.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-1-3',
-                            "title": 'اقتصاد مقاومتی: تولید، اسقاط دلار، مدیریت تورم',
-                            "description": 'تمرکز بر سه محور اصلی اقتصادی: تقویت تولید، کاهش وابستگی به دلار و کنترل تورم.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-1-4',
-                            "title": 'تأکید بر نقش مردم (جمهوریت حقیقی)',
-                            "description": 'تحقق جمهوریت حقیقی از طریق مشارکت فعال مردم در امور کشور.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p12-2',
-                    "title": 'سیاست\u200cهای خارجی و همسایگی',
-                    "description": 'چارچوب سیاست خارجی، دیپلماسی منطقه\u200cای و روابط بین\u200cالملل.',
-                    "children": [
-                        {
-                            "id": 'p12-2-1',
-                            "title": 'حمایت جدایی\u200cناپذیر از جبهه مقاومت',
-                            "description": 'حمایت مستمر و جدایی\u200cناپذیر از حزب\u200cالله، یمن، عراق و سایر محورهای مقاومت.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-2-2',
-                            "title": 'ارتباط گرم و صمیمانه با ۱۵ کشور همسایه',
-                            "description": 'توسعه روابط با تمام کشورهای همسایه بر اساس منافع متقابل.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-2-3',
-                            "title": 'هشدار برای تعطیلی پایگاه\u200cهای آمریکا در منطقه',
-                            "description": 'هشدارهای جدی درباره آینده پایگاه\u200cهای نظامی آمریکا در منطقه.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-2-4',
-                            "title": 'مواجهه راهبردی با استکبار جهانی',
-                            "description": 'چارچوب مواجهه هوشمندانه و راهبردی با سیستم استکباری جهانی.',
-                            "children": []
-                        }
-                    ]
-                },
-                {
-                    "id": 'p12-3',
-                    "title": 'تحلیل تمدنی و چالش\u200cهای معاصر',
-                    "description": 'تحلیل چالش\u200cهای معاصر و برنامه\u200cریزی برای آینده تمدن اسلامی.',
-                    "children": [
-                        {
-                            "id": 'p12-3-1',
-                            "title": 'جنگ تحمیلی سوم و ائتلاف احزاب',
-                            "description": 'تحلیل جنگ تحمیلی جدید و ائتلاف احزاب علیه نظام اسلامی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-3-2',
-                            "title": 'ضرورت ایجاد خندق ذهنی و واکسینه کردن جامعه',
-                            "description": 'ایجاد دفاع ذهنی و مصون\u200cسازی جامعه در برابر حملات روانی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-3-3',
-                            "title": 'مسائل راهبردی جاری: تنگه هرمز، جمعیت، معیشت',
-                            "description": 'مدیریت مسائل راهبردی فوری شامل تنگه هرمز، سیاست جمعیت و مشکلات معیشتی.',
-                            "children": []
-                        },
-                        {
-                            "id": 'p12-3-4',
-                            "title": 'آینده\u200cپژوهی تمدنی: قدرت برتر منطقه\u200cای و ظهور موعود',
-                            "description": 'آینده\u200cنگری برای رسیدن به قدرت برتر منطقه\u200cای و آمادگی برای ظهور موعود.',
-                            "children": []
-                        }
-                    ]
-                }
-            ]
-        }
-    ]
-}
-
-
-DISCOURSE_GRAPH = {
-    "categories": {
-        'layer': {"name": 'لایه استراتژیک', "color": '#c9923c'},
-        'concept': {"name": 'مفهوم کلیدی', "color": '#4d8b7a'},
-        'theory': {"name": 'نظریه و اندیشه', "color": '#8b5cf6'},
-        'document': {"name": 'سند و منبع', "color": '#dc2626'},
-        'enemy': {"name": 'دشمن و تهدید', "color": '#ef4444'},
-        'strategy': {"name": 'راهبرد و عملیات', "color": '#0ea5e9'},
-        'value': {"name": 'ارزش و هدف', "color": '#22c55e'},
-    },
-    "nodes": [
-        {"id": 'civilizational_layer', "name": 'لایه گفتمانی و تمدنی', "category": 'layer', "desc": 'بالا\u200cترین لایه تحلیل استراتژیک که شامل جهان\u200cبینی توحیدی، غایت\u200cشناسی، هویت اسلامی-ایرانی و سنت\u200cهای تاریخی است. این لایه، هویت و جهت\u200cگیری کل نظام را تعریف می\u200cکند.', "key_points": ['جهان\u200cبینی توحیدی', 'غایت\u200cشناسی تمدنی', 'هویت اسلامی-ایرانی', 'سنت\u200cهای تاریخی و الهی']},
-        {"id": 'structural_layer', "name": 'لایه ساختاری و سیستمی', "category": 'layer', "desc": 'لایه میانی که شامل موازنه قوا، معماری دفاعی، نظام تقنین، دیوان\u200cسالاری و ژئواکونومی انرژی است. زیرساخت\u200cهای قدرت و نظام در این لایه شکل می\u200cگیرند.', "key_points": ['موازنه قوا منطقه\u200cای', 'معماری دفاعی و بازدارندگی', 'نظام تقنین و دیوان\u200cسالاری', 'ژئواکونومی انرژی']},
-        {"id": 'operational_layer', "name": 'لایه عملیاتی و تاکتیکی', "category": 'layer', "desc": 'پایین\u200cترین لایه که شامل عملیات نظامی، دیپلماسی روزمره، مدیریت بحران و تصمیمات اجرایی است. این لایه، ترجمه استراتژی به عمل است.', "key_points": ['عملیات نظامی و تاکتیکی', 'دیپلماسی روزمره', 'مدیریت بحران', 'تصمیمات اجرایی']},
-        {"id": 'tawhid', "name": 'توحید', "category": 'concept', "desc": 'حقیقت بنیادین هستی و پایه تمام اندیشه اسلامی. توحید به عنوان اصل هستی\u200cشناختی، همه لایه\u200cهای دیگر را شکل می\u200cدهد.', "key_points": ['حاکمیت الهی بر تاریخ', 'هدفمندی عالم', 'تقابل حق و باطل', 'وحدت در هستی']},
-        {"id": 'mahdaviat', "name": 'مهدویت', "category": 'concept', "desc": 'باور به ظهور امام زمان (عج) و آمادگی برای آن. مهدویت به عنوان افق نهایی تاریخ و محور امیدآفرینی در اندیشه رهبری.', "key_points": ['آمادگی برای ظهور', 'افقی نهایی تاریخ', 'محور امیدآفرینی', 'جهان\u200cسالی عادلانه']},
-        {"id": 'islamic_identity', "name": 'هویت اسلامی-ایرانی', "category": 'concept', "desc": 'ترکیب هویت دینی اسلامی و هویت ملی ایرانی که اساس منحصر به فرد بودن نظام را تشکیل می\u200cدهد. این هویت دو سطحی، منبع قدرت و تاب\u200cآوری است.', "key_points": ['پیوستگی دین و ملت', 'تاریخ تمدنی مشترک', 'زبان فارسی به عنوان رابط', 'میراث فرهنگی مشترک']},
-        {"id": 'velayat_faqih', "name": 'ولایت فقیه', "category": 'concept', "desc": 'نظریه سیاسی فقهی شیعه که بر لزوم رهبری فقیه عادل در دوران غیبت تأکید دارد. این مفهوم، ستون اصلی ساختار سیاسی نظام است.', "key_points": ['رهبری شرعی', 'ثقل وحدت ملی', 'هدایت جامعه', 'حفظ ارزش\u200cهای انقلاب']},
-        {"id": 'resistance', "name": 'مقاومت', "category": 'concept', "desc": 'مفهوم مرکزی استراتژیک که به معنای ایستادگی در برابر استکبار و عدم تسلیم در برابر فشارهاست. مقاومت هم دفاعی و هم تهاجمی است.', "key_points": ['ایستادگی در برابر استکبار', 'عدم تسلیم در برابر فشار', 'دفاع فعال', 'ابتکار عمل']},
-        {"id": 'justice', "name": 'عدالت', "category": 'value', "desc": 'هدف اصلی نظام اسلامی و یکی از سه ارزش بنیادین (ایمان، عدالت، کرامت). عدالت در تمام ابعاد زندگی فردی و اجتماعی دنبال می\u200cشود.', "key_points": ['عدالت توزیعی', 'عدالت رویه\u200cای', 'حمایت از مستضعفان', 'برابری پیش از قانون']},
-        {"id": 'human_dignity', "name": 'کرامت انسانی', "category": 'value', "desc": 'ارزش ذاتی انسان که بر اساس فطرت الهی به او بخشیده شده است. حفظ کرامت انسان، هدف اصلی سیاست و اقتصاد است.', "key_points": ['فطرت الهی انسان', 'اختیار و مسئولیت', 'رشد و تعالی', 'محوریت انسان در توسعه']},
-        {"id": 'end_of_history', "name": 'نظریه آخرالزمان', "category": 'theory', "desc": 'نظریه فرانسیس فوکویاما که ادعا می\u200cکند با سقوط کمونیسم، لیبرال دموکراسی به عنوان نهایی\u200cترین شکل حکومت ظاهر شده و تاریخ در معنای ایدئولوژیک به پایان رسیده است.', "key_points": ['فرانسیس فوکویاما', 'پایان ایدئولوژی\u200cها', 'لیبرال دموکراسی به عنوان نهایی\u200cترین شکل', 'نقد شده از سوی اندیشه اسلامی']},
-        {"id": 'global_village', "name": 'دهکده جهانی', "category": 'theory', "desc": 'نظریه مارشال مک\u200cلوهان که پیش\u200cبینی می\u200cکند فناوری\u200cهای ارتباطی جهان را به یک دهکده واحد تبدیل می\u200cکند و مرزهای جغرافیایی بی\u200cمعنی می\u200cشوند.', "key_points": ['مارشال مک\u200cلوهان', 'فناوری\u200cهای ارتباطی', 'از بین رفتن مرزها', 'فرصت و تهدید همزمان']},
-        {"id": 'clash_of_civilizations', "name": 'برخورد تمدن\u200cها', "category": 'theory', "desc": 'نظریه ساموئل هانتینگتون که ادعا می\u200cکند در جهان پس از جنگ سرد، منبع اصلی تعارضات فرهنگی و تمدنی خواهد بود نه ایدئولوژیک یا اقتصادی.', "key_points": ['ساموئل هانتینگتون', 'جنگ فرهنگی در آینده', 'تمدن اسلامی در مقابل غرب', 'چارچوب تحلیل جنگ تمدنی']},
-        {"id": 'soft_power', "name": 'قدرت نرم', "category": 'theory', "desc": 'مفهوم جوزف نای که به توانایی جذب و همدلی بدون استفاده از زور یا پول اشاره دارد. قدرت نرم از فرهنگ، ارزش\u200cها و سیاست\u200cهای یک کشور سرچشمه می\u200cگیرد.', "key_points": ['جوزف نای', 'جذب به جای اجبار', 'فرهنگ و ارزش\u200cها', 'دیپلماسی عمومی']},
-        {"id": 'cognitive_war', "name": 'جنگ شناختی', "category": 'theory', "desc": 'نوعی جنگ که در آن هدف اصلی، تغییر ادراک، باورها و نگرش\u200cهاست تا کنترل ذهن و تصمیم\u200cگیری مخاطب. مهم\u200cترین بُعد جنگ ترکیبی مدرن.', "key_points": ['کنترل ادراک', 'مهندسی ذهن عمومی', 'روایت\u200cپردازی', 'جنگ اطلاعاتی']},
-        {"id": 'hybrid_warfare', "name": 'جنگ ترکیبی', "category": 'theory', "desc": 'ترکیب همزمان ابزارهای نظامی، اطلاعاتی، اقتصادی، دیپلماتیک و سایبری برای دستیابی به اهداف استراتژیک بدون اعلام جنگ رسمی.', "key_points": ['چندبُعدی بودن', 'عدم اعلام جنگ رسمی', 'استفاده از ابزارهای متنوع', 'به\u200cکارگیری در عصر حاضر علیه ایران']},
-        {"id": 'rahbar_statements', "name": 'بیانات رهبر معظم', "category": 'document', "desc": 'مجموعه سخنرانی\u200cها، پیام\u200cها و فرمایشات رهبر معظم انقلاب اسلامی که منبع اصلی استخراج منظومه فکری است.', "key_points": ['منبع اصلی اندیشه', 'سخنرانی\u200cها و پیام\u200cها', 'فرمایشات عملیاتی', 'راهنمای کل نظام']},
-        {"id": 'faramtan_analysis', "name": 'تحلیل فرامتنی راهبردی', "category": 'document', "desc": 'سند جامع تحلیل فرامتنی که در سه لایه گفتمانی، ساختاری و عملیاتی، پیام\u200cهای رهبری را واکاوی می\u200cکند و معماری داده اپلیکیشن را پیشنهاد می\u200cدهد.', "key_points": ['سه لایه تحلیل', 'الگوریتم ۶ مرحله\u200cای', 'معماری داده', 'نسخه ۳.۰.۰']},
-        {"id": 'ramadan_war', "name": 'تحلیل جنگ رمضان', "category": 'document', "desc": 'تحلیل راهبردی چرایی و نشانگان پیروزی جمهوری اسلامی ایران در «جنگ تحمیلی سوم / رمضان» توسط دفتر عقیدتی سیاسی فرماندهی معظم کل قوا.', "key_points": ['جنگ تحمیلی سوم', 'پیروزی در عرصه بین\u200cالملل', 'تغییر معادلات قدرت', 'اثربخشی استراتژی بازدارندگی']},
-        {"id": 'battle_geometry', "name": 'هندسه نبرد', "category": 'document', "desc": 'جزوه\u200cای در مورد دشمن\u200cشناسی که شامل ماهیت دشمنی، انواع دشمن، ابزارها، میدان\u200cهای نفوذ و روش مقابله است.', "key_points": ['دشمن\u200cشناسی', 'انواع دشمن (بیرونی، درونی، فرهنگی)', 'میدان\u200cهای نفوذ', 'روش\u200cهای مقابله']},
-        {"id": 'modernist_clerics', "name": 'روحانیون نوگرا یا آخوندهای پاپیونی', "category": 'document', "desc": 'تحلیل جریان\u200cشناسی فرهنگی-اجتماعی-سیاسی گروهی با ظاهر دینی اما با گرایش\u200cهای غرب\u200cگرا، لیبرال یا سکولار در تاریخ معاصر ایران.', "key_points": ['جریان\u200cشناسی فرهنگی', 'گرایش غرب\u200cگرا در روحانیت', 'انحراف از مسیر انقلاب', 'تحلیل تاریخی']},
-        {"id": 'geography_theories', "name": 'جغرافیا نظریه\u200cها برای تسلط بر جهان', "category": 'document', "desc": 'بررسی نظریه\u200cهای ژئوپلیتیک غربی که برای توجیه سلطه\u200cطلبی غرب به کار گرفته شده\u200cاند، شامل نظریه\u200cهای فوکویاما، مک\u200cلوهان، هانتینگتون و توافلر.', "key_points": ['نظریه\u200cهای ژئوپلیتیک غربی', 'تسلط\u200cطلبی جهانی', 'چهار نظریه اصلی', 'تحلیل نقدی از منظر اسلامی']},
-        {"id": 'framework_pdf', "name": 'چارچوب کلان منظومه فکری', "category": 'document', "desc": 'چارچوب تحقیقاتی جامع برای مطالعه منظومه فکری رهبری در ۹ لایه هستی\u200cشناختی، انسان\u200cشناختی، معرفت\u200cشناسی، ارزش\u200cشناسی، جامعه\u200cشناسی، تاریخ\u200cشناسی، سیاست\u200cشناسی، اقتصادشناسی و دفاع\u200cشناسی.', "key_points": ['۹ لایه تحقیقاتی', 'از هستی\u200cشناسی تا دفاع\u200cشناسی', 'چارچوب نظام\u200cمند', 'پایگاه پژوهشی']},
-        {"id": 'arrogance', "name": 'استکبار جهانی', "category": 'enemy', "desc": 'سامانه سلطه\u200cگرا که به رهبری آمریکا در تلاش برای حاکمیت جهانی و مقابله با پروژه\u200cهای تمدنی جایگزین است.', "key_points": ['رهبری آمریکا', 'سامانه سلطه\u200cگرا', 'مقابله با اسلام', 'چندبُعدی بودن قدرت']},
-        {"id": 'israel', "name": 'رژیم صهیونیستی', "category": 'enemy', "desc": 'رژیم اشغالی فلسطین که به عنوان اصلی\u200cترین تهدید منطقه\u200cای و عنصر ناپایدارساز خاورمیانه شناخته می\u200cشود.', "key_points": ['اشغال فلسطین', 'تهدید منطقه\u200cای', 'وابستگی به آمریکا', 'جرایم جنگی']},
-        {"id": 'cultural_invasion', "name": 'تهاجم فرهنگی', "category": 'enemy', "desc": 'جریان سیستماتیک تحمیل فرهنگ، ارزش\u200cها و سبک زندگی غربی به جوامع هدف با هدف از بین بردن هویت و ارزش\u200cهای بومی.', "key_points": ['تحمیل فرهنگ غربی', 'از بین بردن هویت', 'ابزار: رسانه، اینترنت، هنر', 'هدف: بی\u200cهویت\u200cسازی']},
-        {"id": 'sanctions', "name": 'تحریم\u200cهای اقتصادی', "category": 'enemy', "desc": 'ابزار اقتصادی استکبار برای فشار آوردن بر ایران و ایجاد نارضایتی اجتماعی. بخشی از جنگ ترکیبی علیه نظام اسلامی.', "key_points": ['جنگ اقتصادی', 'فشار اجتماعی', 'بخش از جنگ ترکیبی', 'ناموفق بودن در اهداف اصلی']},
-        {"id": 'cognitive_invasion', "name": 'تهاجم شناختی', "category": 'enemy', "desc": 'تلاش سیستماتیک دشمن برای تغییر باورها، ارزش\u200cها و ادراک جامعه هدف از طریق رسانه\u200cها، شبکه\u200cهای اجتماعی و تولید محتوای هدفمند.', "key_points": ['تغییر باورها و ارزش\u200cها', 'شبکه\u200cهای اجتماعی', 'تولید محتوای هدفمند', 'ایجاد شک و شبهه']},
-        {"id": 'deterrence', "name": 'بازدارندگی فعال', "category": 'strategy', "desc": 'استراتژی اصلی دفاعی ایران که بر مبنای ایجاد هزینه\u200cهای غیرقابل قبول برای دشمن در صورت تجاوز بنا شده است. بازدارندگی هم نظامی و هم غیرنظامی است.', "key_points": ['ایجاد هزینه برای دشمن', 'توانایی متقابل', 'هم نظامی و هم غیرنظامی', 'عنصر اصلی امنیت ملی']},
-        {"id": 'resistance_axis', "name": 'محور مقاومت', "category": 'strategy', "desc": 'اتحاد استراتژی کشورها و گروه\u200cهای مقاوم در منطقه که علیه استکبار و صهیونیسم ایستاده\u200cاند. این محور، قدرت ایران را در منطقه چند برابر می\u200cکند.', "key_points": ['اتحاد منطقه\u200cای', 'مقاومت علیه استکبار', 'گسترش قدرت ایران', 'چندقطبی شدن منطقه']},
-        {"id": 'jihad_tabyeen', "name": 'جهاد تبیین', "category": 'strategy', "desc": 'تلاش فعال و سازمان\u200cیافته برای روشن\u200cسازی حقایق، پاسخگویی به شبهات و معرفی صحیح ارزش\u200cهای نظام اسلامی در برابر تبلیغات منفی دشمن.', "key_points": ['روشن\u200cسازی حقایق', 'پاسخگویی به شبهات', 'معرفی صحیح اسلام', 'مقابله با تبلیغات منفی']},
-        {"id": 'resistive_economy', "name": 'اقتصاد مقاومتی', "category": 'strategy', "desc": 'استراتژی اقتصادی که هدف آن کاهش وابستگی به خارج، تقویت تولید داخلی و ایجاد تاب\u200cآوری در برابر تحریم\u200cها و فشارهای اقتصادی است.', "key_points": ['کاهش وابستگی خارجی', 'تقویت تولید داخلی', 'تاب\u200cآوری اقتصادی', 'مقاومت در برابر تحریم\u200cها']},
-        {"id": 'look_east', "name": 'نگاه به شرق', "category": 'strategy', "desc": 'استراتژی دیپلماتیک و اقتصادی برای تقویت روابط با کشورهای شرقی مانند چین، روسیه و هند به عنوان بخشی از سیاست چندجانبه\u200cگرایی و کاهش وابستگی به غرب.', "key_points": ['چندجانبه\u200cگرایی', 'روابط با چین و روسیه', 'کاهش وابستگی به غرب', 'تعادل در روابط بین\u200cالملل']},
-        {"id": 'good_neighborliness', "name": 'سیاست همسایگی مسئولانه', "category": 'strategy', "desc": 'استراتژی دیپلماتیک ایران برای تقویت روابط با کشورهای همسایه بر اساس منافع متقابل، احترام متقابل و عدم مداخله در امور داخلی یکدیگر.', "key_points": ['تقویت روابط با همسایگان', 'منافع متقابل', 'احترام متقابل', 'عدم مداخله در امور داخلی']},
-        {"id": 'unity', "name": 'وحدت ملی', "category": 'value', "desc": 'مهم\u200cترین سرمایه و سلاح راهبردی کشور. وحدت ملی که شامل تمام اقشار، مذهب\u200cها و گروه\u200cهای ایرانی است، اساس قدرت و تاب\u200cآوری نظام است.', "key_points": ['اتحاد اقشار', 'سرمایه ملی', 'سلاح راهبردی', 'پایه تاب\u200cآوری']},
-        {"id": 'people_centrism', "name": 'مردم\u200cمحوری', "category": 'value', "desc": 'اصل بنیادین حکومت اسلامی که بر اساس آن مردم صاحب اصلی قدرت هستند و مشارکت آن\u200cها در تمام ابعاد امور کشور ضروری است.', "key_points": ['مردم به عنوان صاحب قدرت', 'مشارکت عمومی', 'مسئولیت\u200cپذیری در برابر ملت', 'پایه مشروعیت']},
-        {"id": 'science_technology', "name": 'علم و فناوری', "category": 'concept', "desc": 'موتور توسعه و پیشرفت کشور که باید در چارچوب ارزش\u200cهای اسلامی و با هدف خودکفایی و دستیابی به رتبه\u200cهای علمی جهانی دنبال شود.', "key_points": ['خودکفایی علمی', 'فناوری\u200cهای کلیدی', 'دانش\u200cبنیان\u200cها', 'نوآوری و اختراع']},
-        {"id": 'civilization_building', "name": 'تمدن\u200cسازی نوین اسلامی', "category": 'concept', "desc": 'هدف غایی نظام اسلامی که فراتر از مرزهای ملی است. ساخت تمدنی نوین بر پایه ارزش\u200cهای اسلامی که می\u200cتواند الگویی برای جهان باشد.', "key_points": ['هدف غایی نظام', 'فراتر از مرزهای ملی', 'الگوبرداری جهانی', 'ترکیب اصالت و پیشرفت']},
-        {"id": 'third_phase', "name": 'دوره سوم انقلاب', "category": 'concept', "desc": 'فاز جدیدی از مسیر انقلاب اسلامی که هدف اصلی آن تحقق پروژه تمدن\u200cسازی، عبور از مرحله استقرار و ورود به مرحله تأثیرگذاری جهانی است.', "key_points": ['پس از فاز استقرار', 'هدف: تمدن\u200cسازی', 'تأثیرگذاری جهانی', 'رهبری نسل جدید']},
-        {"id": 'new_leadership', "name": 'رهبری جدید', "category": 'concept', "desc": 'آغاز دوره جدید رهبری انقلاب اسلامی با انتخاب آیت\u200cالله سیدمجتبی خامنه\u200cای توسط مجلس خبرگان رهبری پس از شهادت آیت\u200cالله سیدعلی خامنه\u200cای.', "key_points": ['انتخاب توسط مجلس خبرگان', 'تداوم مسیر انقلاب', 'حفظ اصول و ارزش\u200cها', 'نوآوری در روش\u200cها']},
-    ],
-    "links": [
-        {"source": 'civilizational_layer', "target": 'tawhid', "value": 80},
-        {"source": 'civilizational_layer', "target": 'mahdaviat', "value": 75},
-        {"source": 'civilizational_layer', "target": 'islamic_identity', "value": 85},
-        {"source": 'civilizational_layer', "target": 'justice', "value": 70},
-        {"source": 'civilizational_layer', "target": 'human_dignity', "value": 65},
-        {"source": 'civilizational_layer', "target": 'civilization_building', "value": 90},
-        {"source": 'structural_layer', "target": 'velayat_faqih', "value": 95},
-        {"source": 'structural_layer', "target": 'deterrence', "value": 85},
-        {"source": 'structural_layer', "target": 'resistive_economy', "value": 75},
-        {"source": 'structural_layer', "target": 'science_technology', "value": 60},
-        {"source": 'structural_layer', "target": 'good_neighborliness', "value": 55},
-        {"source": 'operational_layer', "target": 'jihad_tabyeen', "value": 80},
-        {"source": 'operational_layer', "target": 'resistance_axis', "value": 75},
-        {"source": 'operational_layer', "target": 'look_east', "value": 60},
-        {"source": 'tawhid', "target": 'velayat_faqih', "value": 70},
-        {"source": 'tawhid', "target": 'justice', "value": 65},
-        {"source": 'islamic_identity', "target": 'unity', "value": 90},
-        {"source": 'islamic_identity', "target": 'people_centrism', "value": 75},
-        {"source": 'velayat_faqih', "target": 'unity', "value": 85},
-        {"source": 'velayat_faqih', "target": 'new_leadership', "value": 95},
-        {"source": 'justice', "target": 'people_centrism', "value": 80},
-        {"source": 'resistance', "target": 'deterrence', "value": 90},
-        {"source": 'resistance', "target": 'resistance_axis', "value": 85},
-        {"source": 'resistive_economy', "target": 'sanctions', "value": 85},
-        {"source": 'civilization_building', "target": 'third_phase', "value": 95},
-        {"source": 'third_phase', "target": 'new_leadership', "value": 80},
-        {"source": 'unity', "target": 'people_centrism', "value": 70},
-        {"source": 'cognitive_war', "target": 'cognitive_invasion', "value": 90},
-        {"source": 'cognitive_war', "target": 'hybrid_warfare', "value": 85},
-        {"source": 'hybrid_warfare', "target": 'sanctions', "value": 75},
-        {"source": 'hybrid_warfare', "target": 'cultural_invasion', "value": 80},
-        {"source": 'soft_power', "target": 'jihad_tabyeen', "value": 70},
-        {"source": 'clash_of_civilizations', "target": 'civilization_building', "value": 65},
-        {"source": 'end_of_history', "target": 'civilization_building', "value": 60},
-        {"source": 'global_village', "target": 'cognitive_invasion', "value": 75},
-        {"source": 'arrogance', "target": 'israel', "value": 90},
-        {"source": 'arrogance', "target": 'sanctions', "value": 85},
-        {"source": 'arrogance', "target": 'cultural_invasion', "value": 80},
-        {"source": 'arrogance', "target": 'cognitive_invasion', "value": 85},
-        {"source": 'arrogance', "target": 'hybrid_warfare', "value": 90},
-        {"source": 'israel', "target": 'resistance_axis', "value": 80},
-        {"source": 'rahbar_statements', "target": 'civilizational_layer', "value": 95},
-        {"source": 'rahbar_statements', "target": 'structural_layer', "value": 90},
-        {"source": 'rahbar_statements', "target": 'operational_layer', "value": 85},
-        {"source": 'faramtan_analysis', "target": 'rahbar_statements', "value": 90},
-        {"source": 'faramtan_analysis', "target": 'civilizational_layer', "value": 85},
-        {"source": 'ramadan_war', "target": 'deterrence', "value": 80},
-        {"source": 'ramadan_war', "target": 'operational_layer', "value": 75},
-        {"source": 'battle_geometry', "target": 'arrogance', "value": 85},
-        {"source": 'battle_geometry', "target": 'cognitive_war', "value": 70},
-        {"source": 'modernist_clerics', "target": 'cultural_invasion', "value": 65},
-        {"source": 'geography_theories', "target": 'clash_of_civilizations', "value": 90},
-        {"source": 'geography_theories', "target": 'end_of_history', "value": 85},
-        {"source": 'geography_theories', "target": 'global_village', "value": 80},
-        {"source": 'framework_pdf', "target": 'tawhid', "value": 80},
-        {"source": 'framework_pdf', "target": 'civilizational_layer', "value": 75},
-        {"source": 'deterrence', "target": 'arrogance', "value": 85},
-        {"source": 'deterrence', "target": 'israel', "value": 80},
-        {"source": 'resistance_axis', "target": 'israel', "value": 85},
-        {"source": 'jihad_tabyeen', "target": 'cognitive_invasion', "value": 80},
-        {"source": 'jihad_tabyeen', "target": 'cultural_invasion', "value": 75},
-        {"source": 'look_east', "target": 'good_neighborliness', "value": 60},
-    ],
-}
+DOCTRINE_TREE = _SEED.get("doctrine_tree", {"id": "root", "title": "—", "children": []})
+DISCOURSE_GRAPH = _SEED.get("discourse_graph", {"categories": {}, "nodes": [], "links": []})
 
 
 class DoctrineTreeSystem:
@@ -7909,7 +6113,7 @@ class DoctrineTreeSystem:
     
     def search(self, query: str) -> List[Dict[str, Any]]:
         """جستجو در عنوان و توضیح گره‌ها"""
-        q = (query or "").strip()
+        q = _s(query)
         if not q:
             return []
         return [
@@ -8035,10 +6239,6 @@ class DiscourseGraphSystem:
             "links": self.graph["links"],
             "hubs": self.hub_nodes()
         }
-
-
-
-
 
 
 # ════════════════════════════════════════════════════════════════════════════════
@@ -8935,7 +7135,7 @@ class SkillOrchestrator:
     def design_workflow(self, request: str) -> Dict[str, Any]:
         """طراحی گردش‌کار برای یک درخواست"""
         
-        r = (request or "").strip() or "درخواست نامشخص"
+        r = _s(request, "درخواست نامشخص")
         steps = []
         
         # تشخیص نوع درخواست با کلیدواژه‌ها
@@ -8987,7 +7187,6 @@ class SkillOrchestrator:
         }
 
 
-
 # ═══════════════════════════════════════════════════════════════════════════════
 # [V5.1] PDF KNOWLEDGE BASE - پایگاه دانش OCR
 # منبع: ocr_pipeline.py → pdf_texts.json
@@ -9002,7 +7201,6 @@ class PDFKnowledgeBase:
     """
     
     def __init__(self, store_path: Optional[str] = None):
-        import os as _os
         self.store_path = store_path or _os.path.join(
             _os.path.dirname(_os.path.abspath(__file__)), "pdf_texts.json"
         )
@@ -9041,7 +7239,7 @@ class PDFKnowledgeBase:
     def search(self, query: str, top: int = 5) -> List[Dict[str, Any]]:
         """جستجو در متن PDFها"""
         
-        q = (query or "").strip()
+        q = _s(query)
         if not q:
             return []
         results = []
@@ -9074,7 +7272,6 @@ class PDFKnowledgeBase:
                 for d in self.documents.values()
             ],
         }
-
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -9563,7 +7760,7 @@ class SkillPluginSystem:
     def match_trigger(self, text: str) -> List[SkillPlugin]:
         """یافتن مهارت‌هایی که تریگرشان در متن است"""
         
-        t = (text or "").strip()
+        t = _s(text)
         if not t:
             return []
         return [p for p in self._plugins.values() if p.trigger and p.trigger in t]
@@ -9654,7 +7851,7 @@ class DigitalAgentTeam:
         خروجی: تیم منتخب + نقش هر عامل + توالی اجرا
         """
         
-        r = (request or "").strip() or "درخواست نامشخص"
+        r = _s(request, "درخواست نامشخص")
         needs_research = any(w in r for w in ["تحقیق", "پژوهش", "بررسی", "رصد", "تحلیل"])
         needs_content = any(w in r for w in ["محتوا", "مقاله", "پادکست", "ویدئو", "روایت", "تولید"])
         needs_code = any(w in r for w in ["کد", "داشبورد", "مدل", "برنامه", "ML"])
@@ -9876,7 +8073,7 @@ class WargameSessionManager:
         """ایجاد نشست تازه → شناسه"""
         
         self._gc()
-        sid = (name or "").strip() or f"game-{int(self._now() * 1000) % 100000}"
+        sid = _s(name, f"game-{int(self._now() * 1000) % 100000}")
         sid = sid[:40]
         if sid in self._sessions:
             return sid    # نشست هم‌نام همان را برمی‌گرداند (idempotent)
@@ -9888,7 +8085,8 @@ class WargameSessionManager:
         return sid
     
     def _get(self, sid: Optional[str]) -> Dict[str, Any]:
-        s = sid or "default"
+        # [B12] sid غیررشته‌ای → نشست پیش‌فرض، نه کرش
+        s = sid if isinstance(sid, str) and sid else "default"
         if s not in self._sessions:
             self._sessions[s] = {"engine": WargameEngine(), "last_active": self._now()}
         self._sessions[s]["last_active"] = self._now()
@@ -9946,7 +8144,8 @@ class MissionDossierCompiler:
     def compile(self, request: str, doc_id: Optional[str] = None,
                 game_id: Optional[str] = None) -> Dict[str, Any]:
         
-        r = (request or "").strip()
+        # [B11] رفع نمونه نقض property test: request غیررشته‌ای → درست شد
+        r = _s(request)
         if not r:
             return {"error": "request الزامی است"}
         
@@ -10137,49 +8336,7 @@ class DimensionMappings:
     def to_dict(self):
         return {"dimensions": self.enriched()}
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # UTILITY FUNCTIONS & HELPERS
-# ═══════════════════════════════════════════════════════════════════════════════
-
-def create_sample_assessment() -> Dict[str, Any]:
-    """ایجاد نمونه ارزیابی"""
-    
-    return {
-        "policy": {
-            "name": "سیاست اقتصاد مقاومتی + وحدت ملی",
-            "pillars": ["ENDOGENOUS", "PEOPLE_BASED", "JUSTICE_ORIENTED"],
-            "doc_refs": ["doc-012", "doc-004"]
-        },
-        "threat": {
-            "level": "HIGH",
-            "type": "SANCTION",
-            "source": "USA",
-            "themes": ["امنیت ملی", "اقتصاد مقاومتی"]
-        },
-        "economic_data": {
-            "self_sufficiency": 0.7,
-            "diversification": 0.6,
-            "human_capital": 0.8,
-            "technology_level": 0.65,
-            "social_cohesion": 0.75,
-            "institutional_strength": 0.6
-        },
-        "civilization_indicators": {
-            "پیروزی انقلاب": True,
-            "تشکیل نظام": True,
-            "کارآمدی دولت": True,
-            "عدالت اجتماعی": False,
-            "وحدت امت": False
-        },
-        "foreign_policy_target": "RUSSIA",
-        "document_eval": {
-            "doc_id": "doc-001"
-        },
-        "pattern_eval": {
-            "pattern_id": "pattern-001"
-        }
-    }
-
 
 def run_demo():
     """اجرای نمایشی نسخه ۵"""
@@ -10285,9 +8442,7 @@ if __name__ == "__main__":
         run_demo()
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
 # END OF MODULE - VERSION 2.0.0
-# ═══════════════════════════════════════════════════════════════════════════════
 
 """
 راهنمای استفاده:
