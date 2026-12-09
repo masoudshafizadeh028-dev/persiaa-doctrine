@@ -39,6 +39,11 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional, Callable
 from urllib.parse import urlparse, parse_qs
 
+from doctrine_webhooks import (
+    DEFAULT_TIMEOUT_SECONDS, SIGNATURE_HEADER, WebhookDeliveryError,
+    send_analysis_webhook, verify_signature,
+)
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # بارگذاری موتور دکترین (نسخه ۳)
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -70,6 +75,9 @@ _ENGINE_MODULE, DoctrineEngine = _load_engine_module()
 # نمونه واحد موتور (singleton) + قفل امنیت رشته‌ای
 ENGINE = DoctrineEngine()
 _ENGINE_LOCK = threading.Lock()
+INBOUND_WEBHOOK_PATH = "/api/webhooks/inbound"
+MAX_WEBHOOK_BODY_BYTES = 128_000
+MAX_WEBHOOK_TEXT_CHARS = 12_000
 
 
 def _now() -> str:
@@ -506,6 +514,45 @@ def h_plugins_import(p, q, b) -> Dict[str, Any]:
 def h_theory(p, q, b) -> Dict[str, Any]:
     return ENGINE.evaluate_comprehensive("THEORY", {})
 
+
+def h_webhook_inbound(p, q, b) -> Dict[str, Any]:
+    """تحلیل متن/رویداد ورودی وب‌هوک با ارزیابی INTEL موجود در موتور."""
+    if not isinstance(b, dict):
+        return {"error": "بدنهٔ وب‌هوک باید یک شیء JSON باشد."}
+    event = b.get("event")
+    event_data = event if isinstance(event, dict) else {}
+    text = event_data.get("text", b.get("text"))
+    if not isinstance(text, str) or not text.strip():
+        return {"error": "فیلد text الزامی است؛ آن را در ریشه یا داخل event بفرستید."}
+    text = text.strip()
+    if len(text) > MAX_WEBHOOK_TEXT_CHARS:
+        return {"error": f"متن وب‌هوک نباید از {MAX_WEBHOOK_TEXT_CHARS} نویسه بیشتر باشد."}
+
+    modules = b.get("modules")
+    if modules is not None and (
+        not isinstance(modules, list) or len(modules) > 20
+        or any(not isinstance(item, str) for item in modules)
+    ):
+        return {"error": "modules باید فهرستی حداکثر ۲۰تایی از رشته‌ها باشد."}
+
+    event_type = event_data.get("type") or b.get("event_type")
+    if isinstance(event, str):
+        event_type = event_type or event
+    source_event = {"id": event_data.get("id", b.get("event_id")), "type": event_type}
+    source_event = {key: value for key, value in source_event.items() if value is not None}
+
+    intel_input: Dict[str, Any] = {
+        "goal": text,
+        "audience": b.get("audience", "تصمیم‌گیرنده"),
+        "sensitivity": "public",
+        "authorization": "public-authorized",
+    }
+    if modules is not None:
+        intel_input["modules"] = modules
+    with _ENGINE_LOCK:
+        result = ENGINE.evaluate_comprehensive("INTEL", intel_input)
+    return {"source_event": source_event, "analysis": _ENGINE_MODULE.serialize(result)}
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # ROUTE TABLE - جدول مسیرها (منبع واحد حقیقت برای هر دو بک‌اند)
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -533,6 +580,7 @@ ROUTES: List[Dict[str, Any]] = [
     {"method": "POST", "path": "/api/evaluate",               "handler": h_evaluate,           "summary": "اجرای ارزیابی → task_id"},
     {"method": "POST", "path": "/api/investigate",            "handler": h_investigate,        "summary": "مأموریت اطلاعاتی → task_id"},
     {"method": "POST", "path": "/api/mission",                "handler": h_mission,            "summary": "قرارداد مأموریت + صف تأیید"},
+    {"method": "POST", "path": INBOUND_WEBHOOK_PATH,            "handler": h_webhook_inbound,    "summary": "تحلیل رویداد/متن ورودی با HMAC و ارسال نتیجهٔ امضاشده"},
     {"method": "GET",  "path": "/api/status/{task_id}",       "handler": h_status,             "summary": "وضعیت وظیفه {status, logs, result}"},
     # ── متا ──
     # ── ماژول‌های V4 (درخت منظومه، گراف گفتمانی، ...) ──
@@ -617,12 +665,43 @@ def dispatch(method: str, path: str, query: Dict[str, List[str]],
         return {"error": f"خطای داخلی: {exc}"}
 
 
+def process_inbound_webhook(raw_body: bytes, supplied_signature: str | None):
+    """پردازش یک درخواست ورودی؛ این تابع مشترک بین FastAPI و stdlib است."""
+    if not raw_body:
+        return {"error": "بدنهٔ وب‌هوک خالی است."}, 400
+    if len(raw_body) > MAX_WEBHOOK_BODY_BYTES:
+        return {"error": "بدنهٔ وب‌هوک از سقف ۱۲۸ کیلوبایت بیشتر است."}, 413
+    secret = os.environ.get("DOCTRINE_WEBHOOK_SECRET")
+    if not secret:
+        return {"error": "وب‌هوک ورودی فعال نیست؛ DOCTRINE_WEBHOOK_SECRET تنظیم نشده است."}, 503
+    if not verify_signature(raw_body, supplied_signature, secret):
+        return {"error": "امضای HMAC وب‌هوک معتبر نیست."}, 401
+    try:
+        body = json.loads(raw_body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return {"error": "بدنهٔ وب‌هوک باید JSON معتبر UTF-8 باشد."}, 400
+    if not isinstance(body, dict):
+        return {"error": "بدنهٔ وب‌هوک باید یک شیء JSON باشد."}, 400
+
+    result = dispatch("POST", INBOUND_WEBHOOK_PATH, {}, body)
+    if not isinstance(result, dict) or "error" in result:
+        return result, 400
+    try:
+        send_analysis_webhook(result, timeout=DEFAULT_TIMEOUT_SECONDS)
+    except WebhookDeliveryError as exc:
+        return {
+            "error": f"تحلیل انجام شد، اما ارسال وب‌هوک خروجی شکست خورد: {exc}",
+            "analysis": result,
+        }, 502
+    return result, 200
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # BACKEND 1: سرور استاندارد Python (بدون هیچ وابستگی)
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def run_stdlib_server(host: str, port: int) -> None:
-    """سرور HTTP چندرشته‌ای با کتابخانه استاندارد"""
+def build_stdlib_server(host: str = "127.0.0.1", port: int = 0):
+    """ساخت سرور HTTP برای استفادهٔ اجرایی و آزمون یکپارچه."""
     
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     
@@ -640,6 +719,22 @@ def run_stdlib_server(host: str, port: int) -> None:
         def _handle(self, method: str) -> None:
             parsed = urlparse(self.path)
             query = parse_qs(parsed.query)
+
+            if method == "POST" and parsed.path == INBOUND_WEBHOOK_PATH:
+                try:
+                    length = int(self.headers.get("Content-Length", 0) or 0)
+                except ValueError:
+                    self._send_json({"error": "طول درخواست معتبر نیست."}, 400)
+                    return
+                if length > MAX_WEBHOOK_BODY_BYTES:
+                    self._send_json({"error": "بدنهٔ وب‌هوک از سقف ۱۲۸ کیلوبایت بیشتر است."}, 413)
+                    return
+                raw_body = self.rfile.read(length) if length > 0 else b""
+                result, status = process_inbound_webhook(
+                    raw_body, self.headers.get(SIGNATURE_HEADER)
+                )
+                self._send_json(result, status)
+                return
             
             body = None
             if method in ("POST", "PUT"):
@@ -667,13 +762,18 @@ def run_stdlib_server(host: str, port: int) -> None:
             self.send_response(204)
             self.send_header("Access-Control-Allow-Origin", "*")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Headers", f"Content-Type, {SIGNATURE_HEADER}")
             self.end_headers()
         
         def log_message(self, fmt, *args):
             print(f"[{_now()}] {self.address_string()} {fmt % args}")
     
-    server = ThreadingHTTPServer((host, port), DoctrineHandler)
+    return ThreadingHTTPServer((host, port), DoctrineHandler)
+
+
+def run_stdlib_server(host: str, port: int) -> None:
+    """سرور HTTP چندرشته‌ای با کتابخانه استاندارد"""
+    server = build_stdlib_server(host, port)
     print("═" * 60)
     print(f"سرویس API موتور دکترین (stdlib) → http://{host}:{port}")
     print(f"فهرست مسیرها: http://{host}:{port}/")
@@ -718,10 +818,36 @@ def build_fastapi_app():
         if handler is None:
             continue  # مسیر / به‌صورت دستی زیر ساخته می‌شود
         
-        def _make_endpoint(h):
+        def _make_endpoint(h, is_webhook=False):
             async def endpoint(request: Request):
                 query = dict(request.query_params)
                 query_lists = {k: [v] for k, v in query.items()}
+                if is_webhook:
+                    announced_length = request.headers.get("content-length")
+                    if announced_length is not None:
+                        try:
+                            announced_length = int(announced_length)
+                        except ValueError:
+                            return JSONResponse({"error": "طول درخواست معتبر نیست."}, status_code=400)
+                        if announced_length < 0:
+                            return JSONResponse({"error": "طول درخواست معتبر نیست."}, status_code=400)
+                        if announced_length > MAX_WEBHOOK_BODY_BYTES:
+                            return JSONResponse(
+                                {"error": "بدنهٔ وب‌هوک از سقف ۱۲۸ کیلوبایت بیشتر است."},
+                                status_code=413,
+                            )
+                    raw_body = bytearray()
+                    async for chunk in request.stream():
+                        if len(raw_body) + len(chunk) > MAX_WEBHOOK_BODY_BYTES:
+                            return JSONResponse(
+                                {"error": "بدنهٔ وب‌هوک از سقف ۱۲۸ کیلوبایت بیشتر است."},
+                                status_code=413,
+                            )
+                        raw_body.extend(chunk)
+                    result, status = process_inbound_webhook(
+                        bytes(raw_body), request.headers.get(SIGNATURE_HEADER)
+                    )
+                    return JSONResponse(result, status_code=status)
                 body = None
                 if request.method in ("POST", "PUT"):
                     try:
@@ -734,7 +860,7 @@ def build_fastapi_app():
             return endpoint
         
         app.router.add_api_route(
-            path, _make_endpoint(handler),
+            path, _make_endpoint(handler, path == INBOUND_WEBHOOK_PATH),
             methods=[route["method"]],
             name=route["path"].replace("/api/", "").replace("/", "_") or "root",
             summary=summary,

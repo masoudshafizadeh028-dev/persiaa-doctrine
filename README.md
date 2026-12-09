@@ -3,7 +3,7 @@
 > **نسخه ۶.۲.۰** — سامانه تحلیلی چندلایه با معماری پلاگین قابل توسعه · کارخانه نرم‌افزاری (تست property + ناوردایی)
 
 [![tests](https://img.shields.io/badge/selftest-51%2F51-brightgreen)]()
-[![property-tests](https://img.shields.io/badge/tests-79%20pytest%20%2B%20node-green)]()
+[![property-tests](https://img.shields.io/badge/tests-87%20pytest%20%2B%20node-green)]()
 [![CI](https://img.shields.io/badge/CI-flake8%20%2B%20pytest%20%2B%20selftest-blue)]() [![python](https://img.shields.io/badge/python-3.10%2B-blue)]() [![license](https://img.shields.io/badge/license-MIT-lightgrey)]()
 
 ## 📦 چه چیزی در این مخزن است؟
@@ -17,7 +17,7 @@
 | `ocr_pipeline.py` | خط لوله OCR فارسی PDF (tesseract fas+eng + لایه متنی NFKC) |
 | `pdf_texts.json` | پایگاه متن استخراج‌شده ۸ سند (۱۱۴ صفحه) |
 | `doctrine_data.json` | داده‌های seed موتور (اسناد/درخت/گراف) — تفکیک داده از کد [v6.2] |
-| `tests/` | تست‌های property (hypothesis) + ناوردایی + تست node — ۷۹+۶ | [v6.2] |
+| `tests/` | تست‌های property (hypothesis) + ناوردایی + تست node — ۸۷+۶ | [v6.2] |
 | `Makefile` | درگاه‌های یک‌فرمانی: `make verify` / `make test` / `make release` | [v6.2] |
 | `COMPLAINTS.md` | گزارش شکایت عامل‌ها + شاخص بدهی ماژول‌ها | [v6.2] |
 | `CHANGELOG.md` | سیر نسخه‌ها و باگ‌ها (B1–B13) | [v6.2] |
@@ -68,10 +68,44 @@ curl -X POST localhost:8000/api/wargame \
      -d '{"action":"play","option":"strait_drill","game":"player-1"}'
 ```
 
+## 🔁 وب‌هوک ورودی و خروجی
+
+`POST /api/webhooks/inbound` یک رویداد یا متن را می‌گیرد، آن را با ارزیابی `INTEL` تحلیل می‌کند و نتیجه را همان‌جا برمی‌گرداند. شکل‌های ورودی پشتیبانی‌شده:
+
+```json
+{"text":"متن یا گزارش برای تحلیل"}
+```
+
+```json
+{"event":{"id":"evt-42","type":"report.created","text":"متن یا گزارش برای تحلیل"}}
+```
+
+برای فعال‌کردن ورودی و خروجی، یک راز مشترک تنظیم کنید؛ URL خروجی اختیاری است. اگر URL تنظیم شود، پس از تحلیل موفقِ هر درخواست ورودی، رویداد `analysis.completed` به آن POST می‌شود.
+
+```bash
+export DOCTRINE_WEBHOOK_SECRET='یک-راز-تصادفی-قوی'
+export DOCTRINE_WEBHOOK_URL='https://receiver.example/webhooks/doctrine'  # اختیاری
+python3 doctrine_api.py --backend stdlib
+```
+
+امضای ورودی روی **بایت‌های دقیق بدنهٔ خام** با HMAC-SHA256 محاسبه می‌شود و در سرآیند `X-Doctrine-Signature` با قالب `sha256=<hex>` می‌آید. نمونهٔ فراخوانی:
+
+```bash
+BODY='{"event":{"id":"evt-42","type":"report.created","text":"گزارش مورد بررسی"}}'
+SIGNATURE=$(printf '%s' "$BODY" | python3 -c 'import hashlib,hmac,os,sys; print("sha256=" + hmac.new(os.environ["DOCTRINE_WEBHOOK_SECRET"].encode(), sys.stdin.buffer.read(), hashlib.sha256).hexdigest())')
+curl -X POST http://127.0.0.1:8000/api/webhooks/inbound \
+  -H 'Content-Type: application/json' \
+  -H "X-Doctrine-Signature: $SIGNATURE" \
+  --data-binary "$BODY"
+```
+
+وب‌هوک خروجی همین سرآیند امضا را برای بدنهٔ JSON ارسالی می‌فرستد و `X-Doctrine-Event: analysis.completed` را نیز دارد. مهلت پاسخ‌گویی مقصد ۵ ثانیه است. امضای نامعتبر پاسخ `401`، تنظیم‌نبودن راز پاسخ `503` و شکست HTTP/اتصال خروجی پاسخ `502` می‌دهد؛ در خطای خروجی، نتیجهٔ تحلیل هم در پاسخ خطا حفظ می‌شود. متن ورودی حداکثر ۱۲هزار نویسه و بدنه حداکثر ۱۲۸ کیلوبایت است. URL خروجی تنظیم‌نشده یعنی ارسال خروجی خاموش است.
+
 ## 🧪 تست و ناوردایی (v6.2)
 
 ```bash
 make test            # pytest: باگ‌های تاریخی B1–B13 → property test + ناوردایی I1–I10
+python3 -m pytest tests/test_webhooks.py -q   # آزمون یکپارچهٔ API وب‌هوک؛ ارسال بیرونی mock شده است
 node tests/test_store_js.mjs   # باگ B9 (opaque origin) سمت JS
 ```
 
