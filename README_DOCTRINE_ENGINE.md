@@ -58,6 +58,22 @@ curl -X POST localhost:8000/api/wargame -d '{"action":"play","option":"strait_dr
 curl -X POST localhost:8000/api/plugins/import -d '{"skills":[{"id":"x","name":"...","trigger":"...","objective":"..."}]}'
 ```
 
+## وب‌هوک رویداد و تحلیل
+
+`POST /api/webhooks/inbound` ورودی `{"text":"..."}` یا `{"event":{"id":"...","type":"...","text":"..."}}` را می‌پذیرد و متن را با ارزیابی `INTEL` تحلیل می‌کند. امضای HMAC-SHA256 روی بایت‌های خام بدنه، در سرآیند `X-Doctrine-Signature: sha256=<hex>` الزامی است.
+
+```bash
+export DOCTRINE_WEBHOOK_SECRET='یک-راز-تصادفی-قوی'
+export DOCTRINE_WEBHOOK_URL='https://receiver.example/webhooks/doctrine'  # اختیاری
+python3 doctrine_api.py --backend stdlib
+```
+
+اگر `DOCTRINE_WEBHOOK_URL` تنظیم باشد، پس از تحلیل موفق ورودی، یک POST با رویداد `analysis.completed` و امضای همان راز مشترک ارسال می‌شود. مهلت پاسخ ۵ ثانیه است؛ شکست ارسال با پاسخ `502` و نتیجهٔ تحلیل گزارش می‌شود. راز و URL در log چاپ نمی‌شوند. سقف بدنه ۱۲۸ کیلوبایت و سقف متن ۱۲هزار نویسه است. آزمون API بدون درخواست واقعی به مقصد بیرونی اجرا می‌شود:
+
+```bash
+python3 -m pytest tests/test_webhooks.py -q
+```
+
 ## 🧬 سیر نسخه‌ها
 
 v1 ← v2 ← v3 ← v4 ← v5 ← v5.1 ← v5.2 ← v6.0 ← **v6.1 (ممیزی دوم: امنیت پلاگین + همزمانی + دوسیه‌ساز)**
