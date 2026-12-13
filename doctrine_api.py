@@ -98,13 +98,40 @@ def allowed_origins() -> List[str]:
     return origins or list(DEFAULT_ALLOWED_ORIGINS)
 
 
+# مسیرهای GET صرفاً خواندنی که بدون کلید آزادند. هر GET دیگری زیر /api/
+# (اجرای مهارت، pipeline، orchestrate، selftest، export و مانندشان) ارزیابی
+# اجرا می‌کند یا حالت را تغییر می‌دهد، پس مثل نوشتن کلید می‌خواهد؛ مسیر تازه
+# هم به‌صورت پیش‌فرض محافظت‌شده است تا معافیت کلی GET دوباره حفره نسازد.
+PUBLIC_GET_PATHS = frozenset({
+    "/", "/api/system", "/api/documents", "/api/search",
+    "/api/skills", "/api/plugins", "/api/patterns", "/api/roadmap",
+})
+PUBLIC_GET_PREFIXES = ("/api/documents/", "/api/patterns/", "/api/status/")
+
+
+def _is_public_get(path: str) -> bool:
+    return path in PUBLIC_GET_PATHS or path.startswith(PUBLIC_GET_PREFIXES)
+
+
+def _needs_rate_limit(method: str, path: str) -> bool:
+    """نوشتن و GET اجرایی سقف نرخ دارند؛ GET خواندنی و OPTIONS ندارند."""
+    if method.upper() == "OPTIONS":
+        return False
+    if method.upper() in ("GET", "HEAD") and _is_public_get(path):
+        return False
+    return True
+
+
 def authorize_write(method: str, path: str, headers) -> Optional[tuple]:
-    """نگهبان مشترک هر دو بک‌اند: GET آزاد، وب‌هوک با HMAC خودش، بقیهٔ نوشتن‌ها با کلید.
+    """نگهبان مشترک هر دو بک‌اند: GET خواندنی آزاد، وب‌هوک با HMAC خودش،
+    بقیه (نوشتن و GET اجرایی) با کلید.
 
     خروجی None یعنی مجاز؛ وگرنه (بدنهٔ خطا، کد وضعیت). اگر کلید در محیط
     تنظیم نشده باشد fail-closed است (۵۰۳)، درست مثل وب‌هوک.
     """
-    if method.upper() in ("GET", "HEAD", "OPTIONS"):
+    if method.upper() == "OPTIONS":
+        return None
+    if method.upper() in ("GET", "HEAD") and _is_public_get(path):
         return None
     if path == INBOUND_WEBHOOK_PATH:
         return None
@@ -797,7 +824,7 @@ def build_stdlib_server(host: str = "127.0.0.1", port: int = 0):
             if denied is not None:
                 self._send_json(denied[0], denied[1])
                 return
-            if method in ("POST", "PUT") and not check_rate_limit(self.client_address[0]):
+            if _needs_rate_limit(method, parsed.path) and not check_rate_limit(self.client_address[0]):
                 self._send_json({"error": "محدودیت نرخ درخواست"}, 429)
                 return
             body = None
@@ -925,7 +952,7 @@ def build_fastapi_app():
                 denied = authorize_write(request.method, request.url.path, request.headers)
                 if denied is not None:
                     return JSONResponse(denied[0], status_code=denied[1])
-                if request.method in ("POST", "PUT"):
+                if _needs_rate_limit(request.method, request.url.path):
                     client_ip = request.client.host if request.client else "unknown"
                     if not check_rate_limit(client_ip):
                         return JSONResponse({"error": "محدودیت نرخ درخواست"}, status_code=429)
