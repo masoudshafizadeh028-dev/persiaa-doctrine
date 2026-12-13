@@ -91,3 +91,25 @@ def test_oversized_body_rejected(monkeypatch):
         assert status == 413
     finally:
         server.shutdown()
+
+
+def test_executing_get_requires_api_key(monkeypatch):
+    """GET اجرایی (مثل اجرای مهارت) نباید از معافیت کلی GET رد شود."""
+    monkeypatch.setenv("PERSHIAA_API_KEY", "test-key")
+    doctrine_api._rate_hits.clear()
+    server, base = _serve()
+    try:
+        for path in ("/api/skills/prompt-engineer", "/api/pipeline?topic=x",
+                     "/api/selftest", "/api/export"):
+            status, _, _ = _request(base, "GET", path)
+            assert status == 401, path
+        status, _, _ = _request(
+            base, "GET", "/api/skills/prompt-engineer",
+            headers={"X-API-Key": "test-key"},
+        )
+        assert status == 200
+        # کاتالوگ خواندنی همچنان بدون کلید آزاد است
+        status, _, _ = _request(base, "GET", "/api/skills")
+        assert status == 200
+    finally:
+        server.shutdown()
