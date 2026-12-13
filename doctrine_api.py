@@ -30,11 +30,14 @@
 """
 
 import argparse
+import hmac
 import importlib.util
 import json
 import os
 import re
 import threading
+import time
+from collections import deque
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Callable
 from urllib.parse import urlparse, parse_qs
@@ -78,6 +81,57 @@ _ENGINE_LOCK = threading.Lock()
 INBOUND_WEBHOOK_PATH = "/api/webhooks/inbound"
 MAX_WEBHOOK_BODY_BYTES = 128_000
 MAX_WEBHOOK_TEXT_CHARS = 12_000
+MAX_BODY_BYTES = 256_000
+API_KEY_ENV = "PERSHIAA_API_KEY"
+ALLOWED_ORIGINS_ENV = "PERSHIAA_ALLOWED_ORIGINS"
+DEFAULT_ALLOWED_ORIGINS = ("http://127.0.0.1:8000", "http://localhost:8000")
+RATE_LIMIT_REQUESTS = 30
+RATE_LIMIT_WINDOW_SECONDS = 60
+_rate_lock = threading.Lock()
+_rate_hits: Dict[str, deque] = {}
+
+
+def allowed_origins() -> List[str]:
+    """فهرست مجاز CORS از محیط؛ پیش‌فرض فقط لوکال‌هاست."""
+    raw = os.environ.get(ALLOWED_ORIGINS_ENV, "")
+    origins = [item.strip() for item in raw.split(",") if item.strip()]
+    return origins or list(DEFAULT_ALLOWED_ORIGINS)
+
+
+def authorize_write(method: str, path: str, headers) -> Optional[tuple]:
+    """نگهبان مشترک هر دو بک‌اند: GET آزاد، وب‌هوک با HMAC خودش، بقیهٔ نوشتن‌ها با کلید.
+
+    خروجی None یعنی مجاز؛ وگرنه (بدنهٔ خطا، کد وضعیت). اگر کلید در محیط
+    تنظیم نشده باشد fail-closed است (۵۰۳)، درست مثل وب‌هوک.
+    """
+    if method.upper() in ("GET", "HEAD", "OPTIONS"):
+        return None
+    if path == INBOUND_WEBHOOK_PATH:
+        return None
+    expected = os.environ.get(API_KEY_ENV, "")
+    if not expected:
+        return {"error": f"نوشتن فعال نیست؛ {API_KEY_ENV} تنظیم نشده است."}, 503
+    supplied = ""
+    for key, value in dict(headers).items():
+        if key.lower() == "x-api-key":
+            supplied = value or ""
+            break
+    if not supplied or not hmac.compare_digest(supplied, expected):
+        return {"error": "کلید API معتبر نیست."}, 401
+    return None
+
+
+def check_rate_limit(client_ip: str) -> bool:
+    """محدودیت نرخ سادهٔ per-IP برای نوشتن‌ها؛ True یعنی مجاز."""
+    now = time.monotonic()
+    with _rate_lock:
+        hits = _rate_hits.setdefault(client_ip or "unknown", deque())
+        while hits and now - hits[0] > RATE_LIMIT_WINDOW_SECONDS:
+            hits.popleft()
+        if len(hits) >= RATE_LIMIT_REQUESTS:
+            return False
+        hits.append(now)
+        return True
 
 
 def _now() -> str:
@@ -711,7 +765,10 @@ def build_stdlib_server(host: str = "127.0.0.1", port: int = 0):
             data = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Access-Control-Allow-Origin", "*")
+            origin = self.headers.get("Origin", "")
+            if origin in allowed_origins():
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Vary", "Origin")
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
@@ -736,13 +793,27 @@ def build_stdlib_server(host: str = "127.0.0.1", port: int = 0):
                 self._send_json(result, status)
                 return
             
+            denied = authorize_write(method, parsed.path, self.headers)
+            if denied is not None:
+                self._send_json(denied[0], denied[1])
+                return
+            if method in ("POST", "PUT") and not check_rate_limit(self.client_address[0]):
+                self._send_json({"error": "محدودیت نرخ درخواست"}, 429)
+                return
             body = None
             if method in ("POST", "PUT"):
-                length = int(self.headers.get("Content-Length", 0) or 0)
+                try:
+                    length = int(self.headers.get("Content-Length", 0) or 0)
+                except ValueError:
+                    self._send_json({"error": "طول درخواست معتبر نیست."}, 400)
+                    return
+                if length > MAX_BODY_BYTES:
+                    self._send_json({"error": "بدنه از سقف ۲۵۶ کیلوبایت بیشتر است."}, 413)
+                    return
                 if length:
                     try:
                         body = json.loads(self.rfile.read(length).decode("utf-8"))
-                    except json.JSONDecodeError:
+                    except (UnicodeDecodeError, json.JSONDecodeError):
                         self._send_json({"error": "بدنه JSON نامعتبر"}, 400)
                         return
             
@@ -760,9 +831,12 @@ def build_stdlib_server(host: str = "127.0.0.1", port: int = 0):
         
         def do_OPTIONS(self):
             self.send_response(204)
-            self.send_header("Access-Control-Allow-Origin", "*")
+            origin = self.headers.get("Origin", "")
+            if origin in allowed_origins():
+                self.send_header("Access-Control-Allow-Origin", origin)
+                self.send_header("Vary", "Origin")
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", f"Content-Type, {SIGNATURE_HEADER}")
+            self.send_header("Access-Control-Allow-Headers", f"Content-Type, X-API-Key, {SIGNATURE_HEADER}")
             self.end_headers()
         
         def log_message(self, fmt, *args):
@@ -804,9 +878,9 @@ def build_fastapi_app():
     
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_origins=allowed_origins(),
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "X-API-Key", SIGNATURE_HEADER],
     )
     
     for route in ROUTES:
@@ -848,12 +922,28 @@ def build_fastapi_app():
                         bytes(raw_body), request.headers.get(SIGNATURE_HEADER)
                     )
                     return JSONResponse(result, status_code=status)
+                denied = authorize_write(request.method, request.url.path, request.headers)
+                if denied is not None:
+                    return JSONResponse(denied[0], status_code=denied[1])
+                if request.method in ("POST", "PUT"):
+                    client_ip = request.client.host if request.client else "unknown"
+                    if not check_rate_limit(client_ip):
+                        return JSONResponse({"error": "محدودیت نرخ درخواست"}, status_code=429)
                 body = None
                 if request.method in ("POST", "PUT"):
-                    try:
-                        body = await request.json()
-                    except Exception:
-                        body = None
+                    raw_body = bytearray()
+                    async for chunk in request.stream():
+                        if len(raw_body) + len(chunk) > MAX_BODY_BYTES:
+                            return JSONResponse(
+                                {"error": "بدنه از سقف ۲۵۶ کیلوبایت بیشتر است."},
+                                status_code=413,
+                            )
+                        raw_body.extend(chunk)
+                    if raw_body:
+                        try:
+                            body = json.loads(bytes(raw_body).decode("utf-8"))
+                        except (UnicodeDecodeError, json.JSONDecodeError):
+                            return JSONResponse({"error": "بدنه JSON نامعتبر"}, status_code=400)
                 # پارامترهای مسیر از state استخراج نشد؛ از path template استفاده می‌کنیم
                 path_params = request.path_params
                 return JSONResponse(h(path_params, query_lists, body))
