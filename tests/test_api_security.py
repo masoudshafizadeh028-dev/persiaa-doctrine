@@ -113,3 +113,25 @@ def test_executing_get_requires_api_key(monkeypatch):
         assert status == 200
     finally:
         server.shutdown()
+
+
+def test_negative_content_length_rejected_stdlib(monkeypatch):
+    """Content-Length منفی در مسیر stdlib صریحاً ۴۰۰ بگیرد، نه بدنهٔ خالی یا خواندن تا پایان اتصال."""
+    import socket
+
+    monkeypatch.setenv("PERSHIAA_API_KEY", "test-key")
+    doctrine_api._rate_hits.clear()
+    server, base = _serve()
+    port = server.server_address[1]
+    try:
+        for path in (doctrine_api.INBOUND_WEBHOOK_PATH, "/api/evaluate"):
+            with socket.create_connection(("127.0.0.1", port), timeout=5) as sock:
+                sock.sendall((
+                    f"POST {path} HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+                    "Content-Type: application/json\r\nContent-Length: -1\r\n"
+                    "X-API-Key: test-key\r\nConnection: close\r\n\r\n{}"
+                ).encode())
+                response = sock.recv(4096).decode("utf-8", "replace")
+            assert " 400 " in response.splitlines()[0], (path, response[:200])
+    finally:
+        server.shutdown()
