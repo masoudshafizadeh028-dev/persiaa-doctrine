@@ -810,6 +810,9 @@ def build_stdlib_server(host: str = "127.0.0.1", port: int = 0):
                 except ValueError:
                     self._send_json({"error": "طول درخواست معتبر نیست."}, 400)
                     return
+                if length < 0:
+                    self._send_json({"error": "طول درخواست معتبر نیست."}, 400)
+                    return
                 if length > MAX_WEBHOOK_BODY_BYTES:
                     self._send_json({"error": "بدنهٔ وب‌هوک از سقف ۱۲۸ کیلوبایت بیشتر است."}, 413)
                     return
@@ -832,6 +835,9 @@ def build_stdlib_server(host: str = "127.0.0.1", port: int = 0):
                 try:
                     length = int(self.headers.get("Content-Length", 0) or 0)
                 except ValueError:
+                    self._send_json({"error": "طول درخواست معتبر نیست."}, 400)
+                    return
+                if length < 0:
                     self._send_json({"error": "طول درخواست معتبر نیست."}, 400)
                     return
                 if length > MAX_BODY_BYTES:
