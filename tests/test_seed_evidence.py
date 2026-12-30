@@ -342,3 +342,14 @@ def test_dashboard_evidence_cards_have_statusbar_and_ids():
     m = re.search(r'"independent_pages":\s*5', dash)
     assert m, "شمارندهٔ صفحهٔ مستقل در دادهٔ جاسازی‌شدهٔ داشبورد نیست"
     assert '"quotes_count": 4' in dash or '"quotes_count":4' in dash
+
+
+def test_dashboard_has_separate_independent_pages_kpi_and_readme_guide():
+    with open(_DASHBOARD, encoding="utf-8") as fh:
+        dash = fh.read()
+    assert "ev-pages-kpi" in dash
+    assert "نقل‌قول از" in dash and "صفحهٔ رسمی" in dash
+    assert "این عدد شمار سند مستقل نیست" in dash
+    readme = open(os.path.join(_ROOT, "README.md"), encoding="utf-8").read()
+    assert "افزودن یک ادعای تازه با شاهد رسمی" in readme
+    assert "statement_sha256" in readme and "ev-6-1" in readme

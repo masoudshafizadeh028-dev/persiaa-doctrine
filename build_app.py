@@ -3087,6 +3087,12 @@ const PluginSystem = (function(){
           <span class="ev-chip">صفحهٔ مستقل: <b>${fa(s.independent_pages||0)}</b></span>
         </div>
       </div>
+      <div class="panel ev-kpi ev-pages-kpi">
+        <div class="ev-kpi-label">صفحه‌های مستقل</div>
+        <div class="ev-kpi-num">${fa(s.independent_pages||0)}</div>
+        <div class="ev-kpi-sub">${fa(s.sources_with_quote||0)} نقل‌قول از ${fa(s.independent_pages||0)} صفحهٔ رسمی؛ این عدد شمار سند مستقل نیست. «${fa(ratio)}٪» سهم ادعاهایی است که شاهد کامل دارند، نه سهم صفحه‌ها.</div>
+        <div class="ev-kpi-row">${(s.pages||[]).map(pg=>`<a class="ev-page" href="https://farsi.khamenei.ir/speech-content?id=${encodeURIComponent(pg)}" target="_blank" rel="noopener">صفحهٔ ${fa(pg)}</a>`).join("")}</div>
+      </div>
       <div class="panel ev-kpi">
         <div class="ev-kpi-label">شکاف‌های شاهد <span class="mini">(بر پایهٔ شمار ادعاها)</span></div>
         ${gaps||'<div class="mini">شکافی ثبت نشده است.</div>'}
