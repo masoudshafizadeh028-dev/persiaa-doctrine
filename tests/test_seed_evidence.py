@@ -1,0 +1,245 @@
+# -*- coding: utf-8 -*-
+"""آزمون شواهد اولیهٔ ادعاهای پایه (evidence/seed_claims_evidence.json) و اتصال آن در موتور."""
+import asyncio
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import threading
+import urllib.error
+import urllib.request
+import pytest
+import doctrine_api
+import doctrine_engine as de
+from doctrine_evidence import DOCUMENTED, NEEDS_REVIEW, build_evidence_chain
+
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_EVIDENCE = os.path.join(_ROOT, "evidence", "seed_claims_evidence.json")
+_DASHBOARD = os.path.join(_ROOT, "doctrine_app.html")
+
+# ادعاهای پایه همان‌گونه که در seed موتور تعریف شده‌اند — نباید تغییر کنند.
+SEED = [
+    ("نظام سیاسی ایران بر محور ولایت فقیه و مردم‌سالاری دینی استوار است", "F", "واقعیت"),
+    ("اقتصاد مقاومتی با سه رکن درون‌زایی، برون‌نگری و مردم‌محوری تعریف می‌شود", "F", "واقعیت"),
+    ("گذار از «دولت اسلامی» به «جامعه اسلامی» مستلزم گذر از گره بوروکراسی است", "I", "ارزیابی"),
+    ("جنگ آینده عمدتاً در لایه شناختی-رسانه‌ای و سایبری تعیین می‌شود", "H", "فرضیه"),
+    ("پیوند دکترین تمدنی با زیرساخت هوش مصنوعی بومی (PerShiA) متغیر مفقوده سند اولیه بود", "M", "توصیه"),
+]
+EXPECTED_STATUS = [DOCUMENTED, DOCUMENTED, DOCUMENTED, DOCUMENTED, NEEDS_REVIEW]
+EMPTY_NOTE = "بدون شاهد اولیهٔ تأییدشده"
+
+
+def _evidence_data():
+    assert os.path.exists(_EVIDENCE), "فایل شواهد اولیه وجود ندارد"
+    with open(_EVIDENCE, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _engine_claims(engine):
+    return [c.to_dict() for c in engine.epistemic_engine.claims]
+
+
+def _get(base, path):
+    req = urllib.request.Request(base + path, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return resp.status, json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        return exc.code, json.loads(exc.read().decode("utf-8"))
+
+
+def _serve():
+    server = doctrine_api.build_stdlib_server("127.0.0.1", 0)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, "http://127.0.0.1:%d" % server.server_address[1]
+
+
+def _asgi_get(app, path):
+    async def invoke():
+        scope = {
+            "type": "http", "asgi": {"version": "3.0", "spec_version": "2.3"},
+            "http_version": "1.1", "method": "GET", "scheme": "http",
+            "path": path, "raw_path": path.encode(), "query_string": b"",
+            "root_path": "", "headers": [(b"accept", b"application/json")],
+            "client": ("127.0.0.1", 12345), "server": ("127.0.0.1", 8000),
+            "state": {},
+        }
+        incoming = [{"type": "http.request", "body": b"", "more_body": False}]
+        outgoing = []
+
+        async def receive():
+            return incoming.pop(0) if incoming else {"type": "http.disconnect"}
+
+        async def send(message):
+            outgoing.append(message)
+
+        await app(scope, receive, send)
+        status = next(m["status"] for m in outgoing if m["type"] == "http.response.start")
+        body = b"".join(m.get("body", b"") for m in outgoing
+                        if m["type"] == "http.response.body")
+        return status, json.loads(body.decode("utf-8"))
+
+    return asyncio.run(invoke())
+
+
+# ─── فایل داده ───
+
+def test_evidence_file_covers_all_seed_claims():
+    data = _evidence_data()
+    claims = data["claims"]
+    assert [c["index"] for c in claims] == [1, 2, 3, 4, 5]
+    for record, (statement, _code, _type) in zip(claims, SEED):
+        assert record["statement"] == statement
+        assert record["statement_sha256"] == hashlib.sha256(statement.encode("utf-8")).hexdigest()
+
+
+def test_every_recorded_quote_has_url_quote_date_and_confidence():
+    for record in _evidence_data()["claims"]:
+        for item in record["evidence"]:
+            assert item["url"].startswith("https://"), item
+            assert item["quote"].strip(), item
+            assert len(item["quote"].strip()) > 20, item
+            assert re.match(r"^\d{4}-\d{2}-\d{2}$", item["access_time"]), item
+            assert 0.0 <= float(item["confidence"]) <= 1.0, item
+            assert item["source"].strip(), item
+
+
+def test_claim_five_declares_no_verified_primary_source():
+    record = _evidence_data()["claims"][4]
+    assert record["evidence"] == []
+    assert EMPTY_NOTE in record["note"]
+
+
+# ─── اتصال در موتور ───
+
+def test_engine_ledger_matches_recorded_evidence(engine):
+    claims = _engine_claims(engine)
+    records = _evidence_data()["claims"]
+    for record, claim in zip(records[:4], claims[:4]):
+        assert len(claim["ledger"]) == len(record["evidence"])
+        for entry, item in zip(claim["ledger"], record["evidence"]):
+            assert entry["source"] == item["source"]
+            assert entry["url"] == item["url"]
+            assert entry["quote"] == item["quote"]
+            assert entry["access_time"] == item["access_time"]
+            assert entry["confidence"] == item["confidence"]
+            assert entry["url"].strip() and entry["quote"].strip()
+
+
+def test_claim_without_evidence_keeps_original_ledger(engine):
+    ledger = _engine_claims(engine)[4]["ledger"]
+    assert ledger == [{
+        "source": "نقشه ذهنی تمدنی m6", "url": "", "quote": "",
+        "access_time": "", "confidence": 0.5,
+    }]
+
+
+def test_seed_statement_certainty_and_type_unchanged(engine):
+    claims = _engine_claims(engine)
+    assert len(claims) == len(SEED) == 5
+    for claim, (statement, code, ctype) in zip(claims, SEED):
+        assert claim["statement"] == statement
+        assert claim["certainty_code"] == code
+        assert claim["claim_type"] == ctype
+        assert claim["provenance"] == "seed"
+
+
+def test_evidence_chain_statuses_reflect_recorded_evidence(engine):
+    chain = build_evidence_chain(_engine_claims(engine))
+    assert [c["status"] for c in chain["claims"]] == EXPECTED_STATUS
+    summary = chain["summary"]
+    assert summary["total_claims"] == 5
+    assert summary["claims_documented"] == 4
+    assert summary["claims_needing_review"] == 1
+    assert summary["verified_facts"] == 2
+    assert summary["unverified_facts"] == 0
+    assert summary["sources_with_url"] == summary["total_sources"] - 1
+    assert summary["sources_with_quote"] == summary["total_sources"] - 1
+    first = chain["claims"][0]
+    assert first["type_label"] == "واقعیت مستند"
+    assert first["verified_fact"] is True
+    assert all(step["status"] == DOCUMENTED for step in first["steps"])
+    last = chain["claims"][4]
+    assert last["needs_review"] is True
+    assert last["status_label"] == "نیازمند بازبینی"
+    assert last["steps"][0]["status"] == NEEDS_REVIEW
+    assert last["sources"][0]["quote"] == ""
+
+
+def test_incomplete_or_mismatched_evidence_is_rejected(engine):
+    claim = engine.epistemic_engine.claims[4]
+    statement = claim.statement
+    before = [l.to_dict() for l in claim.ledger]
+    attach = de.EpistemicEngine._attach_seed_evidence
+    valid = {"url": "https://example.org/x", "quote": "نقل‌قول آزمایشی کامل",
+             "source": "آزمون", "access_time": "2026-12-30", "confidence": 0.7}
+    # شاهد ناقص (بدون نقل‌قول یا بدون URL) پذیرفته نمی‌شود
+    assert attach(claim, {"statement": statement, "evidence": [dict(valid, quote="")]}, statement) is False
+    assert attach(claim, {"statement": statement, "evidence": [dict(valid, url="")]}, statement) is False
+    # اثرانگشت ناهمخوان (متن ادعا عوض شده) پذیرفته نمی‌شود
+    wrong_hash = {"statement_sha256": "0" * 64, "evidence": [valid]}
+    assert attach(claim, wrong_hash, statement) is False
+    # متن ناهمخوان پذیرفته نمی‌شود
+    assert attach(claim, {"statement": "متن دیگر", "evidence": [valid]}, statement) is False
+    assert [l.to_dict() for l in claim.ledger] == before
+    # رکورد معتبر با همان اثرانگشت پذیرفته می‌شود
+    good = {"statement": statement, "statement_sha256": de.statement_sha256(statement),
+            "evidence": [valid]}
+    assert attach(claim, good, statement) is True
+    assert [l.to_dict() for l in claim.ledger] == [dict(valid)]
+
+
+def test_missing_evidence_file_leaves_all_claims_needs_review(monkeypatch):
+    assert de.load_seed_evidence(os.path.join(_ROOT, "evidence", "does-not-exist.json")) == {}
+    monkeypatch.setattr(de, "load_seed_evidence", lambda *a, **k: {})
+    fresh = de.EpistemicEngine()
+    chain = build_evidence_chain([c.to_dict() for c in fresh.claims])
+    assert [c["status"] for c in chain["claims"]] == [NEEDS_REVIEW] * 5
+    assert chain["summary"]["claims_documented"] == 0
+    assert chain["summary"]["unverified_facts"] == 2
+    assert [c.statement for c in fresh.claims] == [s for s, _c, _t in SEED]
+
+
+# ─── API ───
+
+def test_api_stdlib_exposes_seed_evidence(monkeypatch, engine):
+    monkeypatch.delenv("PERSHIAA_API_KEY", raising=False)
+    server, base = _serve()
+    try:
+        status, body = _get(base, "/api/evidence-chain")
+    finally:
+        server.shutdown()
+    assert status == 200
+    assert [c["status"] for c in body["claims"]] == EXPECTED_STATUS
+    assert body["claims"][0]["sources"][0]["url"] == "https://farsi.khamenei.ir/speech-content?id=17226"
+    assert body["claims"][0]["sources"][0]["access_time"] == "2026-12-30"
+    assert body["summary"]["claims_documented"] == 4
+    assert body["summary"]["claims_needing_review"] == 1
+
+
+@pytest.mark.skipif(not importlib.util.find_spec("fastapi"), reason="FastAPI نصب نیست")
+def test_api_fastapi_exposes_seed_evidence(monkeypatch):
+    monkeypatch.delenv("PERSHIAA_API_KEY", raising=False)
+    app = doctrine_api.build_fastapi_app()
+    status, body = _asgi_get(app, "/api/evidence-chain")
+    assert status == 200
+    assert [c["status"] for c in body["claims"]] == EXPECTED_STATUS
+    assert body["summary"]["claims_documented"] == 4
+
+
+# ─── داشبورد تولیدشده ───
+
+def test_dashboard_embedded_chain_has_recorded_evidence():
+    assert os.path.exists(_DASHBOARD), "doctrine_app.html ساخته نشده است"
+    with open(_DASHBOARD, encoding="utf-8") as fh:
+        html = fh.read()
+    match = re.search(r"const DATA = (\{.*?\});\n", html, re.S)
+    assert match, "DATA در داشبورد پیدا نشد"
+    data = json.loads(match.group(1))
+    chain = data["evidence_chain"]
+    assert [c["status"] for c in chain["claims"]] == EXPECTED_STATUS
+    assert chain["summary"]["claims_documented"] == 4
+    assert chain["claims"][0]["sources"][0]["url"].startswith("https://farsi.khamenei.ir/")
+    assert chain["claims"][4]["needs_review"] is True
