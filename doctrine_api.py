@@ -46,6 +46,7 @@ from doctrine_webhooks import (
     DEFAULT_TIMEOUT_SECONDS, SIGNATURE_HEADER, WebhookDeliveryError,
     send_analysis_webhook, verify_signature,
 )
+from doctrine_evidence import build_evidence_chain
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # بارگذاری موتور دکترین (نسخه ۳)
@@ -105,6 +106,7 @@ def allowed_origins() -> List[str]:
 PUBLIC_GET_PATHS = frozenset({
     "/", "/api/system", "/api/documents", "/api/search",
     "/api/skills", "/api/plugins", "/api/patterns", "/api/roadmap",
+    "/api/evidence-chain",
 })
 PUBLIC_GET_PREFIXES = ("/api/documents/", "/api/patterns/", "/api/status/")
 
@@ -295,6 +297,20 @@ def h_gaps(p, q, b) -> Dict[str, Any]:
 def h_epistemic(p, q, b) -> Dict[str, Any]:
     flt = q.get("filter", [None])[0]
     return ENGINE.evaluate_comprehensive("EPISTEMIC", {"filter": flt} if flt else {})
+
+
+def h_evidence_chain(p, q, b) -> Dict[str, Any]:
+    """GET /api/evidence-chain → زنجیرهٔ شواهد تا اقدام از ادعاهای واقعی موتور"""
+    with _ENGINE_LOCK:
+        claims = [c.to_dict() for c in ENGINE.epistemic_engine.claims]
+        profile = ENGINE.epistemic_engine.epistemic_profile()
+    chain = build_evidence_chain(claims, generated=_now())
+    chain["engine_profile"] = {
+        "total_claims": profile["total_claims"],
+        "certainty_distribution": profile["distribution"],
+        "average_certainty_weight": profile["average_certainty_weight"],
+    }
+    return chain
 
 
 def h_clash(p, q, b) -> Dict[str, Any]:
@@ -656,6 +672,7 @@ ROUTES: List[Dict[str, Any]] = [
     {"method": "GET",  "path": "/api/skills/{skill_id}",      "handler": h_skill,              "summary": "اجرای یک مهارت"},
     {"method": "GET",  "path": "/api/gaps",                   "handler": h_gaps,               "summary": "عارضه‌یابی شکاف‌ها"},
     {"method": "GET",  "path": "/api/epistemic",              "handler": h_epistemic,          "summary": "اطمینان معرفتی (?filter=F|I|H|M)"},
+    {"method": "GET",  "path": "/api/evidence-chain",         "handler": h_evidence_chain,     "summary": "زنجیرهٔ شواهد تا اقدام (ادعاها، منبع‌ها و شکاف‌های شاهد)"},
     {"method": "GET",  "path": "/api/clash-matrix",           "handler": h_clash,              "summary": "ماتریس ۱۰ محوری تقابل"},
     # ── اجرای ناهمگام (منبع: index.html + agent-command-center) ──
     {"method": "POST", "path": "/api/evaluate",               "handler": h_evaluate,           "summary": "اجرای ارزیابی → task_id"},
