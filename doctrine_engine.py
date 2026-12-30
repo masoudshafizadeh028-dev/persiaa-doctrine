@@ -218,6 +218,9 @@ class DocumentCategory(Enum):
     # [V4] دسته‌های جدید
     DEFENSE_COMMAND = "فرماندهی-دفاعی"        # doc-014
     RELIGIOUS_UNITY = "مذهبی-وحدت"            # doc-015
+    # [V6.3] دسته‌های تازه برای اسناد پیکرهٔ rahbar.ir
+    CULTURAL_SOCIAL = "فرهنگی-اجتماعی"        # doc-019, doc-023, doc-025, doc-033
+    SCIENCE_TECH = "علمی-فناوری"              # doc-022
 
 
 
@@ -244,6 +247,11 @@ class Document:
     summary: str
     key_quotes: List[str] = field(default_factory=list)
     full_text: str = ""
+    # [V6.3] فرادادهٔ منبع — شاهد، نه حقیقت؛ تأییدشده نیست
+    source_url: str = ""
+    date_shamsi: str = ""
+    archive_cid: Optional[int] = None
+    provenance: str = ""
 
 
     def get_core_concepts(self, min_weight: float = 8.0) -> List[DocumentConcept]:
@@ -295,6 +303,10 @@ class DocumentDatabase:
                 links=d["links"],
                 strategic_weight=d["strategic_weight"],
                 summary=d["summary"],
+                source_url=d.get("source_url", ""),
+                date_shamsi=d.get("date_shamsi", ""),
+                archive_cid=d.get("archive_cid"),
+                provenance=d.get("provenance", ""),
             )
     
     def _load_patterns(self) -> None:
@@ -2334,7 +2346,13 @@ class DoctrineEngine:
                 "title": doc.title,
                 "category": doc.category.value,
                 "strategic_weight": doc.strategic_weight,
-                "summary": doc.summary
+                "summary": doc.summary,
+                # [V6.3] فرادادهٔ منبع — شاهد، نه حقیقت؛ تأییدشده نیست
+                "themes": doc.themes,
+                "date_shamsi": doc.date_shamsi,
+                "source_url": doc.source_url,
+                "archive_cid": doc.archive_cid,
+                "provenance": doc.provenance
             },
             "concepts": [{"concept": c.concept, "weight": c.weight} for c in doc.concepts],
             "layers": doc.analysis_layers,

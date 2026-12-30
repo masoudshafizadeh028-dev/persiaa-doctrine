@@ -89,8 +89,8 @@ def test_i6_non_dict_payload_coerced(engine):
 # ────────────────────────── I7: صحت داده seed ──────────────────────────
 
 def test_i7_seed_data_integrity(engine):
-    """I7: داده JSON بارگذاری‌شده کامل است: ۱۵ سند، درخت ۱۵۶ گره، گفتمان ۴۰ گره."""
-    assert len(engine.document_database.documents) == 15
+    """I7: داده JSON بارگذاری‌شده کامل است: ۳۴ سند، درخت ۱۵۶ گره، گفتمان ۴۰ گره."""
+    assert len(engine.document_database.documents) == 34
     assert len(engine.doctrine_tree._index) == 156
     assert len(engine.discourse_graph.graph["nodes"]) == 40
     # هر سند مفهوم و لایه دارد

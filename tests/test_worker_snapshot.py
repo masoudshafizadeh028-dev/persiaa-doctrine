@@ -26,8 +26,8 @@ def test_manifest_schema_and_counts():
     assert manifest["schema"] == build_snapshot.SNAPSHOT_SCHEMA
     assert manifest["read_only"] is True
     counts = manifest["counts"]
-    assert counts["documents"] == 15
-    assert counts["document_details"] == 15
+    assert counts["documents"] == 34
+    assert counts["document_details"] == 34
     assert counts["patterns"] == 3
     assert counts["pattern_details"] == 3
     assert counts["claims"] == 5
@@ -135,9 +135,9 @@ def test_bundle_snapshot_literal_contains_same_data():
     assert summary["claims_needing_review"] == 1
     assert summary["claims_documented"] == 4
     assert summary["verified_facts"] == 2
-    assert len(snapshot["documentDetails"]) == 15
+    assert len(snapshot["documentDetails"]) == 34
     assert len(snapshot["patternDetails"]) == 3
-    assert len(snapshot["searchIndex"]["documents"]) == 15
+    assert len(snapshot["searchIndex"]["documents"]) == 34
     assert snapshot["manifest"]["read_only"] is True
     assert snapshot["manifest"] == _load("manifest.json")
     assert snapshot["documentDetails"]["doc-001"] == _load("documents/doc-001.json")

@@ -16,7 +16,7 @@
 | GET | `/` | فهرست مسیرهای خواندنی همین Worker |
 | GET | `/api/system` | اطلاعات سیستم (عکس ثابت) |
 | GET | `/api/evidence-chain` | زنجیرهٔ شواهد تا اقدام (۵ ادعا: ۴ مستند، ۱ نیازمند بازبینی، ۲ واقعیت تأییدشده) |
-| GET | `/api/documents` | فهرست ۱۵ سند |
+| GET | `/api/documents` | فهرست ۳۴ سند |
 | GET | `/api/documents/{doc_id}` | جزئیات سند (`doc-001` تا `doc-015`) |
 | GET | `/api/patterns` | سه الگوی راهبردی |
 | GET | `/api/patterns/{pattern_id}` | جزئیات الگو (`pattern-001` تا `pattern-003`) |
@@ -79,7 +79,7 @@ python3 worker/bundle.py                   # worker/dist/persiaa-doctrine-api.mj
 |---|---|
 | `GET /api/evidence-chain` | `200` — ۵ ادعا، ۴ documented، ۱ needs_review، `verified_facts=2` |
 | `GET /api/system` | `200` |
-| `GET /api/documents` | `200` (۱۵ سند) |
+| `GET /api/documents` | `200` (۳۴ سند) |
 | `GET /api/documents/doc-001` | `200` |
 | `GET /api/search?q=اقتصاد مقاومتی` | `200` (۱ نتیجه: `doc-012`) |
 | `POST /api/evaluate` | `405` |

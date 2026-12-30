@@ -190,7 +190,12 @@ def h_documents(p, q, b) -> Dict[str, Any]:
                 "category": d.category.value,
                 "themes": d.themes,
                 "strategic_weight": d.strategic_weight,
-                "summary": d.summary
+                "summary": d.summary,
+                # [V6.3] فرادادهٔ منبع — شاهد، نه حقیقت؛ تأییدشده نیست
+                "date_shamsi": d.date_shamsi,
+                "source_url": d.source_url,
+                "archive_cid": d.archive_cid,
+                "provenance": d.provenance,
             }
             for d in docs
         ]

@@ -9,7 +9,9 @@
     "function": "خودکفایی و استقلال",
     "related_docs": [
       "doc-012",
-      "doc-004"
+      "doc-004",
+      "doc-022",
+      "doc-030"
     ],
     "strategic_depth": "زیربنایی",
     "implementation_phase": "کوتاه‌مدت"
@@ -24,9 +26,19 @@
       "id": "doc-004",
       "title": "پاسخ به فعالان مردمی حوزه جمعیت",
       "weight": 10.0
+    },
+    {
+      "id": "doc-022",
+      "title": "پیام به نخبگان و مدال‌آوران علمی و ورزشی",
+      "weight": 10.0
+    },
+    {
+      "id": "doc-030",
+      "title": "پیام به چهارمین رویداد جایزهٔ ملی جوانی جمعیت",
+      "weight": 9.0
     }
   ],
   "strategic_depth": "زیربنایی",
   "implementation_phase": "کوتاه‌مدت",
-  "impact_score": 10.0
+  "impact_score": 9.75
 }

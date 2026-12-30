@@ -10,17 +10,18 @@
 
 | فایل | نقش |
 | --- | --- |
-| `doctrine_engine.py` | موتور تحلیل: ۵۵ زیرسیستم، ۵۲ نوع ارزیابی، پایگاه ۱۵ سند، درخت ۱۵۶گرهی، گراف گفتمانی ۴۰گرهی |
+| `doctrine_engine.py` | موتور تحلیل: ۵۵ زیرسیستم، ۵۲ نوع ارزیابی، پایگاه ۳۴ سند، درخت ۱۵۶گرهی، گراف گفتمانی ۴۰گرهی |
 | `doctrine_app.html` | داشبورد یکپارچه ۱۷تبی — کاملاً خودکفا، بدون هیچ وابستگی خارجی |
 | `build_app.py` | سازنده داشبورد (تولید مجدد HTML از موتور) |
 | `doctrine_api.py` | سرویس API — ۵۱ مسیر، دو بک‌اند (FastAPI / stdlib) |
 | `ocr_pipeline.py` | خط لوله OCR فارسی PDF (tesseract fas+eng + لایه متنی NFKC) |
 | `pdf_texts.json` | پایگاه متن استخراج‌شده ۸ سند (۱۱۴ صفحه) |
-| `doctrine_data.json` | داده‌های seed موتور (اسناد/درخت/گراف) — تفکیک داده از کد [v6.2] |
+| `doctrine_data.json` | داده‌های seed موتور (اسناد/درخت/گراف) — تفکیک داده از کد [v6.2]؛ ۱۹ سند تازه از پیکرهٔ رسمی rahbar.ir (doc-016 تا doc-034) [v6.3] |
 | `tests/` | تست‌های property (hypothesis) + ناوردایی + تست node — ۱۲۹ pytest + ۴ node | [v6.3] |
 | `Makefile` | درگاه‌های یک‌فرمانی: `make verify` / `make test` / `make release` | [v6.2] |
 | `COMPLAINTS.md` | گزارش شکایت عامل‌ها + شاخص بدهی ماژول‌ها | [v6.2] |
 | `CHANGELOG.md` | سیر نسخه‌ها و باگ‌ها (B1–B13) | [v6.2] |
+| `tools/import_mjt_corpus.py` | ابزار ساخت پیش‌نویس سند تازه از پیکرهٔ MJT (بدون بازنویسی دادهٔ دستی) | [v6.3] |
 
 ## ✨ قابلیت‌های شاخص
 
@@ -135,6 +136,8 @@ node tests/test_store_js.mjs   # باگ B9 (opaque origin) سمت JS
 ## 📖 مستندات فنی
 
 راهنمای کامل نصب، معماری، سیر نسخه‌ها و API: [`README_DOCTRINE_ENGINE.md`](README_DOCTRINE_ENGINE.md)
+
+یادداشت ارتقای ۶.۳.۰ (۱۹ سند تازه از پیکرهٔ رسمی rahbar.ir، معنای «شاهد، نه حقیقت» و کار با `tools/import_mjt_corpus.py`): [`docs/UPGRADE_6.3.0_RAHBAR_CORPUS_FA.md`](docs/UPGRADE_6.3.0_RAHBAR_CORPUS_FA.md)
 
 ## ⚠️ نکته روش‌شناختی
 

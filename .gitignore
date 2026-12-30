@@ -12,3 +12,5 @@ node_modules/
 
 # بستهٔ ساخته‌شدهٔ Worker (با worker/bundle.py تولید می‌شود)
 worker/dist/
+# پیش‌نویس‌های ابزار واردکردن پیکره (tools/import_mjt_corpus.py)
+tools/drafts/

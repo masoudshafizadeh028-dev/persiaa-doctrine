@@ -12,7 +12,9 @@
       "related_docs": [
         "doc-001",
         "doc-006",
-        "doc-009"
+        "doc-009",
+        "doc-026",
+        "doc-034"
       ],
       "strategic_depth": "زیربنایی-روبنایی",
       "implementation_phase": "میان‌مدت"
@@ -27,7 +29,9 @@
       "function": "خودکفایی و استقلال",
       "related_docs": [
         "doc-012",
-        "doc-004"
+        "doc-004",
+        "doc-022",
+        "doc-030"
       ],
       "strategic_depth": "زیربنایی",
       "implementation_phase": "کوتاه‌مدت"
@@ -43,7 +47,10 @@
       "related_docs": [
         "doc-001",
         "doc-009",
-        "doc-012"
+        "doc-012",
+        "doc-017",
+        "doc-022",
+        "doc-033"
       ],
       "strategic_depth": "کلان",
       "implementation_phase": "بلندمدت"

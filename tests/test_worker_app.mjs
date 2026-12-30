@@ -80,7 +80,7 @@ await t("GET /api/system → ۲۰۰ و نسخهٔ موتور", async () => {
 
 await t("GET /api/documents و /api/documents/{id} → ۲۰۰", async () => {
   const list = await call("GET", "/api/documents").json();
-  assert.equal(list.count, 15);
+  assert.equal(list.count, 34);
   const first = list.documents[0].id;
   const detail = call("GET", `/api/documents/${first}`);
   assert.equal(detail.status, 200);

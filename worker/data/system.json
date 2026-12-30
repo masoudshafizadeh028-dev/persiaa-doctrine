@@ -58,7 +58,7 @@
     "theories",
     "dimension_maps"
   ],
-  "documents_count": 15,
+  "documents_count": 34,
   "patterns_count": 3,
   "strategic_connections": 3,
   "roadmap_phases": [
@@ -96,7 +96,7 @@
   "content_formats": 10,
   "intel_skills": 10,
   "enemy_axes": 9,
-  "nlp_enriched_documents": 15,
+  "nlp_enriched_documents": 34,
   "pdf_kb_documents": 8,
   "pdf_kb_pages": 114,
   "skill_plugins": 6,
@@ -147,6 +147,6 @@
       "اولویت‌بندی"
     ]
   },
-  "api_time": "2026-12-30T17:43:54Z",
+  "api_time": "2026-12-30T17:49:06Z",
   "api_service": "persiaa-doctrine-api (Worker، عکس خواندنی از doctrine_api.py)"
 }

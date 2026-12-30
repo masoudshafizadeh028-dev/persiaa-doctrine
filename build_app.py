@@ -118,6 +118,11 @@ def build_data() -> dict:
             "layers": d.analysis_layers or {},
             "keywords": [k["term"] for k in (getattr(d, "nlp_keywords", []) or [])][:6],
             "related": d.links.get("internal", []),
+            # [V6.3] فرادادهٔ منبع — شاهد، نه حقیقت؛ تأییدشده نیست
+            "date_shamsi": getattr(d, "date_shamsi", ""),
+            "source_url": getattr(d, "source_url", ""),
+            "archive_cid": getattr(d, "archive_cid", None),
+            "provenance": getattr(d, "provenance", ""),
         })
 
     # ─── پایگاه OCR ───
@@ -871,7 +876,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 <!-- ═══ استودیو محتوا ═══ -->
 <section class="tab" id="tab-studio">
   <div class="panel" style="margin-bottom:13px">
-    <h2 class="sec">🎙️ مولد بسته محتوایی <span class="hint">۱۰ قالب از ۱۵ سند</span></h2>
+    <h2 class="sec">🎙️ مولد بسته محتوایی <span class="hint">__FORMATS_COUNT__ قالب از __DOCS_COUNT__ سند</span></h2>
     <div class="form-row">
       <div><label>سند منبع</label><select id="studio-doc"></select></div>
       <div><label>قالب</label><select id="studio-format"></select></div>
@@ -882,6 +887,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
         </select>
       </div>
     </div>
+    <div class="mini" id="studio-provenance" style="margin:6px 0 4px"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn" id="btn-generate">✨ تولید محتوا</button>
       <button class="btn ghost" id="btn-copy">📋 کپی</button>
@@ -1868,6 +1874,20 @@ $("#doc-search").addEventListener("input",ev=>{
   $("#studio-format").innerHTML=DATA.format_list.map(f=>`<option>${esc(f)}</option>`).join("");
   let lastOutput="";
   const getDoc=id=>DATA.documents.find(d=>d.id===id);
+  // [V6.3] نمایش فرادادهٔ منبع سند انتخاب‌شده — شاهد، نه حقیقت
+  const showProv=()=>{
+    const d=getDoc($("#studio-doc").value);
+    const box=$("#studio-provenance");
+    if(!d||!box)return;
+    const bits=[];
+    if(d.date_shamsi)bits.push(`تاریخ: ${esc(d.date_shamsi)}`);
+    if(d.archive_cid)bits.push(`شناسهٔ آرشیو: ${fa(d.archive_cid)}`);
+    if(d.source_url)bits.push(`<a href="${esc(d.source_url)}" target="_blank" rel="noopener">منبع رسمی</a>`);
+    if(d.provenance)bits.push(esc(d.provenance));
+    box.innerHTML=bits.join(" · ");
+  };
+  $("#studio-doc").addEventListener("change",showProv);
+  showProv();
 
   const GEN={
     "مقاله تحلیلی":(d,tone)=>{
@@ -3197,6 +3217,9 @@ def main() -> None:
                 .replace("__GENERATED__", data["meta"]["generated"]))
     html = html.replace("__LIVE_API_URL__", LIVE_API_URL)
     html = html.replace("__DATA_JSON__", payload)
+    fa_digits = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+    html = (html.replace("__DOCS_COUNT__", str(len(data["documents"])).translate(fa_digits))
+                .replace("__FORMATS_COUNT__", str(len(data["format_list"])).translate(fa_digits)))
     out = os.path.join(_HERE, "doctrine_app.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
