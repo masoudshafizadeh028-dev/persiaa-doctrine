@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""منظومه فکری و دکترین راهبردی — موتور تحلیل جامع (نسخه ۶.۲.۰)
+"""منظومه فکری و دکترین راهبردی — موتور تحلیل جامع (نسخه ۶.۳.۰)
 
 معماری:
     - داده‌های seed در doctrine_data.json (تفکیک داده از کد)
@@ -3377,7 +3377,7 @@ class DoctrineEngine:
         
         return {
             "name": "موتور دکترین جامع",
-            "version": "6.2.0",
+            "version": "6.3.0",
             "subsystems": list(self.subsystems.keys()),
             "documents_count": len(self.document_database.documents),
             "patterns_count": len(self.document_database.strategic_patterns),
@@ -3547,15 +3547,19 @@ class SourceLedgerEntry:
     quote: str = ""              # نقل‌قول مستقیم
     access_time: str = ""        # زمان دسترسی
     confidence: float = 0.5      # اعتماد به منبع (۰ تا ۱)
-    
+    id: str = ""                 # شناسهٔ یکتای نقل‌قول در فایل شاهد (مثلاً ev-2-1)
+
     def to_dict(self) -> Dict[str, Any]:
-        return {
+        data = {
             "source": self.source,
             "url": self.url,
             "quote": self.quote,
             "access_time": self.access_time,
             "confidence": self.confidence
         }
+        if self.id:
+            data["id"] = self.id
+        return data
 
 
 @dataclass
@@ -3687,6 +3691,7 @@ class EpistemicEngine:
                 quote=quote,
                 access_time=str(item.get("access_time") or "").strip(),
                 confidence=max(0.0, min(1.0, confidence)),
+                id=str(item.get("id") or "").strip(),
             ))
         if not entries:
             return False

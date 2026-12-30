@@ -106,6 +106,7 @@ def _source_entry(raw: Any) -> Dict[str, Any]:
     has_quote = bool(quote)
     status = DOCUMENTED if (has_url and has_quote) else NEEDS_REVIEW
     return {
+        "id": _text(raw.get("id")),
         "source": _text(raw.get("source")) or "—",
         "url": url,
         "quote": quote,
