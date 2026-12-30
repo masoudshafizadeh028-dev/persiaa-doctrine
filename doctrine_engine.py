@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""منظومه فکری و دکترین راهبردی — موتور تحلیل جامع (نسخه ۶.۳.۰)
+"""منظومه فکری و دکترین راهبردی — موتور تحلیل جامع (نسخه ۶.۴.۰)
 
 معماری:
     - داده‌های seed در doctrine_data.json (تفکیک داده از کد)
@@ -3395,7 +3395,7 @@ class DoctrineEngine:
         
         return {
             "name": "موتور دکترین جامع",
-            "version": "6.3.0",
+            "version": "6.4.0",
             "subsystems": list(self.subsystems.keys()),
             "documents_count": len(self.document_database.documents),
             "patterns_count": len(self.document_database.strategic_patterns),

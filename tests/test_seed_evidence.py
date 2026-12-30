@@ -307,3 +307,38 @@ def test_new_evidence_reaches_snapshot_and_dashboard():
     with open(_DASHBOARD, encoding="utf-8") as fh:
         dash = fh.read()
     assert "مردم‌سالاری دینی که ابتکار" in dash
+
+
+# ── برگهٔ وضعیت شاهد هر ادعا: شناسهٔ نقل‌قول، شمار صفحهٔ مستقل و نوار وضعیت ──
+def test_claim_cards_expose_quote_ids_and_independent_pages():
+    fresh = de.DoctrineEngine()
+    chain = build_evidence_chain(_engine_claims(fresh))
+    claims = chain["claims"]
+    assert [c["quotes_count"] for c in claims] == [4, 3, 4, 4, 0]
+    assert [c["independent_pages"] for c in claims] == [2, 2, 1, 1, 0]
+    assert claims[0]["pages"] == ["17226", "17597"]
+    assert claims[1]["pages"] == ["25795", "25993"]
+    assert claims[2]["pages"] == ["17597"]
+    assert claims[3]["pages"] == ["51048"]
+    assert claims[4]["pages"] == []
+    # هر منبع شناسهٔ ev-... و کلید صفحه دارد
+    for c in claims[:4]:
+        for s in c["sources"]:
+            assert s["id"].startswith("ev-%d-" % c["index"])
+            assert s["page"] in c["pages"]
+    summary = chain["summary"]
+    assert summary["independent_pages"] == 5
+    assert summary["pages"] == ["17226", "17597", "25795", "25993", "51048"]
+
+
+def test_dashboard_evidence_cards_have_statusbar_and_ids():
+    with open(_DASHBOARD, encoding="utf-8") as fh:
+        dash = fh.read()
+    assert "ev-statusbar" in dash
+    assert "صفحهٔ مستقل" in dash
+    assert "ev-qid" in dash
+    assert "independent_pages" in dash
+    # دادهٔ جاسازی‌شده در داشبورد همین شمارنده‌ها را دارد
+    m = re.search(r'"independent_pages":\s*5', dash)
+    assert m, "شمارندهٔ صفحهٔ مستقل در دادهٔ جاسازی‌شدهٔ داشبورد نیست"
+    assert '"quotes_count": 4' in dash or '"quotes_count":4' in dash

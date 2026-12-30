@@ -613,6 +613,14 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   font-size:.7rem;border:1px solid var(--border);max-width:100%;word-break:break-word}
 .ev-field.ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
 .ev-field.miss{color:#fcd34d;border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.06)}
+.ev-statusbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;padding:6px 8px;border:1px solid var(--border);border-radius:8px;background:var(--panel2)}
+.ev-sb{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:999px}
+.ev-sb.ok{color:var(--ok);background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+.ev-sb.warn{color:#fcd34d;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.4)}
+.ev-qid{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;direction:ltr;padding:0 6px;border-radius:5px;background:rgba(0,255,204,.1);color:var(--accent);border:1px solid rgba(0,255,204,.3)}
+.ev-pages{display:inline-flex;flex-wrap:wrap;gap:4px}
+.ev-page{font-size:.68rem;direction:ltr;padding:0 6px;border-radius:5px;border:1px solid var(--border);color:var(--muted);text-decoration:none}
+.ev-page:hover{color:var(--accent);border-color:rgba(0,255,204,.4)}
 .ev-guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:10px}
 .ev-guide-item{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
 .ev-guide-item.focal{border-color:rgba(0,255,204,.5)}
@@ -3076,6 +3084,7 @@ const PluginSystem = (function(){
           <span class="ev-chip">منابع: <b>${fa(s.total_sources||0)}</b></span>
           <span class="ev-chip">با URL: <b>${fa(s.sources_with_url||0)}</b></span>
           <span class="ev-chip">با نقل‌قول: <b>${fa(s.sources_with_quote||0)}</b></span>
+          <span class="ev-chip">صفحهٔ مستقل: <b>${fa(s.independent_pages||0)}</b></span>
         </div>
       </div>
       <div class="panel ev-kpi">
@@ -3100,7 +3109,7 @@ const PluginSystem = (function(){
       const mini=(c.steps||[]).map(s=>`<li class="${esc(s.status)}"><b>${fa(s.index)} · ${esc(STEP_TITLES[s.id]||s.id)}</b>${fa(esc(s.detail))}</li>`).join("");
       const srcs=(c.sources||[]).map(s=>`
         <div class="ev-src">
-          <div><b>${esc(s.source)}</b>${s.confidence!=null?` <span class="mini">· اعتماد ${fa(s.confidence)}</span>`:""} <span class="badge ${s.status==="documented"?"bOK":"bH"}">${esc(s.status_label)}</span></div>
+          <div>${s.id?`<span class="ev-qid">${esc(s.id)}</span> `:""}<b>${esc(s.source)}</b>${s.confidence!=null?` <span class="mini">· اعتماد ${fa(s.confidence)}</span>`:""} <span class="badge ${s.status==="documented"?"bOK":"bH"}">${esc(s.status_label)}</span>${s.page?` <span class="mini">· صفحهٔ ${fa(esc(s.page))}</span>`:""}</div>
           <div>
             ${fieldChip("URL", s.url, s.has_url)}
             ${fieldChip("نقل‌قول", s.quote, s.has_quote)}
@@ -3116,6 +3125,13 @@ const PluginSystem = (function(){
         </div>
         <p class="ev-statement">${esc(c.statement)}</p>
         ${c.unverified_fact?'<div class="ev-flag">این ادعا با برچسب «واقعیت» ثبت شده اما URL یا نقل‌قول شاهد ندارد؛ به‌عنوان واقعیت تأییدشده نمایش داده نمی‌شود و نیازمند بازبینی است.</div>':""}
+        <div class="ev-statusbar" role="status">
+          <span class="ev-sb ${c.needs_review?"warn":"ok"}">${c.needs_review?"⚠ نیازمند بازبینی":"✓ مستند"}</span>
+          <span class="ev-chip">${fa(c.quotes_count||0)} نقل‌قول</span>
+          <span class="ev-chip">${fa(c.independent_pages||0)} صفحهٔ مستقل</span>
+          <span class="ev-chip">${fa(c.source_count||0)} رکورد منبع</span>
+          ${(c.pages||[]).length?`<span class="ev-pages">${(c.pages||[]).map(p=>`<a class="ev-page" href="https://farsi.khamenei.ir/speech-content?id=${esc(p)}" target="_blank" rel="noopener" title="صفحهٔ ${esc(p)}">${fa(esc(p))}</a>`).join("")}</span>`:""}
+        </div>
         <ol class="ev-mini">${mini}</ol>
         <div class="ev-sources">
           <div class="ev-src-title">دفتر منبع (${fa(c.source_count||0)} منبع)</div>
