@@ -21,19 +21,19 @@ test: $(ENGINE) $(DATA) ## تست‌های property و ناوردایی (pytest 
 	$(PY) -m pytest tests/ -q
 
 node-test: $(DASH) ## تست‌های سمت JS (store، دکمهٔ API داشبورد، Worker خواندنی)
-node tests/test_store_js.mjs
-node tests/test_evidence_file_origin.mjs
-node tests/test_dashboard_api_base.mjs
-node tests/test_worker_app.mjs
+	node tests/test_store_js.mjs
+	node tests/test_evidence_file_origin.mjs
+	node tests/test_dashboard_api_base.mjs
+	node tests/test_worker_app.mjs
 
 dashboard: $(ENGINE) $(DATA) build_app.py ## بازساخت داشبورد خودکفا
-$(PY) build_app.py
+	$(PY) build_app.py
 
 worker-snapshot: $(ENGINE) $(DATA) doctrine_api.py ## بازساخت عکس JSON خواندنی Worker
-$(PY) worker/build_snapshot.py
+	$(PY) worker/build_snapshot.py
 
 worker-bundle: worker-snapshot ## بسته‌بندی تک‌فایلی Worker برای کلاودفلر
-$(PY) worker/bundle.py
+	$(PY) worker/bundle.py
 
 ## ─── عمق بیشتر ──────────────────────────────────────────────────
 fuzz: $(ENGINE) $(DATA) ## فازی سنگین: ۸۰۰ نمونه به‌جای پیش‌فرض

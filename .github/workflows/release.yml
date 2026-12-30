@@ -39,7 +39,7 @@ jobs:
         pytest tests/ -q
     - name: Engine selftest
       run: |
-        python3 doctrine_engine.py --selftest | tail -2
+        python3 doctrine_engine.py --selftest
     - name: Node tests
       run: |
         node tests/test_store_js.mjs
