@@ -61,11 +61,18 @@ function makeHarness(protocol, fetchImpl) {
   const location = {
     protocol,
     origin: protocol === "file:" ? "null" : "http://127.0.0.1:8000",
+    hostname: protocol === "file:" ? "" : "127.0.0.1",
+    search: "",
     href: protocol === "file:"
       ? "file:///workspace/doctrine_app.html"
       : "http://127.0.0.1:8000/doctrine_app.html",
   };
-  const apiCandidates = () => [""];
+  // apiCandidates واقعی از HTML تولیدشده (نه استاب) تا رفتار http:// واقعی آزموده شود
+  const blockStart = html.indexOf("const LIVE_API_URL=");
+  const blockEnd = html.indexOf("const FILE_ORIGIN_MSG=");
+  assert.ok(blockStart !== -1 && blockEnd > blockStart, "بلوک انتخاب نشانی API در HTML پیدا نشد");
+  const apiCandidates = new Function("location", "apiInput", "URLSearchParams",
+    `${html.slice(blockStart, blockEnd)}\nreturn apiCandidates;`)(location, null, URLSearchParams);
   const build = new Function(
     "location", "fetch", "statusEl", "DATA", "renderAll", "toast", "fa",
     "apiCandidates", "FILE_ORIGIN_MSG",

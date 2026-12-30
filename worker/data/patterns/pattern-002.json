@@ -1,0 +1,32 @@
+{
+  "pattern": {
+    "name": "الگوی اقتصاد مقاومتی",
+    "components": [
+      "درون‌زایی",
+      "برون‌نگری",
+      "مردم‌محوری"
+    ],
+    "function": "خودکفایی و استقلال",
+    "related_docs": [
+      "doc-012",
+      "doc-004"
+    ],
+    "strategic_depth": "زیربنایی",
+    "implementation_phase": "کوتاه‌مدت"
+  },
+  "related_documents": [
+    {
+      "id": "doc-012",
+      "title": "پیام نوروزی سال ۱۴۰۵ - اقتصاد مقاومتی در سایه وحدت ملی",
+      "weight": 10.0
+    },
+    {
+      "id": "doc-004",
+      "title": "پاسخ به فعالان مردمی حوزه جمعیت",
+      "weight": 10.0
+    }
+  ],
+  "strategic_depth": "زیربنایی",
+  "implementation_phase": "کوتاه‌مدت",
+  "impact_score": 10.0
+}
