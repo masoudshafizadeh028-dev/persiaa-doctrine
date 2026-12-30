@@ -3,7 +3,7 @@
 یک Worker سبک جاوااسکریپت روی Cloudflare Workers (پلن رایگان، بدون کارت بانکی) که
 فقط **مسیرهای خواندنی عمومی** API موتور دکترین را از عکس‌های JSON پیش‌تولیدشده سرو می‌کند.
 
-- نشانی زنده: <https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev>
+- نشانی در نظر گرفته‌شده: <https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev>؛ استقرار و آزمون زنده هنوز کامل نشده‌اند. Cloudflare برای Worker آزمایشی این حساب پاسخ ۴۰۳ با پیام محدودیت سرویس داد.
 - مسیرهای نوشتن (`POST`/`PUT`/...) و وب‌هوک ورودی `/api/webhooks/inbound` روی Worker **نیستند** و
   همان‌جا روی `doctrine_api.py` می‌مانند. Worker به هر متد غیرخواندنی پاسخ `405` با JSON فارسی می‌دهد.
 - Worker بی‌حالت و فقط‌خواندنی است؛ هیچ کلید API، راز یا کد پایتون روی آن نیست.
@@ -64,9 +64,9 @@ python3 worker/bundle.py                   # worker/dist/persiaa-doctrine-api.mj
 
 ## دیپلوی
 
-Worker با متد «Script Upload» کلاودفلر (multipart با `metadata`) بارگذاری می‌شود؛
+برای استقرار، Worker با متد «Script Upload» کلاودفلر (multipart با `metadata`) بارگذاری می‌شود؛
 `main_module` فایل بسته (`persiaa-doctrine-api.mjs`)، `compatibility_date` برابر `2026-12-01` و
-`workers_dev` فعال است. نام Worker در حساب کلاودفلر `persiaa-doctrine-api` است.
+`workers_dev` باید فعال باشد. نام پیشنهادی Worker در حساب کلاودفلر `persiaa-doctrine-api` است.
 
 ## آزمون‌ها
 
