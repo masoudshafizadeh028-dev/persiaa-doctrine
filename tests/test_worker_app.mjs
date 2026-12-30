@@ -40,7 +40,7 @@ function loadSnapshot() {
 }
 
 const snapshot = loadSnapshot();
-const LIVE = "https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev";
+const LIVE = "https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev";
 
 function call(method, urlPath, headers = {}) {
   return handleRequest(new Request("https://worker.test" + urlPath, { method, headers }), snapshot);
@@ -172,6 +172,20 @@ await t("CORS: origin مجاز (GitHub Pages، qd.je، workers.dev، لوکال)
     assert.equal(res.headers.get("access-control-allow-origin"), origin);
     assert.equal(res.headers.get("vary"), "Origin");
   }
+});
+
+await t("CORS: نشانی جدید workers.dev (با www) و مشتق از میزبان درخواست مجاز است", async () => {
+  for (const origin of [LIVE, LIVE.replace("https://", "https://www.")]) {
+    assert.ok(ALLOWED_ORIGINS.includes(origin), `origin جدید باید صریح در فهرست باشد: ${origin}`);
+    const res = call("GET", "/api/system", { Origin: origin });
+    assert.equal(res.headers.get("access-control-allow-origin"), origin);
+  }
+  // مشتق از میزبان درخواست: هر میزبانی که Worker روی آن اجرا شود، Origin هم‌میزبان خود را مجاز می‌کند
+  const otherHost = "https://persiaa-doctrine-api.other-subdomain.workers.dev";
+  const self = handleRequest(new Request(otherHost + "/api/system", { headers: { Origin: otherHost } }), snapshot);
+  assert.equal(self.headers.get("access-control-allow-origin"), otherHost, "workers.dev خودِ میزبان اجرا مشتق شود");
+  const foreign = handleRequest(new Request(LIVE + "/api/system", { headers: { Origin: otherHost } }), snapshot);
+  assert.equal(foreign.headers.get("access-control-allow-origin"), null, "workers.dev غریبه نباید مجاز شود");
 });
 
 await t("CORS: origin نامجاز و Origin: null هدر نمی‌گیرند", async () => {

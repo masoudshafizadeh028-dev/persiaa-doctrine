@@ -12,10 +12,10 @@ import os
 from datetime import datetime
 from doctrine_evidence import build_evidence_chain
 _HERE = os.path.dirname(os.path.abspath(__file__))
-# نشانی زندهٔ API خواندنی روی Cloudflare Workers (Worker: persiaa-doctrine-api).
+# نشانی زندهٔ API خواندنی روی Cloudflare Workers (Worker: persiaa-doctrine-api، حساب outlook با زیردامنهٔ masoudshafizadeh1-60f).
 # داشبورد وقتی از GitHub Pages یا هر میزبان غیرمحلی باز شود، «دریافت از API» را از این نشانی می‌خواند؛
 # روی 127.0.0.1/localhost همان میزبان محلی پیش‌فرض می‌ماند و با ?api= یا کادر نشانی هم قابل بازنویسی است.
-LIVE_API_URL = "https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev"
+LIVE_API_URL = "https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev"
 def _load_engine():
     try:
         import doctrine_engine as m

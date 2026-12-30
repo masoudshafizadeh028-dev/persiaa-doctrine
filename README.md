@@ -68,6 +68,16 @@ curl -X POST localhost:8000/api/wargame \
      -d '{"action":"play","option":"strait_drill","game":"player-1"}'
 ```
 
+## 🌐 API خواندنی عمومی (Worker کلاودفلر)
+
+نشانی زنده: <https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev> — Worker فقط‌خواندنی `persiaa-doctrine-api` روی حساب outlook کلاودفلر (زیردامنهٔ `masoudshafizadeh1-60f`). حساب Gmail هنوز روی `workers.dev` پاسخ ۴۰۳ می‌دهد.
+
+```bash
+curl https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev/api/evidence-chain
+```
+
+مسیرهای خواندنی `GET /api/evidence-chain`، `/api/system`، `/api/documents`، `/api/documents/doc-001`، `/api/search?q=...`، `/api/patterns`، `/api/roadmap`، `/api/skills` و `/api/plugins` بدون سرور خودت در دسترس‌اند؛ هر متد نوشتنی (مثل `POST /api/evaluate`) پاسخ `405` می‌گیرد و مسیرهای نوشتن روی `doctrine_api.py` می‌مانند. داشبورد `doctrine_app.html` روی GitHub Pages همین نشانی را پیش‌فرض می‌گیرد و با `?api=` قابل بازنویسی است. جزئیات Worker، CORS و بازسازی بسته: [`worker/README.md`](worker/README.md).
+
 ## 🔁 وب‌هوک ورودی و خروجی
 
 `POST /api/webhooks/inbound` یک رویداد یا متن را می‌گیرد، آن را با ارزیابی `INTEL` تحلیل می‌کند و نتیجه را همان‌جا برمی‌گرداند. شکل‌های ورودی پشتیبانی‌شده:
