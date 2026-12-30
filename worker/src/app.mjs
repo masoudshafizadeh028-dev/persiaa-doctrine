@@ -11,6 +11,8 @@ export const ALLOWED_ORIGINS = Object.freeze([
   "https://www.pershiaa.qd.je",
   "https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev",
   "https://www.persiaa-doctrine-api.masoudshafizadeh1.workers.dev",
+  "https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev",
+  "https://www.persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev",
   "http://127.0.0.1:8000",
   "http://localhost:8000",
 ]);
@@ -34,24 +36,39 @@ export const READ_ROUTES = Object.freeze([
   { method: "GET", path: "/api/status/{task_id}", summary: "وضعیت وظیفه (روی این Worker همیشه ۴۰۴)" },
 ]);
 
-function isAllowedOrigin(origin) {
-  return typeof origin === "string" && origin.length > 0 && ALLOWED_ORIGINS.includes(origin);
+// دامنهٔ workers.dev خودِ Worker از میزبان درخواست مشتق می‌شود تا اگر روزی زیردامنه
+// عوض شد، همان Origin بدون ویرایش دستی مجاز بماند (فقط https و دقیقاً همان میزبان).
+function isSelfWorkersDevOrigin(origin, requestHost) {
+  if (typeof origin !== "string" || typeof requestHost !== "string") return false;
+  if (!requestHost.endsWith(".workers.dev")) return false;
+  let parsed;
+  try {
+    parsed = new URL(origin);
+  } catch (err) {
+    return false;
+  }
+  return parsed.protocol === "https:" && parsed.host === requestHost;
 }
 
-function baseHeaders(origin) {
+function isAllowedOrigin(origin, requestHost) {
+  if (typeof origin !== "string" || origin.length === 0) return false;
+  return ALLOWED_ORIGINS.includes(origin) || isSelfWorkersDevOrigin(origin, requestHost);
+}
+
+function baseHeaders(origin, requestHost) {
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
     "X-Content-Type-Options": "nosniff",
     "Vary": "Origin",
   };
-  if (isAllowedOrigin(origin)) {
+  if (isAllowedOrigin(origin, requestHost)) {
     headers["Access-Control-Allow-Origin"] = origin;
   }
   return headers;
 }
 
-export function jsonResponse(payload, status, origin, extra) {
-  const headers = Object.assign(baseHeaders(origin), extra || {});
+export function jsonResponse(payload, status, origin, extra, requestHost) {
+  const headers = Object.assign(baseHeaders(origin, requestHost), extra || {});
   if (status === 200) {
     headers["Cache-Control"] = CACHE_CONTROL;
   } else {
@@ -60,9 +77,9 @@ export function jsonResponse(payload, status, origin, extra) {
   return new Response(JSON.stringify(payload), { status, headers });
 }
 
-function preflightResponse(origin) {
+function preflightResponse(origin, requestHost) {
   const headers = { "Vary": "Origin", "Cache-Control": "no-store" };
-  if (isAllowedOrigin(origin)) {
+  if (isAllowedOrigin(origin, requestHost)) {
     headers["Access-Control-Allow-Origin"] = origin;
     headers["Access-Control-Allow-Methods"] = "GET, HEAD, OPTIONS";
     headers["Access-Control-Allow-Headers"] = "Accept, Content-Type";
@@ -198,8 +215,9 @@ export function handleRequest(request, snapshot) {
   const url = new URL(request.url);
   const method = (request.method || "GET").toUpperCase();
   const origin = request.headers.get("Origin") || "";
+  const requestHost = url.host;
 
-  if (method === "OPTIONS") return preflightResponse(origin);
+  if (method === "OPTIONS") return preflightResponse(origin, requestHost);
 
   if (!READ_METHODS.has(method)) {
     return jsonResponse(
@@ -210,17 +228,18 @@ export function handleRequest(request, snapshot) {
       },
       405,
       origin,
-      { Allow: "GET, HEAD, OPTIONS" }
+      { Allow: "GET, HEAD, OPTIONS" },
+      requestHost
     );
   }
 
   const path = normalizePath(url.pathname);
   const result = routeGet(snapshot, path, url.searchParams);
   if (method === "HEAD") {
-    const response = jsonResponse(result.payload, result.status, origin);
+    const response = jsonResponse(result.payload, result.status, origin, null, requestHost);
     return new Response(null, { status: response.status, headers: response.headers });
   }
-  return jsonResponse(result.payload, result.status, origin);
+  return jsonResponse(result.payload, result.status, origin, null, requestHost);
 }
 
 export function createApp(snapshot) {
