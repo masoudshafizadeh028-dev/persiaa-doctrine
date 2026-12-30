@@ -78,6 +78,9 @@ curl https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev/api/evidence
 
 مسیرهای خواندنی `GET /api/evidence-chain`، `/api/system`، `/api/documents`، `/api/documents/doc-001`، `/api/search?q=...`، `/api/patterns`، `/api/roadmap`، `/api/skills` و `/api/plugins` بدون سرور خودت در دسترس‌اند؛ هر متد نوشتنی (مثل `POST /api/evaluate`) پاسخ `405` می‌گیرد و مسیرهای نوشتن روی `doctrine_api.py` می‌مانند. داشبورد `doctrine_app.html` روی GitHub Pages همین نشانی را پیش‌فرض می‌گیرد و با `?api=` قابل بازنویسی است. جزئیات Worker، CORS و بازسازی بسته: [`worker/README.md`](worker/README.md). چرا API هنوز روی `api.pershiaa.qd.je` نیست، مسعود برای انتقال دامنه به کلادفلر چه باید بکند، و جایگزین بی‌نیاز از دامنه (فایل‌های JSON کنار داشبورد روی GitHub Pages): [`docs/DOMAIN_AND_STATIC_FALLBACK_FA.md`](docs/DOMAIN_AND_STATIC_FALLBACK_FA.md).
 
+### انتشار داشبورد روی دامنهٔ شخصی (بدون فیلتر)
+داشبورد یکپارچه روی GitHub Pages مخزن `PerShiaA` در نشانی <https://pershiaa.qd.je/doctrine/> منتشر شده است؛ دامنه‌ای که در ایران باز می‌شود. کنارش `doctrine/data/evidence-chain.json` (کپی `worker/data/evidence-chain.json`) قرار دارد: دکمهٔ «دریافت از API» اول Worker را با مهلت ۴ ثانیه صدا می‌زند و اگر در دسترس نبود (workers.dev فیلتر)، همان فایل ثابت هم‌مبدأ را می‌خواند و وضعیت «نسخهٔ ثابت همین میزبان» را نشان می‌دهد. دادهٔ اصلی هم در خود HTML جاسازی شده، پس صفحه بدون هیچ درخواست شبکه‌ای کار می‌کند. برای به‌روزرسانی: `python3 build_app.py`، سپس کپی `doctrine_app.html` به `doctrine/index.html` و `worker/data/evidence-chain.json` به `doctrine/data/evidence-chain.json` در مخزن `PerShiaA`.
+
 ## 🔁 وب‌هوک ورودی و خروجی
 
 `POST /api/webhooks/inbound` یک رویداد یا متن را می‌گیرد، آن را با ارزیابی `INTEL` تحلیل می‌کند و نتیجه را همان‌جا برمی‌گرداند. شکل‌های ورودی پشتیبانی‌شده:

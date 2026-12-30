@@ -94,6 +94,12 @@ t("file:// → نشانی محلی 127.0.0.1:8000 (گارد file:// در fetchCh
   assert.equal(s.defaultApiBase(), "http://127.0.0.1:8000");
 });
 
+t("پشتیبان ثابت کنار داشبورد تعریف شده است (data/evidence-chain.json)", () => {
+  assert.ok(html.includes('const SNAPSHOT_PATH="data/evidence-chain.json";'), "SNAPSHOT_PATH در HTML نیست");
+  const snap = fs.readFileSync(path.join(root, "worker", "data", "evidence-chain.json"), "utf8");
+  const j = JSON.parse(snap);
+  assert.ok(Array.isArray(j.claims) && j.summary, "فایل ثابت ساختار پاسخ evidence-chain را ندارد");
+});
 t("fetchChain همچنان گارد file:// دارد و base+مسیر را می‌سازد", () => {
   assert.ok(html.includes('if(location.protocol==="file:")'), "گارد file:// از fetchChain حذف شده");
   assert.ok(html.includes('fetch(base+"/api/evidence-chain"'), "ساخت نشانی از base عوض شده");

@@ -42,8 +42,9 @@ function extractFunction(source, signature) {
 const msgMatch = html.match(/const FILE_ORIGIN_MSG=("[^"]*");/);
 assert.ok(msgMatch, "ثابت FILE_ORIGIN_MSG در داشبورد نیست");
 const fetchChainSrc = extractFunction(html, "async function fetchChain(){");
-
-function makeHarness(protocol, fetchImpl) {
+const snapMatch = html.match(/const SNAPSHOT_PATH=("[^"]*");/);
+assert.ok(snapMatch, "ثابت SNAPSHOT_PATH در داشبورد نیست");
+function makeHarness(protocol, fetchImpl, { snapshotPath = JSON.parse(snapMatch[1]), loc = null } = {}) {
   const classes = new Set();
   const statusEl = {
     textContent: "",
@@ -58,7 +59,7 @@ function makeHarness(protocol, fetchImpl) {
   const rendered = [];
   const toasts = [];
   const DATA = { evidence_chain: { claims: [], summary: {}, steps: [] } };
-  const location = {
+  const location = loc || {
     protocol,
     origin: protocol === "file:" ? "null" : "http://127.0.0.1:8000",
     hostname: protocol === "file:" ? "" : "127.0.0.1",
@@ -75,13 +76,13 @@ function makeHarness(protocol, fetchImpl) {
     `${html.slice(blockStart, blockEnd)}\nreturn apiCandidates;`)(location, null, URLSearchParams);
   const build = new Function(
     "location", "fetch", "statusEl", "DATA", "renderAll", "toast", "fa",
-    "apiCandidates", "FILE_ORIGIN_MSG",
+    "apiCandidates", "FILE_ORIGIN_MSG", "SNAPSHOT_PATH",
     `${fetchChainSrc}\nreturn fetchChain;`,
   );
   const fetchChain = build(
     location, fetch, statusEl, DATA,
     (d) => rendered.push(d), (m) => toasts.push(m), (n) => String(n),
-    apiCandidates, JSON.parse(msgMatch[1]),
+    apiCandidates, JSON.parse(msgMatch[1]), snapshotPath,
   );
   return { fetchChain, statusEl, classes, calls, rendered, toasts };
 }
@@ -143,6 +144,37 @@ await t("http:// با API خاموش → رفتار قبلی: بازگشت به 
   assert.match(h.statusEl.textContent, /API در دسترس نیست/);
 });
 
+const SITE_LOC = {
+  protocol: "https:",
+  origin: "https://pershiaa.qd.je",
+  hostname: "pershiaa.qd.je",
+  search: "",
+  href: "https://pershiaa.qd.je/doctrine/",
+};
+await t("دامنهٔ pershiaa.qd.je: API فیلتر/خاموش → پشتیبان JSON همین میزبان", async () => {
+  const payload = { claims: [{ statement: "ادعای ثابت" }], summary: { total_claims: 1 } };
+  const seen = [];
+  const h = makeHarness("https:", async (url) => {
+    seen.push(String(url));
+    if (String(url).includes("workers.dev")) throw new Error("blocked");
+    return { ok: true, status: 200, json: async () => payload };
+  }, { loc: SITE_LOC });
+  await h.fetchChain();
+  assert.equal(seen.length, 2, "اول API زنده، بعد نسخهٔ ثابت");
+  assert.match(seen[0], /workers\.dev\/api\/evidence-chain$/);
+  assert.match(seen[1], /\/data\/evidence-chain\.json$/);
+  assert.equal(h.rendered.length, 1);
+  assert.deepEqual(h.rendered[0], payload);
+  assert.match(h.statusEl.textContent, /نسخهٔ ثابت همین میزبان/);
+  assert.ok(!h.statusEl.textContent.includes("API در دسترس نیست"));
+});
+await t("نسخهٔ ثابت هم نبود → دادهٔ آفلاین با پیام", async () => {
+  const h = makeHarness("https:", async () => ({ ok: false, status: 404, json: async () => ({}) }), { loc: SITE_LOC });
+  await h.fetchChain();
+  assert.equal(h.calls.length, 2);
+  assert.equal(h.rendered.length, 1);
+  assert.match(h.statusEl.textContent, /API در دسترس نیست/);
+});
 if (failures) {
   console.error(`\n${failures} تست شکست خورد`);
   process.exit(1);

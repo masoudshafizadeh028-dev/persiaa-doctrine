@@ -3066,6 +3066,7 @@ const PluginSystem = (function(){
     if(isLocalHost())return [""];
     return [LIVE_API_URL];
   }
+  const SNAPSHOT_PATH="data/evidence-chain.json";
   const FILE_ORIGIN_MSG="داشبورد به‌صورت فایل محلی (file://) باز شده است؛ مرورگر درخواست به API محلی را از file:// مسدود می‌کند (Origin: null). برای دادهٔ زنده داشبورد را از http://127.0.0.1:8000 — نشانی سرور API — باز کنید، یا از دادهٔ آفلاینِ جاسازی‌شده در داشبورد استفاده کنید.";
   async function fetchChain(){
     const offline=DATA.evidence_chain||null;
@@ -3077,9 +3078,12 @@ const PluginSystem = (function(){
     }
     statusEl.classList.remove("ev-file-warn");
     statusEl.textContent="در حال دریافت از API…";
-    for(const base of apiCandidates()){
+    const bases=apiCandidates();
+    for(const base of bases){
+      const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+      const timer=ctl?setTimeout(()=>ctl.abort(),4000):null;
       try{
-        const res=await fetch(base+"/api/evidence-chain",{headers:{"Accept":"application/json"}});
+        const res=await fetch(base+"/api/evidence-chain",{headers:{"Accept":"application/json"},signal:ctl?ctl.signal:undefined});
         if(!res.ok)throw new Error("HTTP "+res.status);
         const data=await res.json();
         if(!data||!Array.isArray(data.claims)||!data.summary)throw new Error("ساختار پاسخ ناشناخته");
@@ -3088,6 +3092,21 @@ const PluginSystem = (function(){
         toast("زنجیرهٔ شواهد از API به‌روز شد ✅");
         return;
       }catch(err){/* نشانی بعدی */}
+      finally{if(timer)clearTimeout(timer);}
+    }
+    // نسخهٔ ثابت کنار خود داشبورد (worker/data در همین مسیر): برای میزبان‌هایی که workers.dev در آن‌ها فیلتر است
+    const snap=SNAPSHOT_PATH?new URL(SNAPSHOT_PATH,location.href).href:"";
+    if(snap&&!bases.includes("")){
+      try{
+        const res=await fetch(snap,{headers:{"Accept":"application/json"}});
+        if(!res.ok)throw new Error("HTTP "+res.status);
+        const data=await res.json();
+        if(!data||!Array.isArray(data.claims)||!data.summary)throw new Error("ساختار پاسخ ناشناخته");
+        renderAll(data);
+        statusEl.textContent="منبع داده: نسخهٔ ثابت همین میزبان ("+snap+") — "+fa(data.claims.length)+" ادعا";
+        toast("زنجیرهٔ شواهد از نسخهٔ ثابت میزبان به‌روز شد ✅");
+        return;
+      }catch(err){/* دادهٔ آفلاین */}
     }
     if(offline)renderAll(offline);
     statusEl.textContent="API در دسترس نیست؛ دادهٔ آفلاینِ جاسازی‌شده در داشبورد نمایش داده می‌شود.";
