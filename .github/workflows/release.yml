@@ -1,0 +1,78 @@
+# انتشار نسخه — با push برچسب v* (مثلاً v6.3.0)
+# دروازه‌ها: flake8 + pytest + selftest + تست‌های node + همگامی عکس Worker
+# سپس GitHub Release با یادداشت نسخه از CHANGELOG.md (یا تاریخچهٔ git اگر بخش نبود)
+
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Set up Python 3.12
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Set up Node 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: "20"
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install flake8 pytest hypothesis
+    - name: Lint
+      run: |
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+    - name: Tests (pytest + hypothesis)
+      run: |
+        pytest tests/ -q
+    - name: Engine selftest
+      run: |
+        python3 doctrine_engine.py --selftest
+    - name: Node tests
+      run: |
+        node tests/test_store_js.mjs
+        node tests/test_evidence_file_origin.mjs
+        node tests/test_dashboard_api_base.mjs
+        node tests/test_worker_app.mjs
+    - name: Worker snapshot in sync
+      run: |
+        python3 worker/build_snapshot.py --check
+    - name: Build release notes from CHANGELOG
+      run: |
+        python3 - "${{ github.ref_name }}" > release-notes.md <<'PY'
+        import re, sys, pathlib
+        tag = sys.argv[1]
+        version = tag.lstrip("v")
+        text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+        # بخش نسخه: از سرخط «## [version]» تا سرخط «## [» بعدی
+        pattern = re.compile(r"^## \[%s\][^\n]*\n(.*?)(?=^## \[|\Z)" % re.escape(version), re.M | re.S)
+        m = pattern.search(text)
+        body = m.group(1).strip() if m else ""
+        if not body:
+            body = "_یادداشت نسخه در CHANGELOG.md برای این برچسب پیدا نشد؛ تاریخچهٔ کامیت‌ها را ببینید._"
+        print("## تغییرات %s\n" % tag)
+        print(body)
+        print("\n### دروازه‌های سبز\n- flake8 (E9/F63/F7/F82)\n- pytest + hypothesis\n- selftest موتور\n- تست‌های node (داشبورد و Worker خواندنی)\n- همگامی عکس JSON در `worker/data/`\n")
+        PY
+        echo "--- release-notes.md ---" >> "$GITHUB_STEP_SUMMARY"
+        cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+    - name: Create GitHub Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release create "${{ github.ref_name }}" \
+          --title "${{ github.ref_name }}" \
+          --notes-file release-notes.md \
+          --verify-tag

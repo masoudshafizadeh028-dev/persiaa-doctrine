@@ -9,3 +9,6 @@ node_modules/
 .tmp/
 .cache/
 .sudo_as_admin_successful
+
+# بستهٔ ساخته‌شدهٔ Worker (با worker/bundle.py تولید می‌شود)
+worker/dist/

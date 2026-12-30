@@ -1,0 +1,68 @@
+{
+  "phase1": {
+    "name": "تثبیت زیربناها",
+    "duration": "۱ تا ۲ سال",
+    "priority": "بسیار بالا",
+    "actions": [
+      {
+        "action": "تقویت زبان و هویت ملی",
+        "doc_ref": "doc-002",
+        "impact": 9
+      },
+      {
+        "action": "سیاست‌های تشویقی جمعیت",
+        "doc_ref": "doc-004",
+        "impact": 10
+      },
+      {
+        "action": "بهبود فضای کسب‌وکار و تولید داخلی",
+        "doc_ref": "doc-012",
+        "impact": 10
+      }
+    ]
+  },
+  "phase2": {
+    "name": "توسعه نهادی",
+    "duration": "۳ تا ۵ سال",
+    "priority": "بالا",
+    "actions": [
+      {
+        "action": "اصلاح ساختارهای اداری و قضایی",
+        "doc_ref": "doc-008,doc-010",
+        "impact": 8
+      },
+      {
+        "action": "تقویت بنیه دفاعی و بازدارندگی",
+        "doc_ref": "doc-013",
+        "impact": 9
+      },
+      {
+        "action": "گسترش دیپلماسی منطقه‌ای",
+        "doc_ref": "doc-007",
+        "impact": 8
+      }
+    ]
+  },
+  "phase3": {
+    "name": "تمدن‌سازی",
+    "duration": "۱۰ ساله",
+    "priority": "متوسط",
+    "actions": [
+      {
+        "action": "ارائه الگوی تمدنی نوین",
+        "doc_ref": "doc-001",
+        "impact": 10
+      },
+      {
+        "action": "رهبری علمی و فناوری در منطقه",
+        "doc_ref": "doc-012",
+        "impact": 9
+      },
+      {
+        "action": "تحقق عدالت تمدنی",
+        "doc_ref": "doc-010",
+        "impact": 9
+      }
+    ]
+  }
+}

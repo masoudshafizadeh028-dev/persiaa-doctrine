@@ -10,12 +10,12 @@ import importlib.util
 import json
 import os
 from datetime import datetime
-
 from doctrine_evidence import build_evidence_chain
-
 _HERE = os.path.dirname(os.path.abspath(__file__))
-
-
+# نشانی زندهٔ API خواندنی روی Cloudflare Workers (Worker: persiaa-doctrine-api).
+# داشبورد وقتی از GitHub Pages یا هر میزبان غیرمحلی باز شود، «دریافت از API» را از این نشانی می‌خواند؛
+# روی 127.0.0.1/localhost همان میزبان محلی پیش‌فرض می‌ماند و با ?api= یا کادر نشانی هم قابل بازنویسی است.
+LIVE_API_URL = "https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev"
 def _load_engine():
     try:
         import doctrine_engine as m
@@ -3043,13 +3043,28 @@ const PluginSystem = (function(){
   }
   const statusEl=$("#ev-api-status");
   const apiInput=$("#ev-api-base");
+  const LIVE_API_URL="__LIVE_API_URL__";
+  function isLocalHost(){
+    const h=String(location.hostname||"");
+    return h==="127.0.0.1"||h==="localhost"||h==="::1"||h==="[::1]";
+  }
+  function apiQueryOverride(){
+    try{return String(new URLSearchParams(location.search||"").get("api")||"").trim().replace(/\/+$/,"");}
+    catch(err){return "";}
+  }
+  function defaultApiBase(){
+    if(!/^https?:/.test(location.protocol))return "http://127.0.0.1:8000";
+    return isLocalHost()?(location.origin||"http://127.0.0.1:8000"):LIVE_API_URL;
+  }
   function apiCandidates(){
     const typed=(apiInput&&apiInput.value||"").trim().replace(/\/+$/,"");
     if(typed)return [typed];
-    const list=[];
-    if(/^https?:/.test(location.protocol))list.push("");
-    list.push("http://127.0.0.1:8000");
-    return list;
+    const fromQuery=apiQueryOverride();
+    if(fromQuery)return [fromQuery];
+    if(!/^https?:/.test(location.protocol))return ["http://127.0.0.1:8000"];
+    // روی میزبان محلی همان origin محلی؛ روی GitHub Pages یا هر میزبان غیرمحلی نشانی زندهٔ Worker
+    if(isLocalHost())return [""];
+    return [LIVE_API_URL];
   }
   const FILE_ORIGIN_MSG="داشبورد به‌صورت فایل محلی (file://) باز شده است؛ مرورگر درخواست به API محلی را از file:// مسدود می‌کند (Origin: null). برای دادهٔ زنده داشبورد را از http://127.0.0.1:8000 — نشانی سرور API — باز کنید، یا از دادهٔ آفلاینِ جاسازی‌شده در داشبورد استفاده کنید.";
   async function fetchChain(){
@@ -3084,7 +3099,7 @@ const PluginSystem = (function(){
   }else{
     $("#ev-claims").innerHTML='<div class="empty">دادهٔ زنجیرهٔ شواهد در این نسخهٔ داشبورد ساخته نشده است؛ build_app.py را دوباره اجرا کنید.</div>';
   }
-  if(apiInput)apiInput.placeholder=/^https?:/.test(location.protocol)?location.origin:"http://127.0.0.1:8000";
+  if(apiInput)apiInput.placeholder=defaultApiBase();
   const btn=$("#ev-refresh");
   if(btn)btn.addEventListener("click",fetchChain);
 })();
@@ -3161,6 +3176,7 @@ def main() -> None:
     html = TEMPLATE_HEAD + TEMPLATE_JS
     html = (html.replace("__VERSION__", data["meta"]["version"])
                 .replace("__GENERATED__", data["meta"]["generated"]))
+    html = html.replace("__LIVE_API_URL__", LIVE_API_URL)
     html = html.replace("__DATA_JSON__", payload)
     out = os.path.join(_HERE, "doctrine_app.html")
     with open(out, "w", encoding="utf-8") as f:

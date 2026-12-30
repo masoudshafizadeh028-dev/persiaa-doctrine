@@ -37,4 +37,13 @@ jobs:
         pytest tests/ -q
     - name: Engine selftest (51 ارزیابی)
       run: |
-        python3 doctrine_engine.py --selftest | tail -2
+        python3 doctrine_engine.py --selftest
+    - name: Node tests (داشبورد + Worker خواندنی)
+      run: |
+        node tests/test_store_js.mjs
+        node tests/test_evidence_file_origin.mjs
+        node tests/test_dashboard_api_base.mjs
+        node tests/test_worker_app.mjs
+    - name: Worker snapshot in sync (worker/data)
+      run: |
+        python3 worker/build_snapshot.py --check

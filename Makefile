@@ -7,7 +7,7 @@ DATA     = doctrine_data.json
 DASH     = doctrine_app.html
 
 .DEFAULT_GOAL := verify
-.PHONY: verify test selftest node-test dashboard fuzz api release clean stats
+.PHONY: verify test selftest node-test dashboard worker-snapshot worker-bundle fuzz api release clean stats
 
 ## ─── درگاه کیفیت (قبل از هر کامیت) ───────────────────────────────
 verify: selftest test node-test dashboard ## همه: خودتست + تست‌ها + داشبورد
@@ -20,12 +20,20 @@ selftest: $(ENGINE) $(DATA) ## خودآزمایی ۵۱ ارزیابی موتور
 test: $(ENGINE) $(DATA) ## تست‌های property و ناوردایی (pytest + hypothesis)
 	$(PY) -m pytest tests/ -q
 
-node-test: $(DASH) ## تست property سمت JS (store در opaque origin)
+node-test: $(DASH) ## تست‌های سمت JS (store، دکمهٔ API داشبورد، Worker خواندنی)
 	node tests/test_store_js.mjs
 	node tests/test_evidence_file_origin.mjs
+	node tests/test_dashboard_api_base.mjs
+	node tests/test_worker_app.mjs
 
 dashboard: $(ENGINE) $(DATA) build_app.py ## بازساخت داشبورد خودکفا
 	$(PY) build_app.py
+
+worker-snapshot: $(ENGINE) $(DATA) doctrine_api.py ## بازساخت عکس JSON خواندنی Worker
+	$(PY) worker/build_snapshot.py
+
+worker-bundle: worker-snapshot ## بسته‌بندی تک‌فایلی Worker برای کلاودفلر
+	$(PY) worker/bundle.py
 
 ## ─── عمق بیشتر ──────────────────────────────────────────────────
 fuzz: $(ENGINE) $(DATA) ## فازی سنگین: ۸۰۰ نمونه به‌جای پیش‌فرض

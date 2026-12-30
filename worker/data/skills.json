@@ -1,0 +1,154 @@
+{
+  "skills": [
+    {
+      "id": "brain-dump",
+      "name": "Brain Dump",
+      "status": "آماده",
+      "objective": "تبدیل متن پراکنده به پروژه‌ها، وظایف، ارتباط‌ها و اقدام‌های فوری.",
+      "command": "ایده‌ها و متن خام من را به چهار بخش مرتب کن: پروژه‌ها و ایده‌ها، وظایف، ارتباط با کارهای قبلی و سه پیشنهاد کمک فوری.",
+      "tools": "پردازش متن • بدون اتصال خارجی",
+      "maps_to_evaluation": "",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "landing-page",
+      "name": "Landing Page",
+      "status": "آماده",
+      "objective": "ساخت صفحه وب حرفه‌ای و self-contained با RTL، انیمیشن و فونت فارسی.",
+      "command": "برای محصول من یک landing page حرفه‌ای و self-contained با Sorena برای تیتر و Reyhan برای بدنه بساز.",
+      "tools": "HTML/CSS/JS • تولید فایل • فونت Base64",
+      "maps_to_evaluation": "",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "last-30-days",
+      "name": "Last 30 Days",
+      "status": "مشروط",
+      "objective": "تحقیق چندمنبعی در ۳۰ روز اخیر با تفکیک منابع قابل استناد.",
+      "command": "درباره موضوع من در ۳۰ روز اخیر از وب، Reddit و Hacker News تحقیق کن و منابع را با تاریخ و استناد گزارش بده.",
+      "tools": "Web Search • Fetch • X نیازمند مرورگر",
+      "maps_to_evaluation": "INTEL",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "take-a-step-back",
+      "name": "Take a Step Back",
+      "status": "آماده",
+      "objective": "بازبینی هدف، شکاف‌ها، سوگیری‌ها و تراز راهبردی پروژه.",
+      "command": "یک قدم عقب برو و هدف اصلی، فرض‌های پنهان، سوگیری‌ها، خلأها و سه تصمیم بعدی این پروژه را بررسی کن.",
+      "tools": "تحلیل مکالمه • بدون اتصال خارجی",
+      "maps_to_evaluation": "STRATEGIC_ANALYSIS",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "email-setup",
+      "name": "Email Setup",
+      "status": "مشروط",
+      "objective": "ساخت پایگاه دانش شخصی برای طبقه‌بندی و پاسخ به ایمیل.",
+      "command": "برای مدیریت ایمیل من یک مصاحبه ساختاریافته درباره لحن، طبقه‌بندی، blocklist و چارچوب پاسخ طراحی کن.",
+      "tools": "مصاحبه • فایل سیاست • Gmail برای اجرا",
+      "maps_to_evaluation": "",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "email-triage",
+      "name": "Email Triage",
+      "status": "مشروط",
+      "objective": "جست‌وجو، اولویت‌بندی و آماده‌سازی پیش‌نویس پاسخ ایمیل‌ها.",
+      "command": "صندوق ورودی من را اولویت‌بندی کن و برای ۵ ایمیل مهم پیش‌نویس پاسخ آماده کن.",
+      "tools": "جست‌وجو • خلاصه‌سازی • Gmail برای اجرا",
+      "maps_to_evaluation": "",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "notebooklm",
+      "name": "NotebookLM",
+      "status": "مسدود",
+      "objective": "کنترل NotebookLM، افزودن منبع و خروجی Studio.",
+      "command": "به NotebookLM من وصل شو و منابع جدید را اضافه کن.",
+      "tools": "کنترل مرورگر • نیازمند دسترسی",
+      "maps_to_evaluation": "",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "prompt-engineer",
+      "name": "Prompt Engineer",
+      "status": "آماده",
+      "objective": "طراحی پرامپت، قرارداد مأموریت، خروجی ساختاریافته، ارزیابی و بهبود.",
+      "command": "برای این هدف یک پرامپت حرفه‌ای با قرارداد مأموریت و معیار راستی‌آزمایی طراحی کن.",
+      "tools": "مدیریت پرامپت • بدون اتصال خارجی",
+      "maps_to_evaluation": "MISSION",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "deep-research-team",
+      "name": "Deep Research Team",
+      "status": "آماده",
+      "objective": "پژوهش مرحله‌ای با source ledger، synthesis، review و گزارش نهایی.",
+      "command": "یک تیم پژوهش مجازی برای این سؤال بساز و با دفتر منبع گزارش نهایی بده.",
+      "tools": "Web Search • Source Ledger • سنتز",
+      "maps_to_evaluation": "INTEL",
+      "origin": "اتاق فرمان (ورودی کاربر)"
+    },
+    {
+      "id": "doctrine-evaluation",
+      "name": "ارزیاب دکترین",
+      "status": "آماده",
+      "objective": "ارزیابی هم‌راستایی یک سیاست با منظومه فکری و دکترین‌ها.",
+      "command": "این سیاست را از منظر دکترین سیاسی، اقتصادی و سیاست خارجی ارزیابی کن.",
+      "tools": "DoctrineEngine • POLICY",
+      "maps_to_evaluation": "POLICY",
+      "origin": "بازسازی موتور V3"
+    },
+    {
+      "id": "threat-assessment",
+      "name": "ارزیاب تهدید",
+      "status": "آماده",
+      "objective": "ارزیابی تهدید و تولید پاسخ بازدارندگی متناسب.",
+      "command": "این تهدید را ارزیابی و پاسخ امنیتی متناسب را پیشنهاد بده.",
+      "tools": "DoctrineEngine • THREAT",
+      "maps_to_evaluation": "THREAT",
+      "origin": "بازسازی موتور V3"
+    },
+    {
+      "id": "roadmap-planner",
+      "name": "نقشه‌راه‌ساز",
+      "status": "آماده",
+      "objective": "برنامه‌ریزی اقدامات بر اساس نقشه راه سه‌فازی و پنج‌فازی.",
+      "command": "برای این هدف، اقدامات فاز مربوطه را از نقشه راه استخراج کن.",
+      "tools": "DoctrineEngine • ROADMAP + TRANSFORM_ROADMAP",
+      "maps_to_evaluation": "ROADMAP",
+      "origin": "بازسازی موتور V3"
+    },
+    {
+      "id": "epistemic-audit",
+      "name": "حسابرسی معرفتی",
+      "status": "آماده",
+      "objective": "برچسب‌گذاری اطمینان گزاره‌ها و تفکیک واقعیت/ارزیابی/فرضیه.",
+      "command": "این گزاره‌ها را با برچسب F/I/H/M و دفتر منبع حسابرسی کن.",
+      "tools": "EpistemicEngine",
+      "maps_to_evaluation": "EPISTEMIC",
+      "origin": "بازسازی موتور V3"
+    },
+    {
+      "id": "clash-matrix-brief",
+      "name": "خلاصه تقابل تمدنی",
+      "status": "آماده",
+      "objective": "تحلیل موقعیت بر اساس ماتریس ۱۰ محوری تقابل گفتمانی.",
+      "command": "این گفتمان/سیاست را روی محورهای ۱۰گانه تقابل تمدنی جای‌گذاری کن.",
+      "tools": "CivilizationalClashMatrix",
+      "maps_to_evaluation": "CLASH",
+      "origin": "بازسازی موتور V3"
+    },
+    {
+      "id": "cognitive-defense-scan",
+      "name": "پویش پدافند شناختی",
+      "status": "آماده",
+      "objective": "ارزیابی فشار شناختی و توصیه اقدام پدافند رسانه‌ای.",
+      "command": "وضعیت جنگ شناختی این موضوع را بسنج و اقدام پدافندی پیشنهاد بده.",
+      "tools": "CognitiveDefenseDoctrine",
+      "maps_to_evaluation": "COGNITIVE_DEFENSE",
+      "origin": "بازسازی موتور V3"
+    }
+  ]
+}
