@@ -76,7 +76,7 @@ curl -X POST localhost:8000/api/wargame \
 curl https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev/api/evidence-chain
 ```
 
-مسیرهای خواندنی `GET /api/evidence-chain`، `/api/system`، `/api/documents`، `/api/documents/doc-001`، `/api/search?q=...`، `/api/patterns`، `/api/roadmap`، `/api/skills` و `/api/plugins` بدون سرور خودت در دسترس‌اند؛ هر متد نوشتنی (مثل `POST /api/evaluate`) پاسخ `405` می‌گیرد و مسیرهای نوشتن روی `doctrine_api.py` می‌مانند. داشبورد `doctrine_app.html` روی GitHub Pages همین نشانی را پیش‌فرض می‌گیرد و با `?api=` قابل بازنویسی است. جزئیات Worker، CORS و بازسازی بسته: [`worker/README.md`](worker/README.md).
+مسیرهای خواندنی `GET /api/evidence-chain`، `/api/system`، `/api/documents`، `/api/documents/doc-001`، `/api/search?q=...`، `/api/patterns`، `/api/roadmap`، `/api/skills` و `/api/plugins` بدون سرور خودت در دسترس‌اند؛ هر متد نوشتنی (مثل `POST /api/evaluate`) پاسخ `405` می‌گیرد و مسیرهای نوشتن روی `doctrine_api.py` می‌مانند. داشبورد `doctrine_app.html` روی GitHub Pages همین نشانی را پیش‌فرض می‌گیرد و با `?api=` قابل بازنویسی است. جزئیات Worker، CORS و بازسازی بسته: [`worker/README.md`](worker/README.md). چرا API هنوز روی `api.pershiaa.qd.je` نیست، مسعود برای انتقال دامنه به کلادفلر چه باید بکند، و جایگزین بی‌نیاز از دامنه (فایل‌های JSON کنار داشبورد روی GitHub Pages): [`docs/DOMAIN_AND_STATIC_FALLBACK_FA.md`](docs/DOMAIN_AND_STATIC_FALLBACK_FA.md).
 
 ## 🔁 وب‌هوک ورودی و خروجی
 
