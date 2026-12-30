@@ -307,8 +307,15 @@ h2.sec .hint{font-size:.73rem;color:var(--muted);font-weight:normal;margin-inlin
   border-radius:999px;padding:3px 12px;font-size:.77rem;cursor:pointer;user-select:none;
   transition:all .15s;font-family:inherit}
 .chip:hover{border-color:var(--accent)}
+button.chip{appearance:none;-webkit-appearance:none;line-height:inherit}
 .chip.on{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}
 .chip .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
+/* [a11y] نشانگر فوکوس صفحه‌کلید */
+.btn:focus-visible,.tab-btn:focus-visible,.chip:focus-visible,.zoombar button:focus-visible,.acc-head:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gnode:focus{outline:none}
+.gnode:focus-visible circle,.gnode:focus circle{stroke:#00ffcc;stroke-width:3px}
+.tnode:focus{outline:none}
+.tnode:focus-visible rect,.tnode:focus rect{stroke:#00ffcc;stroke-width:2.5px}
 .search{flex:1;min-width:140px;background:var(--bg);border:1px solid var(--border);color:var(--text);
   border-radius:10px;padding:6px 12px;font-family:inherit;font-size:.84rem;outline:none}
 .search:focus{border-color:var(--accent)}
@@ -636,36 +643,36 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   </div>
 </header>
 
-<nav class="tabs" id="tabs">
-  <button class="tab-btn active" data-tab="graph">🕸️ گراف اسناد</button>
-  <button class="tab-btn" data-tab="mission">🚀 مأموریت یکپارچه</button>
-  <button class="tab-btn" data-tab="discourse">🌀 گراف گفتمانی</button>
-  <button class="tab-btn" data-tab="treechart">🌳 نمودار درختی</button>
-  <button class="tab-btn" data-tab="mindmap">🧠 نقشه و ساحت‌ها</button>
-  <button class="tab-btn" data-tab="roadmaps">🗺️ نقشه‌های راه</button>
-  <button class="tab-btn" data-tab="war">⚔️ تقابل و عنکبوت</button>
-  <button class="tab-btn" data-tab="plugins">🧩 مهارت‌ها و پلاگین</button>
-  <button class="tab-btn" data-tab="wargame">🎮 ورگیمینگ</button>
-  <button class="tab-btn" data-tab="agents">🤝 تیم عامل</button>
-  <button class="tab-btn" data-tab="simulator">🧪 شبیه‌ساز</button>
-  <button class="tab-btn" data-tab="compare">📊 مقایسه اسناد</button>
-  <button class="tab-btn" data-tab="studio">🎙️ استودیو محتوا</button>
-  <button class="tab-btn" data-tab="narrative">📖 روایت و مهارت</button>
-  <button class="tab-btn" data-tab="lab">🔬 معرفت و NLP</button>
-  <button class="tab-btn" data-tab="pdfkb">📄 پایگاه OCR</button>
-  <button class="tab-btn" data-tab="ops">🎛️ ارکستراتور و پژوهش</button>
-  <button class="tab-btn" data-tab="evidence">🔗 زنجیرهٔ شواهد</button>
+<nav class="tabs" id="tabs" role="tablist" aria-label="بخش‌های داشبورد">
+  <button class="tab-btn active" data-tab="graph" role="tab" id="tabbtn-graph" aria-controls="tab-graph" aria-selected="true" tabindex="0">🕸️ گراف اسناد</button>
+  <button class="tab-btn" data-tab="mission" role="tab" id="tabbtn-mission" aria-controls="tab-mission" aria-selected="false" tabindex="-1">🚀 مأموریت یکپارچه</button>
+  <button class="tab-btn" data-tab="discourse" role="tab" id="tabbtn-discourse" aria-controls="tab-discourse" aria-selected="false" tabindex="-1">🌀 گراف گفتمانی</button>
+  <button class="tab-btn" data-tab="treechart" role="tab" id="tabbtn-treechart" aria-controls="tab-treechart" aria-selected="false" tabindex="-1">🌳 نمودار درختی</button>
+  <button class="tab-btn" data-tab="mindmap" role="tab" id="tabbtn-mindmap" aria-controls="tab-mindmap" aria-selected="false" tabindex="-1">🧠 نقشه و ساحت‌ها</button>
+  <button class="tab-btn" data-tab="roadmaps" role="tab" id="tabbtn-roadmaps" aria-controls="tab-roadmaps" aria-selected="false" tabindex="-1">🗺️ نقشه‌های راه</button>
+  <button class="tab-btn" data-tab="war" role="tab" id="tabbtn-war" aria-controls="tab-war" aria-selected="false" tabindex="-1">⚔️ تقابل و عنکبوت</button>
+  <button class="tab-btn" data-tab="plugins" role="tab" id="tabbtn-plugins" aria-controls="tab-plugins" aria-selected="false" tabindex="-1">🧩 مهارت‌ها و پلاگین</button>
+  <button class="tab-btn" data-tab="wargame" role="tab" id="tabbtn-wargame" aria-controls="tab-wargame" aria-selected="false" tabindex="-1">🎮 ورگیمینگ</button>
+  <button class="tab-btn" data-tab="agents" role="tab" id="tabbtn-agents" aria-controls="tab-agents" aria-selected="false" tabindex="-1">🤝 تیم عامل</button>
+  <button class="tab-btn" data-tab="simulator" role="tab" id="tabbtn-simulator" aria-controls="tab-simulator" aria-selected="false" tabindex="-1">🧪 شبیه‌ساز</button>
+  <button class="tab-btn" data-tab="compare" role="tab" id="tabbtn-compare" aria-controls="tab-compare" aria-selected="false" tabindex="-1">📊 مقایسه اسناد</button>
+  <button class="tab-btn" data-tab="studio" role="tab" id="tabbtn-studio" aria-controls="tab-studio" aria-selected="false" tabindex="-1">🎙️ استودیو محتوا</button>
+  <button class="tab-btn" data-tab="narrative" role="tab" id="tabbtn-narrative" aria-controls="tab-narrative" aria-selected="false" tabindex="-1">📖 روایت و مهارت</button>
+  <button class="tab-btn" data-tab="lab" role="tab" id="tabbtn-lab" aria-controls="tab-lab" aria-selected="false" tabindex="-1">🔬 معرفت و NLP</button>
+  <button class="tab-btn" data-tab="pdfkb" role="tab" id="tabbtn-pdfkb" aria-controls="tab-pdfkb" aria-selected="false" tabindex="-1">📄 پایگاه OCR</button>
+  <button class="tab-btn" data-tab="ops" role="tab" id="tabbtn-ops" aria-controls="tab-ops" aria-selected="false" tabindex="-1">🎛️ ارکستراتور و پژوهش</button>
+  <button class="tab-btn" data-tab="evidence" role="tab" id="tabbtn-evidence" aria-controls="tab-evidence" aria-selected="false" tabindex="-1">🔗 زنجیرهٔ شواهد</button>
 </nav>
 
 <main>
 
 <!-- ═══ گراف اسناد (قابل ارتقا) ═══ -->
-<section class="tab active" id="tab-graph">
+<section class="tab active" id="tab-graph" role="tabpanel" aria-labelledby="tabbtn-graph" tabindex="-1">
   <div class="graph-layout">
     <div class="graph-col">
       <div class="panel">
         <div class="filters-row">
-          <input class="search" id="doc-search" placeholder="جستجوی سند یا مفهوم…">
+          <input class="search" id="doc-search" placeholder="جستجوی سند یا مفهوم…" aria-label="جستجوی سند یا مفهوم">
           <div id="cat-chips" class="filters-row" style="gap:6px"></div>
         </div>
         <div class="filters-row" style="margin-top:8px">
@@ -682,7 +689,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
         </svg>
         <div class="graph-stats" id="graph-stats"></div>
         <div class="zoombar">
-          <button id="z-in">+</button><button id="z-out">−</button><button id="z-fit">⤢</button>
+          <button id="z-in" aria-label="بزرگ‌نمایی گراف اسناد">+</button><button id="z-out" aria-label="کوچک‌نمایی گراف اسناد">−</button><button id="z-fit" aria-label="بازنشانی نمای گراف اسناد">⤢</button>
         </div>
         <div class="graph-note">کشیدن = قفل · دوبل‌کلیک = رها · چرخ ماوس = زوم — گره‌های افزوده‌شده با ➕ قابل خروجی‌گیری‌اند</div>
       </div>
@@ -694,13 +701,13 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ مأموریت یکپارچه ═══ -->
-<section class="tab" id="tab-mission">
+<section class="tab" id="tab-mission" role="tabpanel" aria-labelledby="tabbtn-mission" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🚀 کامپایلر مأموریت یکپارچه <span class="hint">یک درخواست → دوسیه کامل: تیم + گردش‌کار + شبیه‌سازی + محتوا + ریدتیم + داوری</span></h2>
     <div class="form-row" style="grid-template-columns:3fr 1.4fr auto;align-items:end">
       <div><label>درخواست مأموریت</label>
-        <input type="text" id="ms-request" placeholder="مثلاً: برای پیام هفته وحدت پادکست تولید کن و تهدید روایت دشمن را تحلیل کن"></div>
-      <div><label>سند مرجع (اختیاری)</label><select id="ms-doc"></select></div>
+        <input type="text" id="ms-request" placeholder="مثلاً: برای پیام هفته وحدت پادکست تولید کن و تهدید روایت دشمن را تحلیل کن" aria-label="درخواست مأموریت"></div>
+      <div><label>سند مرجع (اختیاری)</label><select id="ms-doc" aria-label="سند مرجع (اختیاری)"></select></div>
       <div><button class="btn" id="btn-mission">⚡ کامپایل کن</button></div>
     </div>
   </div>
@@ -712,7 +719,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ گراف گفتمانی (قابل ارتقا) ═══ -->
-<section class="tab" id="tab-discourse">
+<section class="tab" id="tab-discourse" role="tabpanel" aria-labelledby="tabbtn-discourse" tabindex="-1">
   <div class="graph-layout">
     <div class="graph-col">
       <div class="panel">
@@ -734,7 +741,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
         </svg>
         <div class="graph-stats" id="disc-stats"></div>
         <div class="zoombar">
-          <button id="dz-in">+</button><button id="dz-out">−</button><button id="dz-fit">⤢</button>
+          <button id="dz-in" aria-label="بزرگ‌نمایی گراف گفتمانی">+</button><button id="dz-out" aria-label="کوچک‌نمایی گراف گفتمانی">−</button><button id="dz-fit" aria-label="بازنشانی نمای گراف گفتمانی">⤢</button>
         </div>
         <div class="graph-note">نقشه کلان گفتمانی PerShiaA — ۷ دسته، ۴۰ گره، ۶۲ پیوند</div>
       </div>
@@ -750,10 +757,10 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ نمودار درختی ═══ -->
-<section class="tab" id="tab-treechart">
+<section class="tab" id="tab-treechart" role="tabpanel" aria-labelledby="tabbtn-treechart" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <div class="filters-row">
-      <input class="search" id="tc-search" placeholder="جستجوی گره در درخت ۱۵۶گرهی…">
+      <input class="search" id="tc-search" placeholder="جستجوی گره در درخت ۱۵۶گرهی…" aria-label="جستجوی گره در درخت">
       <button class="btn ghost" id="tc-expand">📂 بسط همه</button>
       <button class="btn ghost" id="tc-collapse">📁 جمع‌کردن</button>
       <button class="btn ghost" id="tc-reset">⤢ بازنشانی نما</button>
@@ -766,23 +773,23 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
     </svg>
     <div class="graph-stats" id="tc-info"></div>
     <div class="zoombar">
-      <button id="tcz-in">+</button><button id="tcz-out">−</button><button id="tcz-fit">⤢</button>
+      <button id="tcz-in" aria-label="بزرگ‌نمایی نمودار درختی">+</button><button id="tcz-out" aria-label="کوچک‌نمایی نمودار درختی">−</button><button id="tcz-fit" aria-label="بازنشانی نمای نمودار درختی">⤢</button>
     </div>
     <div class="graph-note">کلیک روی گره دارای فرزند = باز/بسته · چرخ ماوس = زوم · درگ = جابجایی</div>
   </div>
 </section>
 
 <!-- ═══ نقشه و ساحت‌ها ═══ -->
-<section class="tab" id="tab-mindmap">
+<section class="tab" id="tab-mindmap" role="tabpanel" aria-labelledby="tabbtn-mindmap" tabindex="-1">
   <div class="alert" id="breaking-alert"></div>
   <div class="panel" style="margin-bottom:13px">
     <div class="filters-row">
       <b style="font-size:.83rem;color:var(--muted)">درجه اطمینان:</b>
-      <span class="chip on" data-cert="all">همه</span>
-      <span class="chip" data-cert="F">[F] مستند</span>
-      <span class="chip" data-cert="I">[I] استنتاج</span>
-      <span class="chip" data-cert="H">[H] فرضیه</span>
-      <span class="chip" data-cert="M">[M] متغیر مفقوده</span>
+      <button type="button" class="chip on" data-cert="all" aria-pressed="true">همه</button>
+      <button type="button" class="chip" data-cert="F" aria-pressed="false">[F] مستند</button>
+      <button type="button" class="chip" data-cert="I" aria-pressed="false">[I] استنتاج</button>
+      <button type="button" class="chip" data-cert="H" aria-pressed="false">[H] فرضیه</button>
+      <button type="button" class="chip" data-cert="M" aria-pressed="false">[M] متغیر مفقوده</button>
     </div>
   </div>
   <div class="grid g2" id="mindmap-grid"></div>
@@ -793,7 +800,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ نقشه‌های راه ═══ -->
-<section class="tab" id="tab-roadmaps">
+<section class="tab" id="tab-roadmaps" role="tabpanel" aria-labelledby="tabbtn-roadmaps" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🌍 مسیر ۵ مرحله‌ای تمدن‌سازی</h2>
     <div class="path-flow" id="civpath-flow"></div>
@@ -823,7 +830,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ تقابل و عنکبوت ═══ -->
-<section class="tab" id="tab-war">
+<section class="tab" id="tab-war" role="tabpanel" aria-labelledby="tabbtn-war" tabindex="-1">
   <div class="panel">
     <h2 class="sec">⚔️ ماتریس ۱۰ محوری تقابل گفتمانی</h2>
     <div style="overflow-x:auto">
@@ -849,10 +856,10 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   <div class="alert" style="margin-top:13px" id="spider-golden"></div>
   <div class="panel" style="margin-top:13px">
     <h2 class="sec">🎯 ارزیاب تعاملی وضعیت دشمن <span class="hint">هندسه نبرد — محور ۷</span></h2>
-    <div class="slider-row"><span class="lbl">🪞 جنگ نرم</span><input type="range" min="0" max="100" value="90" id="sl-soft"><span class="val" id="v-soft">۹۰٪</span></div>
-    <div class="slider-row"><span class="lbl">💰 جنگ اقتصادی</span><input type="range" min="0" max="100" value="70" id="sl-econ"><span class="val" id="v-econ">۷۰٪</span></div>
-    <div class="slider-row"><span class="lbl">🪖 فشار نظامی</span><input type="range" min="0" max="100" value="35" id="sl-mil"><span class="val" id="v-mil">۳۵٪</span></div>
-    <div class="slider-row"><span class="lbl">💻 سایبری-هوشمند</span><input type="range" min="0" max="100" value="65" id="sl-cyber"><span class="val" id="v-cyber">۶۵٪</span></div>
+    <div class="slider-row"><span class="lbl">🪞 جنگ نرم</span><input type="range" min="0" max="100" value="90" id="sl-soft" aria-label="جنگ نرم"><span class="val" id="v-soft">۹۰٪</span></div>
+    <div class="slider-row"><span class="lbl">💰 جنگ اقتصادی</span><input type="range" min="0" max="100" value="70" id="sl-econ" aria-label="جنگ اقتصادی"><span class="val" id="v-econ">۷۰٪</span></div>
+    <div class="slider-row"><span class="lbl">🪖 فشار نظامی</span><input type="range" min="0" max="100" value="35" id="sl-mil" aria-label="فشار نظامی"><span class="val" id="v-mil">۳۵٪</span></div>
+    <div class="slider-row"><span class="lbl">💻 سایبری-هوشمند</span><input type="range" min="0" max="100" value="65" id="sl-cyber" aria-label="سایبری-هوشمند"><span class="val" id="v-cyber">۶۵٪</span></div>
     <div class="verdict-box" id="enemy-verdict"></div>
   </div>
   <div class="grid g2" style="margin-top:13px">
@@ -874,14 +881,14 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ استودیو محتوا ═══ -->
-<section class="tab" id="tab-studio">
+<section class="tab" id="tab-studio" role="tabpanel" aria-labelledby="tabbtn-studio" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🎙️ مولد بسته محتوایی <span class="hint">__FORMATS_COUNT__ قالب از __DOCS_COUNT__ سند</span></h2>
     <div class="form-row">
-      <div><label>سند منبع</label><select id="studio-doc"></select></div>
-      <div><label>قالب</label><select id="studio-format"></select></div>
+      <div><label>سند منبع</label><select id="studio-doc" aria-label="سند منبع"></select></div>
+      <div><label>قالب</label><select id="studio-format" aria-label="قالب"></select></div>
       <div><label>لحن</label>
-        <select id="studio-tone">
+        <select id="studio-tone" aria-label="لحن">
           <option>حماسی-تبیینی</option><option>تحلیلی-آکادمیک</option>
           <option>صمیمی-رسانه‌ای</option><option>رسمی-محرمانه</option>
         </select>
@@ -906,10 +913,10 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ روایت و مهارت ═══ -->
-<section class="tab" id="tab-narrative">
+<section class="tab" id="tab-narrative" role="tabpanel" aria-labelledby="tabbtn-narrative" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <div class="form-row" style="grid-template-columns:2fr auto;align-items:end">
-      <div><label>سند برای معماری روایت</label><select id="nar-doc"></select></div>
+      <div><label>سند برای معماری روایت</label><select id="nar-doc" aria-label="سند برای معماری روایت"></select></div>
       <div><button class="btn" id="btn-narrative">🔎 ساخت معماری</button></div>
     </div>
   </div>
@@ -933,7 +940,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ معرفت و NLP ═══ -->
-<section class="tab" id="tab-lab">
+<section class="tab" id="tab-lab" role="tabpanel" aria-labelledby="tabbtn-lab" tabindex="-1">
   <div class="grid g2" style="margin-bottom:13px">
     <div class="panel">
       <h2 class="sec">📊 توزیع درجات اطمینان</h2>
@@ -951,7 +958,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   </div>
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🔬 تحلیلگر متن فارسی <span class="hint">NLP سمت کلاینت — همان الگوریتم موتور</span></h2>
-    <textarea id="nlp-input" placeholder="متن فارسی را بچسبانید…"></textarea>
+    <textarea id="nlp-input" placeholder="متن فارسی را بچسبانید…" aria-label="متن فارسی برای تحلیل"></textarea>
     <div style="margin-top:10px"><button class="btn" id="btn-nlp">🔬 تحلیل کن</button></div>
     <div id="nlp-result" style="margin-top:12px"></div>
   </div>
@@ -967,10 +974,10 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ پایگاه OCR ═══ -->
-<section class="tab" id="tab-pdfkb">
+<section class="tab" id="tab-pdfkb" role="tabpanel" aria-labelledby="tabbtn-pdfkb" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <div class="filters-row">
-      <input class="search" id="pdf-search" placeholder="جستجو در متن OCR همه PDFها… (مثلاً: هرمز، عبداللهی، بازدارندگی)">
+      <input class="search" id="pdf-search" placeholder="جستجو در متن OCR همه PDFها… (مثلاً: هرمز، عبداللهی، بازدارندگی)" aria-label="جستجوی متن OCR">
       <span class="mini" id="pdf-stats"></span>
     </div>
     <div id="pdf-search-results" style="margin-top:10px"></div>
@@ -983,10 +990,10 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ ارکستراتور و پژوهش ═══ -->
-<section class="tab" id="tab-ops">
+<section class="tab" id="tab-ops" role="tabpanel" aria-labelledby="tabbtn-ops" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🎛️ کارخانه ارکستراسیون مهارت <span class="hint">درخواست مبهم → گردش‌کار</span></h2>
-    <input type="text" id="orch-input" placeholder="مثلاً: برای پیام هفته وحدت پادکست تولید کن و تهدید روایت دشمن را تحلیل کن">
+    <input type="text" id="orch-input" placeholder="مثلاً: برای پیام هفته وحدت پادکست تولید کن و تهدید روایت دشمن را تحلیل کن" aria-label="درخواست برای طراحی گردش‌کار">
     <div style="margin-top:10px"><button class="btn" id="btn-orch">⚙️ طراحی گردش‌کار</button></div>
   </div>
   <div class="panel" id="orch-output" style="margin-bottom:13px">
@@ -999,9 +1006,9 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   <div class="panel">
     <h2 class="sec">🤖 طراح پژوهش چندعاملی</h2>
     <div class="form-row">
-      <div><label>موضوع</label><input type="text" id="pipe-topic" placeholder="مثلاً: تقابل تمدنی ایران و آمریکا"></div>
+      <div><label>موضوع</label><input type="text" id="pipe-topic" placeholder="مثلاً: تقابل تمدنی ایران و آمریکا" aria-label="موضوع"></div>
       <div><label>عمق</label>
-        <select id="pipe-depth">
+        <select id="pipe-depth" aria-label="عمق">
           <option value="نمای کلی">نمای کلی (۳ عامل)</option>
           <option value="حرفه‌ای" selected>حرفه‌ای (۵ عامل)</option>
           <option value="آکادمیک">آکادمیک (۸ عامل)</option>
@@ -1014,14 +1021,14 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ مهارت‌ها و پلاگین ═══ -->
-<section class="tab" id="tab-plugins">
+<section class="tab" id="tab-plugins" role="tabpanel" aria-labelledby="tabbtn-plugins" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🧩 سازنده مهارت زنده <span class="hint">قابل توسعه — مهارت جدید بساز، ذخیره کن، از پالت فرمان اجرا کن</span></h2>
     <div class="form-row">
-      <div><label>شناسه (انگلیسی)</label><input type="text" id="pl-id" placeholder="my-skill"></div>
-      <div><label>نام مهارت</label><input type="text" id="pl-name" placeholder="مثلاً: تحلیل رسانه دشمن"></div>
+      <div><label>شناسه (انگلیسی)</label><input type="text" id="pl-id" placeholder="my-skill" aria-label="شناسه (انگلیسی)"></div>
+      <div><label>نام مهارت</label><input type="text" id="pl-name" placeholder="مثلاً: تحلیل رسانه دشمن" aria-label="نام مهارت"></div>
       <div><label>دسته</label>
-        <select id="pl-cat">
+        <select id="pl-cat" aria-label="دسته">
           <option value="user">ساخت کاربر</option><option value="research">پژوهش</option>
           <option value="content">محتوا</option><option value="intel">اطلاعات</option>
           <option value="strategy">راهبرد</option><option value="ml">داده و ML</option>
@@ -1030,12 +1037,12 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
       </div>
     </div>
     <div class="form-row" style="grid-template-columns:2fr 2fr">
-      <div><label>عبارت فعال‌ساز (تریگر)</label><input type="text" id="pl-trigger" placeholder="مثلاً: رسانه دشمن را تحلیل کن"></div>
-      <div><label>هدف</label><input type="text" id="pl-obj" placeholder="چه کاری باید انجام دهد؟"></div>
+      <div><label>عبارت فعال‌ساز (تریگر)</label><input type="text" id="pl-trigger" placeholder="مثلاً: رسانه دشمن را تحلیل کن" aria-label="عبارت فعال‌ساز (تریگر)"></div>
+      <div><label>هدف</label><input type="text" id="pl-obj" placeholder="چه کاری باید انجام دهد؟" aria-label="هدف"></div>
     </div>
     <div class="form-row" style="grid-template-columns:2fr 1fr">
-      <div><label>گام‌ها (هر خط یک گام)</label><textarea id="pl-steps" placeholder="گام ۱…&#10;گام ۲…"></textarea></div>
-      <div><label>ابزارها (با کاما)</label><input type="text" id="pl-tools" placeholder="web_search, python"></div>
+      <div><label>گام‌ها (هر خط یک گام)</label><textarea id="pl-steps" placeholder="گام ۱…&#10;گام ۲…" aria-label="گام‌ها"></textarea></div>
+      <div><label>ابزارها (با کاما)</label><input type="text" id="pl-tools" placeholder="web_search, python" aria-label="ابزارها"></div>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       <button class="btn" id="btn-plugin-add">➕ ثبت مهارت</button>
@@ -1057,7 +1064,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ ورگیمینگ ═══ -->
-<section class="tab" id="tab-wargame">
+<section class="tab" id="tab-wargame" role="tabpanel" aria-labelledby="tabbtn-wargame" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <div class="gen-head">
       <h2 class="sec" style="margin:0">🎮 ورگیمینگ راهبردی <span class="hint">شبیه‌سازی نوبتی — ۶ نوبت، ۴ معیار، منطق پاسخ دشمن</span></h2>
@@ -1086,10 +1093,10 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ تیم عامل ═══ -->
-<section class="tab" id="tab-agents">
+<section class="tab" id="tab-agents" role="tabpanel" aria-labelledby="tabbtn-agents" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🤝 تخصیص مأموریت <span class="hint">درخواست بده — تیم ۹ عاملی بر اساس نوع درخواست تشکیل می‌شود</span></h2>
-    <input type="text" id="ag-request" placeholder="مثلاً: برای پیام هفته وحدت پادکست تولید کن و تهدید روایت دشمن را تحلیل کن">
+    <input type="text" id="ag-request" placeholder="مثلاً: برای پیام هفته وحدت پادکست تولید کن و تهدید روایت دشمن را تحلیل کن" aria-label="درخواست مأموریت برای تیم عامل">
     <div style="margin-top:10px"><button class="btn" id="btn-assign">🚖 اعزام تیم</button></div>
   </div>
   <div id="ag-output" style="margin-bottom:13px"></div>
@@ -1100,23 +1107,23 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ شبیه‌ساز یکپارچه ═══ -->
-<section class="tab" id="tab-simulator">
+<section class="tab" id="tab-simulator" role="tabpanel" aria-labelledby="tabbtn-simulator" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">🧪 شبیه‌ساز یکپارچه تصمیم‌یاری <span class="hint">مدل آبشاری ۸ لایه — همان الگوریتم SIMULATE موتور</span></h2>
     <div class="grid g2">
       <div>
         <b class="mini">ورودی‌ها: فشار دشمن (۰-۱۰۰)</b>
-        <div class="slider-row"><span class="lbl">🪖 شدت تهدید نظامی</span><input type="range" min="0" max="100" value="60" id="sim-threat"><span class="val" id="sv-threat">۶۰</span></div>
-        <div class="slider-row"><span class="lbl">💰 فشار اقتصادی/تحریم</span><input type="range" min="0" max="100" value="65" id="sim-econ"><span class="val" id="sv-econ">۶۵</span></div>
-        <div class="slider-row"><span class="lbl">🪞 فشار شناختی/رسانه‌ای</span><input type="range" min="0" max="100" value="70" id="sim-cog"><span class="val" id="sv-cog">۷۰</span></div>
-        <div class="slider-row"><span class="lbl">💻 فشار سایبری</span><input type="range" min="0" max="100" value="45" id="sim-cyb"><span class="val" id="sv-cyb">۴۵</span></div>
+        <div class="slider-row"><span class="lbl">🪖 شدت تهدید نظامی</span><input type="range" min="0" max="100" value="60" id="sim-threat" aria-label="شدت تهدید نظامی"><span class="val" id="sv-threat">۶۰</span></div>
+        <div class="slider-row"><span class="lbl">💰 فشار اقتصادی/تحریم</span><input type="range" min="0" max="100" value="65" id="sim-econ" aria-label="فشار اقتصادی/تحریم"><span class="val" id="sv-econ">۶۵</span></div>
+        <div class="slider-row"><span class="lbl">🪞 فشار شناختی/رسانه‌ای</span><input type="range" min="0" max="100" value="70" id="sim-cog" aria-label="فشار شناختی/رسانه‌ای"><span class="val" id="sv-cog">۷۰</span></div>
+        <div class="slider-row"><span class="lbl">💻 فشار سایبری</span><input type="range" min="0" max="100" value="45" id="sim-cyb" aria-label="فشار سایبری"><span class="val" id="sv-cyb">۴۵</span></div>
       </div>
       <div>
         <b class="mini">ورودی‌ها: ظرفیت خودی (۰-۱۰۰)</b>
-        <div class="slider-row"><span class="lbl">🛡️ ظرفیت بازدارندگی</span><input type="range" min="0" max="100" value="65" id="sim-det"><span class="val" id="sv-det">۶۵</span></div>
-        <div class="slider-row"><span class="lbl">💪 تاب‌آوری اقتصادی</span><input type="range" min="0" max="100" value="55" id="sim-res"><span class="val" id="sv-res">۵۵</span></div>
-        <div class="slider-row"><span class="lbl">🤝 انسجام اجتماعی</span><input type="range" min="0" max="100" value="60" id="sim-soc"><span class="val" id="sv-soc">۶۰</span></div>
-        <div class="slider-row"><span class="lbl">📢 ظرفیت جهاد تبیین</span><input type="range" min="0" max="100" value="50" id="sim-nar"><span class="val" id="sv-nar">۵۰</span></div>
+        <div class="slider-row"><span class="lbl">🛡️ ظرفیت بازدارندگی</span><input type="range" min="0" max="100" value="65" id="sim-det" aria-label="ظرفیت بازدارندگی"><span class="val" id="sv-det">۶۵</span></div>
+        <div class="slider-row"><span class="lbl">💪 تاب‌آوری اقتصادی</span><input type="range" min="0" max="100" value="55" id="sim-res" aria-label="تاب‌آوری اقتصادی"><span class="val" id="sv-res">۵۵</span></div>
+        <div class="slider-row"><span class="lbl">🤝 انسجام اجتماعی</span><input type="range" min="0" max="100" value="60" id="sim-soc" aria-label="انسجام اجتماعی"><span class="val" id="sv-soc">۶۰</span></div>
+        <div class="slider-row"><span class="lbl">📢 ظرفیت جهاد تبیین</span><input type="range" min="0" max="100" value="50" id="sim-nar" aria-label="ظرفیت جهاد تبیین"><span class="val" id="sv-nar">۵۰</span></div>
       </div>
     </div>
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
@@ -1141,12 +1148,12 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ مقایسه اسناد ═══ -->
-<section class="tab" id="tab-compare">
+<section class="tab" id="tab-compare" role="tabpanel" aria-labelledby="tabbtn-compare" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <h2 class="sec">📊 مقایسه اسناد <span class="hint">اجرای ویژگی «مقایسه اسناد» از app_integration سند مبنا</span></h2>
     <div class="form-row">
-      <div><label>سند الف</label><select id="cmp-a"></select></div>
-      <div><label>سند ب</label><select id="cmp-b"></select></div>
+      <div><label>سند الف</label><select id="cmp-a" aria-label="سند الف"></select></div>
+      <div><label>سند ب</label><select id="cmp-b" aria-label="سند ب"></select></div>
       <div style="align-self:end"><button class="btn" id="btn-compare">⚖️ مقایسه کن</button></div>
     </div>
   </div>
@@ -1154,7 +1161,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 </section>
 
 <!-- ═══ زنجیرهٔ شواهد تا اقدام ═══ -->
-<section class="tab" id="tab-evidence">
+<section class="tab" id="tab-evidence" role="tabpanel" aria-labelledby="tabbtn-evidence" tabindex="-1">
   <div class="panel" style="margin-bottom:13px">
     <div class="ev-head">
       <h2 class="sec">🔗 زنجیرهٔ شواهد تا اقدام <span class="hint">پنج گام از منبع و نقل‌قول تا اقدام پیشنهادی — روی ادعاهای واقعی موتور معرفتی</span></h2>
@@ -1189,7 +1196,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   <div style="max-width:620px;margin:0 auto;background:var(--panel);border:1px solid var(--accent);
     border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)">
     <input type="text" id="palette-input" placeholder="جستجو: سند، گره درخت، مفهوم گفتمانی، تب، مهارت…"
-      style="width:100%;border:none;border-bottom:1px solid var(--border);border-radius:0;padding:14px 18px;font-size:1rem;background:var(--bg)">
+      style="width:100%;border:none;border-bottom:1px solid var(--border);border-radius:0;padding:14px 18px;font-size:1rem;background:var(--bg)" aria-label="جستجو در فرمان‌ها، اسناد، تب‌ها و مهارت‌ها">
     <div id="palette-results" style="max-height:380px;overflow-y:auto;padding:6px"></div>
     <div style="padding:6px 14px;border-top:1px solid var(--border)" class="mini">↑↓ حرکت · Enter انتخاب · Esc بستن</div>
   </div>
@@ -1244,10 +1251,19 @@ function download(name, content, type="text/plain"){
     ["گراف گفتمانی",c.discourse_nodes],["قالب محتوا",c.formats],["PDF در OCR",c.pdf_documents]
   ].map(([k,v])=>`<span class="stat">${k}: <b>${fa(v)}</b></span>`).join("");
 })();
-$$("#tabs .tab-btn").forEach(btn=>btn.addEventListener("click",()=>{
-  $$("#tabs .tab-btn").forEach(b=>b.classList.remove("active"));
+function activateTab(btn){
+  $$("#tabs .tab-btn").forEach(b=>{b.classList.remove("active");b.setAttribute("aria-selected","false");b.setAttribute("tabindex","-1");});
   $$(".tab").forEach(t=>t.classList.remove("active"));
-  btn.classList.add("active");$("#tab-"+btn.dataset.tab).classList.add("active");
+  btn.classList.add("active");btn.setAttribute("aria-selected","true");btn.setAttribute("tabindex","0");
+  $("#tab-"+btn.dataset.tab).classList.add("active");
+}
+$$("#tabs .tab-btn").forEach(btn=>btn.addEventListener("click",()=>activateTab(btn)));
+$$("#tabs .tab-btn").forEach(btn=>btn.addEventListener("keydown",ev=>{
+  const tabs=$$("#tabs .tab-btn");const i=tabs.indexOf(btn);let j=-1;
+  if(ev.key==="ArrowLeft"||ev.key==="ArrowDown")j=(i+1)%tabs.length;
+  else if(ev.key==="ArrowRight"||ev.key==="ArrowUp")j=(i-1+tabs.length)%tabs.length;
+  else if(ev.key==="Home")j=0;else if(ev.key==="End")j=tabs.length-1;
+  if(j<0)return;ev.preventDefault();activateTab(tabs[j]);tabs[j].focus();
 }));
 
 /* ═══════════ کارخانه گراف نیرو-جهتی (قابل ارتقا) ═══════════ */
@@ -1303,6 +1319,26 @@ function makeForceGraph(cfg){
   }
 
   const edgeEls=[],nodeEls=[];
+  /* [a11y] roving tabindex: در هر گراف فقط یک گره در ترتیب Tab است؛ جهت‌نماها روی گره‌های نمایان حرکت می‌کنند */
+  let rovingId=null;
+  function visibleNodes(){return state.nodes.filter(n=>!n.hidden);}
+  function nodeLabel(n){return cfg.label(n)+(cfg.tooltip?" — "+String(cfg.tooltip(n)).slice(0,90):"");}
+  function setRoving(id,moveFocus){
+    const vis=visibleNodes(); if(!vis.length)return;
+    if(!vis.some(n=>n.id===id))id=vis[0].id;
+    rovingId=id;
+    nodeEls.forEach((el,i)=>{const n=state.nodes[i];if(!el||!n)return;el.setAttribute("tabindex",n.id===rovingId?"0":"-1");});
+    if(moveFocus){
+      const el=nodeEls[state.nodes.findIndex(n=>n.id===rovingId)];
+      if(el&&el.focus)el.focus();
+    }
+  }
+  function rovingStep(fromId,dir){
+    const vis=visibleNodes(); if(!vis.length)return;
+    let i=vis.findIndex(n=>n.id===fromId); if(i<0)i=vis.findIndex(n=>n.id===rovingId); if(i<0)i=0;
+    let j=(i+dir)%vis.length; if(j<0)j=vis.length-1;
+    setRoving(vis[j].id,true);
+  }
   function buildElements(){
     eG.innerHTML="";nG.innerHTML="";edgeEls.length=0;nodeEls.length=0;
     const nb=nodeById();
@@ -1327,6 +1363,16 @@ function makeForceGraph(cfg){
       const tt=document.createElementNS("http://www.w3.org/2000/svg","title");
       tt.textContent=cfg.tooltip(n);
       g.appendChild(c);g.appendChild(t);g.appendChild(tt);g.style.cursor="pointer";
+      g.setAttribute("class","gnode");g.setAttribute("role","button");g.setAttribute("tabindex","-1");
+      g.setAttribute("aria-pressed","false");g.setAttribute("aria-label",nodeLabel(n));g.dataset.id=n.id;
+      g.addEventListener("keydown",ev=>{
+        if(ev.key==="Enter"||ev.key===" "||ev.key==="Spacebar"){ev.preventDefault();ev.stopPropagation();
+          if(linkMode)handleLinkPick(n);else select(n.id);return;}
+        if(ev.key==="ArrowRight"||ev.key==="ArrowDown"){ev.preventDefault();rovingStep(n.id,1);return;}
+        if(ev.key==="ArrowLeft"||ev.key==="ArrowUp"){ev.preventDefault();rovingStep(n.id,-1);return;}
+        if(ev.key==="Home"){const v=visibleNodes();if(v.length)setRoving(v[0].id,true);ev.preventDefault();return;}
+        if(ev.key==="End"){const v=visibleNodes();if(v.length)setRoving(v[v.length-1].id,true);ev.preventDefault();return;}
+      });
       nG.appendChild(g);nodeEls.push(g);
       g.addEventListener("pointerdown",ev=>{
         ev.stopPropagation();ev.preventDefault();
@@ -1358,7 +1404,9 @@ function makeForceGraph(cfg){
       circle.setAttribute("stroke",n.id===selected?"#ffffff":"rgba(255,255,255,.25)");
       circle.setAttribute("stroke-width",n.id===selected?"2.5":"1");
       if(n._new)circle.setAttribute("stroke-dasharray","4 2");
+      el.setAttribute("aria-pressed",n.id===selected?"true":"false");
     });
+    if(rovingId!==null){const cur=state.nodes.find(n=>n.id===rovingId);if(!cur||cur.hidden){const v=visibleNodes();setRoving(v.length?v[0].id:null,false);}}
     const vn=state.nodes.filter(n=>!n.hidden).length;
     const ve=state.edges.filter(e=>!e.hidden).length;
     $(cfg.statsEl).textContent=`گره: ${fa(vn)} · یال: ${fa(ve)} · زوم: ${fa(Math.round(view.k*100))}%`+
@@ -1487,7 +1535,7 @@ function makeForceGraph(cfg){
     const active=new Set(cfg.cats);
     const box=$(cfg.catChipsEl);
     box.innerHTML=cfg.cats.map(c=>
-      `<span class="chip on" data-cat="${esc(c)}"><span class="dot" style="background:${catColor[c]}"></span>${esc(c)}</span>`).join("");
+      `<button type="button" class="chip on" data-cat="${esc(c)}" aria-pressed="true"><span class="dot" style="background:${catColor[c]}"></span>${esc((DATA.discourse&&DATA.discourse.categories&&DATA.discourse.categories[c]&&DATA.discourse.categories[c].name)||c)}</button>`).join("");
     box.addEventListener("click",ev=>{
       const chip=ev.target.closest(".chip");if(!chip)return;
       const cat=chip.dataset.cat;
@@ -1505,7 +1553,8 @@ function makeForceGraph(cfg){
 
   loadExtras();
   ensureNodes();buildElements();applyView();requestAnimationFrame(frame);
-  return {state,select,rebuild:()=>{buildElements();}};
+  {const v=visibleNodes();if(v.length)setRoving(v[0].id,false);}
+  return {state,select,rebuild:()=>{buildElements();const v=visibleNodes();if(v.length)setRoving((rovingId&&v.some(n=>n.id===rovingId))?rovingId:v[0].id,false);}};
 }
 
 /* ─── گراف اسناد ─── */
@@ -1608,6 +1657,7 @@ $("#doc-search").addEventListener("input",ev=>{
   const view={k:1,tx:0,ty:0};
   const applyView=()=>vp.setAttribute("transform",`translate(${view.tx},${view.ty}) scale(${view.k})`);
   const collapsed=new Set();
+  let treeRoving=null;
   const byId={};
 
   function indexTree(n,depth=0,parent=null){
@@ -1659,19 +1709,37 @@ $("#doc-search").addEventListener("input",ev=>{
       let label=n.title.slice(0,21);if((n.children||[]).length)label=(collapsed.has(n.id)?"▸ ":"▾ ")+label;
       t.textContent=label;
       g.appendChild(r);g.appendChild(t);nG.appendChild(g);
+      /* [a11y] roving tabindex درخت: فقط یک گره در ترتیب Tab، حرکت با جهت‌نما روی گره‌های نمایان */
+      const tv=[...nG.querySelectorAll('.tnode')];
+      const focusId=(treeRoving && tv.some(x=>x.dataset.id===treeRoving))?treeRoving:(tv[0]?tv[0].dataset.id:null);
+      tv.forEach(x=>{x.setAttribute('tabindex',x.dataset.id===focusId?'0':'-1');x.setAttribute('role','button');x.setAttribute('aria-label',(byId[x.dataset.id]?byId[x.dataset.id].title:'').slice(0,120));});
     }
     draw(DATA.tree_full);
     $("#tc-info").textContent=`گره نمایان: ${fa(visCount)} از ${fa(DATA.meta.counts.tree_nodes)} · عمق درخت: ${fa(4)}`;
     $("#tc-stats").textContent=`${fa(DATA.meta.counts.tree_nodes)} گره · ${fa(DATA.meta.counts.tree_pillars)} رکن`;
   }
 
-  nG.addEventListener("click",ev=>{
-    const g=ev.target.closest(".tnode");if(!g)return;
-    const n=byId[g.dataset.id];
-    if((n.children||[]).length){collapsed.has(n.id)?collapsed.delete(n.id):collapsed.add(n.id);render();}
+  function treeActivate(g){
+    const n=byId[g.dataset.id];if(!n)return;
+    treeRoving=n.id;
+    if((n.children||[]).length){collapsed.has(n.id)?collapsed.delete(n.id):collapsed.add(n.id);render();
+      const again=[...nG.querySelectorAll('.tnode')].find(x=>x.dataset.id===n.id);if(again)again.focus();}
     else{
       $("#tc-info").textContent=`${n.title} — ${(n.desc||"").slice(0,120)}`;
     }
+  }
+  nG.addEventListener("click",ev=>{
+    const g=ev.target.closest(".tnode");if(!g)return;
+    treeActivate(g);
+  });
+  nG.addEventListener("keydown",ev=>{
+    const g=ev.target.closest&&ev.target.closest(".tnode");if(!g)return;
+    const tv=[...nG.querySelectorAll('.tnode')];const i=tv.indexOf(g);let j=-1;
+    if(ev.key==="Enter"||ev.key===" "||ev.key==="Spacebar"){ev.preventDefault();treeActivate(g);return;}
+    if(ev.key==="ArrowDown"||ev.key==="ArrowLeft")j=(i+1)%tv.length;
+    else if(ev.key==="ArrowUp"||ev.key==="ArrowRight")j=(i-1+tv.length)%tv.length;
+    else if(ev.key==="Home")j=0;else if(ev.key==="End")j=tv.length-1;
+    if(j<0)return;ev.preventDefault();treeRoving=tv[j].dataset.id;tv.forEach((x,k)=>x.setAttribute('tabindex',k===j?'0':'-1'));tv[j].focus();
   });
 
   $("#tc-expand").addEventListener("click",()=>{collapsed.clear();render();});
@@ -1833,7 +1901,7 @@ $("#doc-search").addEventListener("input",ev=>{
 
   /* هندسه نبرد */
   $("#enemy-axes").innerHTML=DATA.enemy.axes.map(a=>`
-    <div class="acc"><div class="acc-head"><span class="num">${fa(a.id)}</span><h3>${esc(a.title)}</h3><span class="arrow">◀</span></div>
+    <div class="acc"><div class="acc-head" role="button" tabindex="0" aria-expanded="true"><span class="num">${fa(a.id)}</span><h3>${esc(a.title)}</h3><span class="arrow">◀</span></div>
       <div class="acc-body"><ul>${a.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div></div>`).join("");
   $("#enemy-axes").addEventListener("click",e=>{
     const h=e.target.closest(".acc-head");if(h)h.parentElement.classList.toggle("open");
@@ -2616,8 +2684,8 @@ const PluginSystem = (function(){
 
     const cats = [...new Set(PluginSystem.all().map(p => p.category))];
     $("#pl-filters").innerHTML =
-      `<span class="chip on" data-plcat="all">همه (${fa(PluginSystem.all().length)})</span>` +
-      cats.map(c => `<span class="chip" data-plcat="${esc(c)}">${esc(CAT_NAMES[c] || c)}</span>`).join("");
+      `<button type="button" class="chip on" data-plcat="all" aria-pressed="true">همه (${fa(PluginSystem.all().length)})</button>` +
+      cats.map(c => `<button type="button" class="chip" data-plcat="${esc(c)}" aria-pressed="false">${esc(CAT_NAMES[c] || c)}</button>`).join("");
   }
 
   $("#pl-filters").addEventListener("click", ev => {
@@ -2711,7 +2779,7 @@ const PluginSystem = (function(){
 
   // چارچوب‌های نظری
   $("#theory-list").innerHTML = DATA.theories.map(t => `
-    <div class="acc"><div class="acc-head"><span class="num">📄</span><h3>${esc(t.title)}</h3><span class="arrow">◀</span></div>
+    <div class="acc"><div class="acc-head" role="button" tabindex="0" aria-expanded="false"><span class="num">📄</span><h3>${esc(t.title)}</h3><span class="arrow">◀</span></div>
       <div class="acc-body">
         <p class="desc">${esc(t.summary)}</p>
         <ul>${(t.key_items || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul>
@@ -2741,7 +2809,7 @@ const PluginSystem = (function(){
         <div class="mini">${S.finished ? "پایان بازی" : "در جریان"}</div></div>`;
 
     $("#wg-options").innerHTML = DATA.wargame_options.map(o => `
-      <div class="rec-item" data-opt="${esc(o.id)}" style="cursor:${S.finished ? "default" : "pointer"};${S.finished ? "opacity:.4" : ""}">
+      <div class="rec-item" data-opt="${esc(o.id)}" role="button" tabindex="${S.finished ? "-1" : "0"}" aria-disabled="${S.finished ? "true" : "false"}" style="cursor:${S.finished ? "default" : "pointer"};${S.finished ? "opacity:.4" : ""}">
         <span style="flex:1"><b>${esc(o.name)}</b><div class="mini">${esc(o.detail)}</div></span>
         <span class="mini">${Object.entries(o.effects).map(([k, v]) => `${{deterrence:"🛡️",economy:"💰",cohesion:"🤝",narrative:"📢"}[k]}${v > 0 ? "＋" : ""}${fa(v)}`).join(" ")}</span>
       </div>`).join("");
@@ -2778,6 +2846,10 @@ const PluginSystem = (function(){
       <ul class="steps" style="margin-top:8px">${(lessons.length ? lessons : ["توازن چهارمعیاره حفظ شد"]).map(l => `<li>${esc(l)}</li>`).join("")}</ul>`;
   }
 
+  $("#wg-options").addEventListener("keydown", ev => {
+    const el = ev.target.closest("[data-opt]"); if (!el) return;
+    if(ev.key==="Enter"||ev.key===" "||ev.key==="Spacebar"){ev.preventDefault();el.click();}
+  });
   $("#wg-options").addEventListener("click", ev => {
     const el = ev.target.closest("[data-opt]"); if (!el || S.finished) return;
     const o = DATA.wargame_options.find(x => x.id === el.dataset.opt); if (!o) return;
@@ -2787,7 +2859,10 @@ const PluginSystem = (function(){
     enemyResponse();
     const avg = Object.values(S.scores).reduce((a, b) => a + b, 0) / 4;
     if (S.turn >= 6 || (S.turn >= 4 && (avg >= 87 || avg <= 13))) { S.finished = true; verdict(); }
+    const wasKeyboard = el === document.activeElement;
     render();
+    /* [a11y] پس از بازترسیم، فوکوس روی گزینه هم‌جای قبلی می‌ماند */
+    if (wasKeyboard) { const again = $("#wg-options [data-opt=\"" + o.id + "\"]") || $("#wg-options [data-opt]"); if (again) again.focus(); }
   });
 
   $("#wg-reset").addEventListener("click", () => {
@@ -3202,6 +3277,41 @@ ${sec("۱۱. تیم عامل دیجیتال",DATA.agent_team.agents.map(a=>
     download(`doctrine_report_${Date.now()}.html`,html,"text/html");
     toast("گزارش راهبردی دانلود شد ✅");
   });
+})();
+
+/* ═══════════ [a11y] roving tabindex برای گروه‌های چیپ فیلتر (دکمه‌های واقعی، یک توقف Tab در هر گروه) ═══════════ */
+(function(){
+  function syncTab(group, target){
+    const arr=[...group.querySelectorAll('.chip')];
+    if(!arr.length)return;
+    const t=target&&arr.includes(target)?target:arr[0];
+    arr.forEach(c=>c.setAttribute('tabindex', c===t?'0':'-1'));
+  }
+  function syncPressed(){
+    document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x.classList.contains('on')?'true':'false'));
+  }
+  function initAll(){
+    document.querySelectorAll('.chip').forEach(c=>{ if(c.parentElement && c.parentElement.querySelectorAll('.chip').length){ syncTab(c.parentElement, c.parentElement.querySelector('.chip')); } });
+  }
+  document.addEventListener('keydown', ev=>{
+    const c=ev.target.closest&&ev.target.closest('.chip'); if(!c)return;
+    const grp=c.parentElement; const arr=[...grp.querySelectorAll('.chip')]; const i=arr.indexOf(c); let j=-1;
+    if(ev.key==='ArrowRight'||ev.key==='ArrowDown')j=(i+1)%arr.length;
+    else if(ev.key==='ArrowLeft'||ev.key==='ArrowUp')j=(i-1+arr.length)%arr.length;
+    else if(ev.key==='Home')j=0; else if(ev.key==='End')j=arr.length-1;
+    if(j<0)return; ev.preventDefault(); syncTab(grp, arr[j]); arr[j].focus();
+  });
+  document.addEventListener('focusin', ev=>{ const c=ev.target.closest&&ev.target.closest('.chip'); if(c&&c.parentElement) syncTab(c.parentElement, c); });
+  document.addEventListener('click', ev=>{ if(ev.target.closest&&ev.target.closest('.chip')) setTimeout(syncPressed,0); }, true);
+  initAll(); setTimeout(syncPressed, 800);
+  /* [a11y] آکاردئون‌ها: Enter/Space باز و بسته می‌کند و aria-expanded را هم‌گام می‌کند */
+  function syncAcc(){ document.querySelectorAll('.acc-head').forEach(h=>h.setAttribute('aria-expanded', h.parentElement.classList.contains('open')?'true':'false')); }
+  document.addEventListener('keydown', ev=>{
+    const h=ev.target.closest&&ev.target.closest('.acc-head'); if(!h)return;
+    if(ev.key==='Enter'||ev.key===' '||ev.key==='Spacebar'){ev.preventDefault();h.parentElement.classList.toggle('open');syncAcc();}
+  });
+  document.addEventListener('click', ev=>{ if(ev.target.closest&&ev.target.closest('.acc-head')) setTimeout(syncAcc,0); }, true);
+  setTimeout(syncAcc, 800);
 })();
 </script>
 </body>

@@ -266,13 +266,13 @@ def _dashboard_html():
 def test_dashboard_has_evidence_tab_and_section():
     html = _dashboard_html()
     assert 'data-tab="evidence"' in html
-    assert re.search(r'<button class="tab-btn[^"]*" data-tab="evidence">', html)
-    assert '<section class="tab" id="tab-evidence">' in html
+    assert re.search(r'<button class="tab-btn[^"]*" data-tab="evidence"[^>]*>', html)
+    assert re.search(r'<section class="tab" id="tab-evidence"[^>]*>', html)
     for anchor in ('id="ev-chain"', 'id="ev-claims"', 'id="ev-summary"',
                    'id="ev-guide"', 'id="ev-refresh"', 'id="ev-api-base"'):
         assert anchor in html, anchor
     # هر دکمهٔ تب باید بخش متناظر داشته باشد
-    tabs = re.findall(r'<button class="tab-btn[^"]*" data-tab="([\w-]+)">', html)
+    tabs = re.findall(r'<button class="tab-btn[^"]*" data-tab="([\w-]+)"[^>]*>', html)
     assert "evidence" in tabs
     for tab in tabs:
         assert 'id="tab-%s"' % tab in html, tab
