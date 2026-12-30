@@ -8,6 +8,7 @@
 هیچ داده‌ای در این ماژول ساخته نمی‌شود؛ همه‌چیز از دفتر منبع ادعاهای واقعی موتور می‌آید.
 """
 
+import re
 from typing import Any, Dict, Iterable, List
 
 NEEDS_REVIEW = "needs_review"
@@ -97,6 +98,17 @@ def _text(value: Any) -> str:
     return str(value).strip()
 
 
+def _page_key(url: str) -> str:
+    """شناسهٔ صفحهٔ مستقل از URL: پارامتر id اگر بود، وگرنه نشانی بدون اسلش پایانی."""
+    url = _text(url)
+    if not url:
+        return ""
+    match = re.search(r"[?&]id=([^&#]+)", url)
+    if match:
+        return match.group(1)
+    return url.rstrip("/")
+
+
 def _source_entry(raw: Any) -> Dict[str, Any]:
     """یک رکورد دفتر منبع را به ساختار زنجیره تبدیل می‌کند."""
     raw = raw if isinstance(raw, dict) else {}
@@ -109,6 +121,7 @@ def _source_entry(raw: Any) -> Dict[str, Any]:
         "id": _text(raw.get("id")),
         "source": _text(raw.get("source")) or "—",
         "url": url,
+        "page": _page_key(url),
         "quote": quote,
         "access_time": _text(raw.get("access_time")),
         "confidence": raw.get("confidence"),
@@ -129,6 +142,7 @@ def _claim_chain(raw: Any, position: int) -> Dict[str, Any]:
     ledger = raw.get("ledger") if isinstance(raw.get("ledger"), list) else []
     sources = [_source_entry(item) for item in ledger]
     source_count = len(sources)
+    pages = sorted({s["page"] for s in sources if s["page"]})
     with_url = sum(1 for s in sources if s["has_url"])
     with_quote = sum(1 for s in sources if s["has_quote"])
     all_url = source_count > 0 and with_url == source_count
@@ -216,6 +230,9 @@ def _claim_chain(raw: Any, position: int) -> Dict[str, Any]:
         "provenance": _text(raw.get("provenance")),
         "sources": sources,
         "source_count": source_count,
+        "pages": pages,
+        "independent_pages": len(pages),
+        "quotes_count": with_quote,
         "sources_with_url": with_url,
         "sources_with_quote": with_quote,
         "status": status,
@@ -247,6 +264,7 @@ def summarize(claims: List[Dict[str, Any]]) -> Dict[str, Any]:
     sources_access = sum(
         1 for c in claims for s in c["sources"] if s.get("access_time")
     )
+    all_pages = sorted({p for c in claims for p in (c.get("pages") or [])})
     claims_with_url = sum(1 for c in claims if c["sources_with_url"])
     claims_with_quote = sum(1 for c in claims if c["sources_with_quote"])
     claims_with_source = sum(1 for c in claims if c["source_count"])
@@ -286,6 +304,8 @@ def summarize(claims: List[Dict[str, Any]]) -> Dict[str, Any]:
         "sources_with_url": sources_url,
         "sources_with_quote": sources_quote,
         "sources_with_access_time": sources_access,
+        "independent_pages": len(all_pages),
+        "pages": all_pages,
         "source_url_ratio": round(sources_url / total_sources, 3) if total_sources else 0.0,
         "source_quote_ratio": round(sources_quote / total_sources, 3) if total_sources else 0.0,
         "gaps": gaps,

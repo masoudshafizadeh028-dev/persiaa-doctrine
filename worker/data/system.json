@@ -1,6 +1,6 @@
 {
   "name": "موتور دکترین جامع",
-  "version": "6.3.0",
+  "version": "6.4.0",
   "subsystems": [
     "document_database",
     "ontological",
@@ -147,6 +147,6 @@
       "اولویت‌بندی"
     ]
   },
-  "api_time": "2026-12-30T17:49:06Z",
+  "api_time": "2026-12-30T21:36:03Z",
   "api_service": "persiaa-doctrine-api (Worker، عکس خواندنی از doctrine_api.py)"
 }
