@@ -17,6 +17,7 @@
 
 # IMPORTS & DEPENDENCIES
 
+import hashlib
 import json
 import os as _os
 
@@ -3577,6 +3578,43 @@ class KnowledgeClaim:
         }
 
 
+# ── شواهد اولیهٔ ادعاهای پایه (پرکردن دفتر منبع از فایل داده) ──────────────────
+SEED_EVIDENCE_RELPATH = _os.path.join("evidence", "seed_claims_evidence.json")
+
+
+def _seed_evidence_path() -> str:
+    """مسیر پیش‌فرض فایل شواهد اولیه، در کنار همین موتور."""
+    return _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), SEED_EVIDENCE_RELPATH)
+
+
+def statement_sha256(statement: str) -> str:
+    """اثرانگشت متن ادعا برای تطبیق امن شاهد با ادعا."""
+    return hashlib.sha256((statement or "").strip().encode("utf-8")).hexdigest()
+
+
+def load_seed_evidence(path: Optional[str] = None) -> Dict[int, Dict[str, Any]]:
+    """بارگذاری شواهد اولیهٔ ادعاهای پایه (کلید: شمارهٔ ادعا).
+
+    اگر فایل نباشد یا ساختارش معتبر نباشد، دیکشنری خالی برمی‌گردد و ادعاها
+    مثل قبل «نیازمند بازبینی» می‌مانند.
+    """
+    target = path or _seed_evidence_path()
+    try:
+        with open(target, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    items = data.get("claims") if isinstance(data, dict) else None
+    result: Dict[int, Dict[str, Any]] = {}
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        index = item.get("index")
+        if isinstance(index, int) and index > 0:
+            result[index] = item
+    return result
+
+
 class EpistemicEngine:
     """
     موتور اطمینان معرفتی [V3]
@@ -3604,15 +3642,57 @@ class EpistemicEngine:
             ("پیوند دکترین تمدنی با زیرساخت هوش مصنوعی بومی (PerShiA) متغیر مفقوده سند اولیه بود",
              CertaintyLevel.MISSING, ClaimType.RECOMMENDATION, ["نقشه ذهنی تمدنی m6"]),
         ]
-        for statement, certainty, ctype, sources in seed:
-            self.register_claim(
+        evidence = load_seed_evidence()
+        for index, (statement, certainty, ctype, sources) in enumerate(seed, start=1):
+            claim = self.register_claim(
                 statement=statement,
                 certainty=certainty,
                 claim_type=ctype,
                 source_names=sources,
                 provenance="seed"
             )
-    
+            self._attach_seed_evidence(claim, evidence.get(index), statement)
+
+    @staticmethod
+    def _attach_seed_evidence(
+        claim: KnowledgeClaim, record: Optional[Dict[str, Any]], statement: str
+    ) -> bool:
+        """جایگزینی دفتر منبع ادعا با شواهد اولیهٔ ثبت‌شده، فقط اگر با متن ادعا تطبیق داشته باشد.
+
+        فقط رکوردهایی پذیرفته می‌شوند که هم URL و هم نقل‌قول داشته باشند؛ شاهد ناقص ثبت نمی‌شود.
+        متن ادعا، برچسب اطمینان و نوع ادعا هرگز تغییر نمی‌کند.
+        """
+        if not isinstance(record, dict):
+            return False
+        if record.get("statement") and str(record["statement"]).strip() != statement.strip():
+            return False
+        expected = str(record.get("statement_sha256") or "").strip().lower()
+        if expected and expected != statement_sha256(statement):
+            return False
+        entries: List[SourceLedgerEntry] = []
+        for item in record.get("evidence") or []:
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url") or "").strip()
+            quote = str(item.get("quote") or "").strip()
+            if not (url and quote):
+                continue
+            try:
+                confidence = float(item.get("confidence", 0.5))
+            except (TypeError, ValueError):
+                confidence = 0.5
+            entries.append(SourceLedgerEntry(
+                source=str(item.get("source") or "").strip() or "منبع اولیه",
+                url=url,
+                quote=quote,
+                access_time=str(item.get("access_time") or "").strip(),
+                confidence=max(0.0, min(1.0, confidence)),
+            ))
+        if not entries:
+            return False
+        claim.ledger = entries
+        return True
+
     def register_claim(
         self,
         statement: str,
