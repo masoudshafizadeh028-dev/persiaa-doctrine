@@ -11,6 +11,8 @@ import json
 import os
 from datetime import datetime
 
+from doctrine_evidence import build_evidence_chain
+
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -137,6 +139,10 @@ def build_data() -> dict:
         })
 
     info = engine.get_system_info()
+    claim_dicts = [c.to_dict() for c in engine.epistemic_engine.claims]
+    evidence_chain = build_evidence_chain(
+        claim_dicts, generated=datetime.now().strftime("%Y-%m-%d %H:%M")
+    )
 
     return {
         "meta": {
@@ -170,8 +176,9 @@ def build_data() -> dict:
         "gaps": strategic["gaps"]["gaps"],
         "epistemic": {
             "profile": info["epistemic_profile"],
-            "claims": [c.to_dict() for c in engine.epistemic_engine.claims],
+            "claims": claim_dicts,
         },
+        "evidence_chain": evidence_chain,
         "skills": strategic["skills"]["skills"],
         "discourse": {
             "stats": engine.discourse_graph.stats(),
@@ -507,6 +514,102 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   background:var(--ok);color:#03291f;padding:8px 22px;border-radius:999px;font-size:.84rem;
   font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
 .toast.show{opacity:1}
+/* ─── زنجیرهٔ شواهد تا اقدام ─── */
+.ev-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.ev-head h2.sec{margin-bottom:0}
+.ev-tools{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.ev-tools .search{flex:0 1 230px;min-width:170px;direction:ltr;text-align:left;font-size:.76rem}
+.ev-chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:4px}
+.ev-step{position:relative;background:var(--panel2);border:1px solid var(--border);border-radius:12px;
+  padding:13px 11px 12px;text-align:center;min-width:0}
+.ev-step.focal{border-color:var(--accent);background:linear-gradient(180deg,rgba(0,255,204,.12),var(--panel2) 72%);
+  box-shadow:0 0 0 1px rgba(0,255,204,.22),0 0 26px rgba(0,255,204,.10)}
+.ev-step .ev-num{font-size:.69rem;font-weight:700;color:var(--muted)}
+.ev-step.focal .ev-num{color:var(--accent)}
+.ev-medal{width:46px;height:46px;border-radius:50%;margin:5px auto 7px;display:flex;align-items:center;
+  justify-content:center;background:var(--bg);border:1px solid var(--border);color:#c3cad9}
+.ev-step.focal .ev-medal{border-color:var(--accent);color:var(--accent);background:rgba(0,255,204,.08)}
+.ev-title{font-weight:700;font-size:.88rem;color:var(--text);line-height:1.6}
+.ev-step.focal .ev-title{color:var(--accent)}
+.ev-q{font-size:.74rem;color:var(--muted);line-height:1.85;margin-top:4px}
+.ev-step-foot{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}
+.ev-arrow{position:absolute;top:39px;left:-17px;width:18px;height:18px;color:#4b4b6e;pointer-events:none}
+.ev-step.focal .ev-arrow,.ev-step.focal+.ev-step .ev-arrow{color:rgba(0,255,204,.8)}
+@media(max-width:900px){
+  .ev-chain{grid-template-columns:1fr;gap:22px}
+  .ev-step{padding:12px 14px}
+  .ev-arrow{top:auto;left:50%;bottom:-21px;margin-left:-9px;transform:rotate(-90deg)}
+}
+.ev-chip{display:inline-flex;gap:5px;align-items:center;background:var(--panel);border:1px solid var(--border);
+  border-radius:999px;padding:0 9px;font-size:.7rem;color:var(--muted);line-height:1.9}
+.ev-chip b{color:var(--text)}
+.ev-chip.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}
+.ev-chip.warn{color:var(--warn);border-color:rgba(255,176,32,.4)}
+.ev-chip.bad{color:var(--danger);border-color:rgba(255,51,102,.4)}
+.ev-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.ev-dot.fact{background:var(--ok)}.ev-dot.assessment{background:#38bdf8}
+.ev-dot.hypothesis{background:var(--warn)}.ev-dot.recommendation{background:var(--violet)}
+.ev-type{display:inline-block;border-radius:999px;padding:1px 11px;font-size:.71rem;
+  border:1px solid var(--border);color:var(--muted)}
+.ev-type.fact{color:var(--ok);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.08)}
+.ev-type.assessment{color:#38bdf8;border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.08)}
+.ev-type.hypothesis{color:var(--warn);border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.08)}
+.ev-type.recommendation{color:var(--violet);border-color:rgba(124,92,255,.5);background:rgba(124,92,255,.08)}
+.ev-type.unverified{color:var(--danger);border-color:rgba(255,51,102,.5);background:rgba(255,51,102,.08)}
+.ev-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+@media(max-width:900px){.ev-kpis{grid-template-columns:1fr}}
+.ev-kpi-label{font-size:.76rem;color:var(--muted);font-weight:700}
+.ev-kpi-num{font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.35}
+.ev-kpi-sub{font-size:.77rem;color:#c3cad9;line-height:1.9}
+.ev-kpi-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ev-bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:6px 0}
+.ev-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));border-radius:99px}
+.ev-gap{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--border);
+  font-size:.79rem;color:#c3cad9}
+.ev-gap:last-child{border-bottom:none}
+.ev-gap .n{font-weight:700}
+.ev-gap.zero .n{color:var(--ok)}
+.ev-gap.hot .n{color:var(--danger)}
+.ev-claim{background:var(--panel2);border:1px solid var(--border);border-inline-start:3px solid var(--border);
+  border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.ev-claim.needs{border-inline-start-color:var(--warn)}
+.ev-claim.fact-unverified{border-inline-start-color:var(--danger);border-color:rgba(255,51,102,.35)}
+.ev-claim.ok{border-inline-start-color:var(--ok)}
+.ev-claim-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.ev-idx{font-size:.71rem;color:var(--muted);font-weight:700}
+.ev-statement{font-size:.9rem;color:var(--text);line-height:1.95}
+.ev-flag{margin-top:7px;font-size:.77rem;color:#fca5a5;background:rgba(255,51,102,.07);
+  border:1px solid rgba(255,51,102,.3);border-radius:8px;padding:5px 10px;line-height:1.9}
+.ev-mini{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.ev-mini li{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:6px 8px;
+  font-size:.69rem;color:var(--muted);line-height:1.7;min-width:0}
+.ev-mini li b{display:block;font-size:.72rem;color:var(--text);margin-bottom:2px}
+.ev-mini li.ok{border-color:rgba(52,211,153,.35)}
+.ev-mini li.ok b{color:var(--ok)}
+.ev-mini li.needs_review{border-color:rgba(255,176,32,.4)}
+.ev-mini li.needs_review b{color:var(--warn)}
+.ev-mini li.pending{border-color:rgba(255,51,102,.35)}
+.ev-mini li.pending b{color:#ff7a99}
+@media(max-width:900px){.ev-mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ev-sources{margin-top:10px;border-top:1px dashed var(--border);padding-top:8px}
+.ev-src-title{font-size:.72rem;color:var(--muted);margin-bottom:5px}
+.ev-src{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:7px 10px;
+  margin-bottom:6px;font-size:.78rem;line-height:1.9}
+.ev-field{display:inline-block;margin:3px 0;margin-inline-end:5px;padding:1px 8px;border-radius:6px;
+  font-size:.7rem;border:1px solid var(--border);max-width:100%;word-break:break-word}
+.ev-field.ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.07)}
+.ev-field.miss{color:#fcd34d;border-color:rgba(255,176,32,.35);background:rgba(255,176,32,.06)}
+.ev-guide{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:10px}
+.ev-guide-item{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.ev-guide-item.focal{border-color:rgba(0,255,204,.5)}
+.ev-guide-item h4{font-size:.83rem;color:var(--text);margin-bottom:4px}
+.ev-guide-item.focal h4{color:var(--accent)}
+.ev-guide-q{font-size:.74rem;color:var(--muted);line-height:1.85;margin-bottom:5px}
+.ev-guide-item ul{list-style:none}
+.ev-guide-item li{font-size:.74rem;color:#c3cad9;padding:2px 0;padding-inline-start:14px;position:relative;line-height:1.8}
+.ev-guide-item li::before{content:"▪";position:absolute;inset-inline-start:0;color:var(--accent);font-size:.7rem}
+.ev-focal-tag{display:inline-block;font-size:.65rem;font-weight:700;color:var(--accent);
+  border:1px solid rgba(0,255,204,.45);border-radius:999px;padding:0 7px;margin-inline-start:5px}
 ::-webkit-scrollbar{width:9px;height:9px}
 ::-webkit-scrollbar-thumb{background:var(--panel2);border-radius:99px}
 </style>
@@ -544,6 +647,7 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
   <button class="tab-btn" data-tab="lab">🔬 معرفت و NLP</button>
   <button class="tab-btn" data-tab="pdfkb">📄 پایگاه OCR</button>
   <button class="tab-btn" data-tab="ops">🎛️ ارکستراتور و پژوهش</button>
+  <button class="tab-btn" data-tab="evidence">🔗 زنجیرهٔ شواهد</button>
 </nav>
 
 <main>
@@ -1039,6 +1143,34 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
     </div>
   </div>
   <div id="cmp-output"><span class="mini">نتیجه مقایسه اینجا نمایش داده می‌شود…</span></div>
+</section>
+
+<!-- ═══ زنجیرهٔ شواهد تا اقدام ═══ -->
+<section class="tab" id="tab-evidence">
+  <div class="panel" style="margin-bottom:13px">
+    <div class="ev-head">
+      <h2 class="sec">🔗 زنجیرهٔ شواهد تا اقدام <span class="hint">پنج گام از منبع و نقل‌قول تا اقدام پیشنهادی — روی ادعاهای واقعی موتور معرفتی</span></h2>
+      <div class="ev-tools">
+        <input class="search" id="ev-api-base" aria-label="نشانی API" autocomplete="off" spellcheck="false">
+        <button class="btn ghost" id="ev-refresh" type="button">🔄 دریافت از API</button>
+      </div>
+    </div>
+    <p class="desc" id="ev-rule" style="margin-top:8px"></p>
+    <div class="mini" id="ev-api-status" style="margin-top:6px"></div>
+  </div>
+  <div class="panel" style="margin-bottom:13px">
+    <h2 class="sec">🗺️ نمودار پنج‌مرحله‌ای <span class="hint">ترتیب گام‌ها از راست به چپ؛ گام چهارم کانونی است</span></h2>
+    <div class="ev-chain" id="ev-chain"></div>
+  </div>
+  <div class="ev-kpis" id="ev-summary" style="margin-bottom:13px"></div>
+  <div class="panel" style="margin-bottom:13px">
+    <h2 class="sec">🧾 زنجیرهٔ ادعاهای ثبت‌شده <span class="hint">نوع، کد اطمینان، دفتر منبع و وضعیت بازبینی هر ادعا</span></h2>
+    <div id="ev-claims"></div>
+  </div>
+  <div class="panel">
+    <h2 class="sec">📝 راهنمای ثبت هر مرحله <span class="hint">هر گام چه چیزی باید ثبت کند</span></h2>
+    <div class="ev-guide" id="ev-guide"></div>
+  </div>
 </section>
 
 </main>
@@ -2781,6 +2913,171 @@ const PluginSystem = (function(){
   });
 })();
 
+/* ═══════════ [V5.2] گزارش‌ساز راهبردی ═══════════ */
+/* ═══════════ [V6.3] زنجیرهٔ شواهد تا اقدام ═══════════ */
+(function(){
+  const host=$("#tab-evidence"); if(!host)return;
+  const TYPE_CLASS={"واقعیت":"fact","ارزیابی":"assessment","فرضیه":"hypothesis","توصیه":"recommendation"};
+  const STEP_TITLES={source:"منبع و نقل‌قول",claim:"ادعای اتمی",relation:"رابطهٔ شاهد",assess:"ارزیابی",action:"اقدام"};
+  const STEP_ICONS={
+    source:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"/><path d="M9 9l1 0"/><path d="M9 13l6 0"/><path d="M9 17l6 0"/>',
+    claim:'<path d="M8 9h8"/><path d="M8 13h6"/><path d="M9 18h-3a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-3l-3 3l-3 -3"/>',
+    relation:'<path d="M9 15l6 -6"/><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464"/><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"/>',
+    assess:'<path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/>',
+    action:'<path d="M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9"/><path d="M5 21v-7"/>'
+  };
+  const ARROW_SVG='<svg class="ev-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const stepIcon=(id)=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STEP_ICONS[id]||""}</svg>`;
+  function renderDiagram(chain){
+    const steps=chain.steps||[], claims=chain.claims||[];
+    const counts={};
+    claims.forEach(c=>(c.steps||[]).forEach(s=>{
+      const k=s.id; if(!counts[k])counts[k]={documented:0,needs_review:0,pending:0};
+      counts[k][s.status]=(counts[k][s.status]||0)+1;
+    }));
+    $("#ev-chain").innerHTML=steps.map((s,i)=>{
+      const c=counts[s.id]||{documented:0,needs_review:0,pending:0};
+      const pills=[
+        c.documented?`<span class="ev-chip ok">${fa(c.documented)} مستند</span>`:"",
+        c.needs_review?`<span class="ev-chip warn">${fa(c.needs_review)} بازبینی</span>`:"",
+        c.pending?`<span class="ev-chip bad">${fa(c.pending)} در انتظار</span>`:""
+      ].join("");
+      return `<div class="ev-step${s.focal?" focal":""}">
+        ${i<steps.length-1?ARROW_SVG:""}
+        <div class="ev-num">گام ${fa(s.index)}</div>
+        <div class="ev-medal">${stepIcon(s.id)}</div>
+        <div class="ev-title">${esc(s.title)}</div>
+        <div class="ev-q">${esc(s.question)}</div>
+        <div class="ev-step-foot">${pills}</div>
+      </div>`;
+    }).join("");
+  }
+  function renderSummary(chain){
+    const s=chain.summary||{};
+    const byType=s.by_type||{}, byCode=s.by_certainty_code||{};
+    const typeChips=Object.entries(byType).map(([k,v])=>
+      `<span class="ev-chip"><i class="ev-dot ${TYPE_CLASS[k]||""}"></i>${esc(k)} <b>${fa(v)}</b></span>`).join("");
+    const codeChips=Object.entries(byCode).map(([k,v])=>
+      `<span class="ev-chip"><b>[${esc(k)}]</b> ${fa(v)}</span>`).join("");
+    const ratio=Math.round((s.documented_ratio||0)*100);
+    const gaps=(s.gaps||[]).map(g=>
+      `<div class="ev-gap ${g.count?"hot":"zero"}"><span>${esc(g.label)}</span><span class="n">${fa(g.count)}</span></div>`).join("");
+    $("#ev-summary").innerHTML=`
+      <div class="panel ev-kpi">
+        <div class="ev-kpi-label">شمار ادعاها</div>
+        <div class="ev-kpi-num">${fa(s.total_claims||0)}</div>
+        <div class="ev-kpi-sub">ادعای ثبت‌شده در موتور معرفتی — همین عدد در تب «معرفت و NLP» دیده می‌شود</div>
+        <div class="ev-kpi-row">${typeChips||'<span class="ev-chip">بدون ادعا</span>'}</div>
+        <div class="ev-kpi-row">${codeChips}</div>
+      </div>
+      <div class="panel ev-kpi">
+        <div class="ev-kpi-label">پوشش شاهد</div>
+        <div class="ev-kpi-num">${fa(ratio)}٪</div>
+        <div class="ev-bar"><i style="width:${ratio}%"></i></div>
+        <div class="ev-kpi-sub">${fa(s.claims_documented||0)} ادعا با URL و نقل‌قول کامل · ${fa(s.claims_needing_review||0)} ادعا نیازمند بازبینی${s.unverified_facts?` · ${fa(s.unverified_facts)} ادعای «واقعیت» بدون شاهد کامل`:""}</div>
+        <div class="ev-kpi-row">
+          <span class="ev-chip">منابع: <b>${fa(s.total_sources||0)}</b></span>
+          <span class="ev-chip">با URL: <b>${fa(s.sources_with_url||0)}</b></span>
+          <span class="ev-chip">با نقل‌قول: <b>${fa(s.sources_with_quote||0)}</b></span>
+        </div>
+      </div>
+      <div class="panel ev-kpi">
+        <div class="ev-kpi-label">شکاف‌های شاهد <span class="mini">(بر پایهٔ شمار ادعاها)</span></div>
+        ${gaps||'<div class="mini">شکافی ثبت نشده است.</div>'}
+      </div>`;
+  }
+  function fieldChip(label, value, has){
+    return `<span class="ev-field ${has?"ok":"miss"}">${esc(label)}: ${has?esc(value):"ثبت نشده"}</span>`;
+  }
+  function renderClaims(chain){
+    const claims=chain.claims||[];
+    if(!claims.length){$("#ev-claims").innerHTML='<div class="empty">هیچ ادعایی ثبت نشده است.</div>';return;}
+    $("#ev-claims").innerHTML=claims.map(c=>{
+      const tcls=c.unverified_fact?"unverified":(TYPE_CLASS[c.claim_type]||"");
+      const stateCls=c.unverified_fact?"fact-unverified":(c.needs_review?"needs":"ok");
+      const code=esc(c.certainty_code||"");
+      const certaintyLabel=String(c.certainty||"").replace(/^\[[A-Za-z]\]\s*/,"");
+      const codeBadge=c.unverified_fact
+        ? `<span class="badge b${code}" title="${esc(c.certainty)}">کد ثبت‌شده ${code} · بدون شاهد کامل</span>`
+        : `<span class="badge b${code}" title="${esc(c.certainty)}">${code} · ${esc(certaintyLabel)}</span>`;
+      const mini=(c.steps||[]).map(s=>`<li class="${esc(s.status)}"><b>${fa(s.index)} · ${esc(STEP_TITLES[s.id]||s.id)}</b>${fa(esc(s.detail))}</li>`).join("");
+      const srcs=(c.sources||[]).map(s=>`
+        <div class="ev-src">
+          <div><b>${esc(s.source)}</b>${s.confidence!=null?` <span class="mini">· اعتماد ${fa(s.confidence)}</span>`:""} <span class="badge ${s.status==="documented"?"bOK":"bH"}">${esc(s.status_label)}</span></div>
+          <div>
+            ${fieldChip("URL", s.url, s.has_url)}
+            ${fieldChip("نقل‌قول", s.quote, s.has_quote)}
+            ${fieldChip("تاریخ دسترسی", s.access_time, !!s.access_time)}
+          </div>
+        </div>`).join("")||'<div class="mini">هیچ منبعی در دفتر منبع این ادعا ثبت نشده است.</div>';
+      return `<article class="ev-claim ${stateCls}">
+        <div class="ev-claim-head">
+          <span class="ev-idx">ادعای ${fa(c.index)}</span>
+          <span class="ev-type ${tcls}">${esc(c.type_label||c.claim_type)}</span>
+          ${codeBadge}
+          <span class="badge ${c.needs_review?"bH":"bOK"}">${c.needs_review?"⚠ نیازمند بازبینی":"✓ مستند"}</span>
+        </div>
+        <p class="ev-statement">${esc(c.statement)}</p>
+        ${c.unverified_fact?'<div class="ev-flag">این ادعا با برچسب «واقعیت» ثبت شده اما URL یا نقل‌قول شاهد ندارد؛ به‌عنوان واقعیت تأییدشده نمایش داده نمی‌شود و نیازمند بازبینی است.</div>':""}
+        <ol class="ev-mini">${mini}</ol>
+        <div class="ev-sources">
+          <div class="ev-src-title">دفتر منبع (${fa(c.source_count||0)} منبع)</div>
+          ${srcs}
+        </div>
+      </article>`;
+    }).join("");
+  }
+  function renderGuide(chain){
+    $("#ev-guide").innerHTML=(chain.steps||[]).map(s=>`
+      <div class="ev-guide-item${s.focal?" focal":""}">
+        <h4>${fa(s.index)} · ${esc(s.title)}${s.focal?'<span class="ev-focal-tag">گام کانونی</span>':""}</h4>
+        <div class="ev-guide-q">${esc(s.question)}</div>
+        <ul>${(s.records||[]).map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+      </div>`).join("");
+  }
+  function renderAll(chain){
+    renderDiagram(chain);renderSummary(chain);renderClaims(chain);renderGuide(chain);
+    $("#ev-rule").textContent=chain.rule||"";
+  }
+  const statusEl=$("#ev-api-status");
+  const apiInput=$("#ev-api-base");
+  function apiCandidates(){
+    const typed=(apiInput&&apiInput.value||"").trim().replace(/\/+$/,"");
+    if(typed)return [typed];
+    const list=[];
+    if(/^https?:/.test(location.protocol))list.push("");
+    list.push("http://127.0.0.1:8000");
+    return list;
+  }
+  async function fetchChain(){
+    const offline=DATA.evidence_chain||null;
+    statusEl.textContent="در حال دریافت از API…";
+    for(const base of apiCandidates()){
+      try{
+        const res=await fetch(base+"/api/evidence-chain",{headers:{"Accept":"application/json"}});
+        if(!res.ok)throw new Error("HTTP "+res.status);
+        const data=await res.json();
+        if(!data||!Array.isArray(data.claims)||!data.summary)throw new Error("ساختار پاسخ ناشناخته");
+        renderAll(data);
+        statusEl.textContent="منبع داده: API زنده ("+(base||location.origin)+") — "+fa(data.claims.length)+" ادعا";
+        toast("زنجیرهٔ شواهد از API به‌روز شد ✅");
+        return;
+      }catch(err){/* نشانی بعدی */}
+    }
+    if(offline)renderAll(offline);
+    statusEl.textContent="API در دسترس نیست؛ دادهٔ آفلاینِ جاسازی‌شده در داشبورد نمایش داده می‌شود.";
+  }
+  const initial=DATA.evidence_chain||null;
+  if(initial){
+    renderAll(initial);
+    statusEl.textContent="منبع داده: دادهٔ جاسازی‌شدهٔ داشبورد (آفلاین) — برای دادهٔ زنده دکمهٔ «دریافت از API» را بزنید";
+  }else{
+    $("#ev-claims").innerHTML='<div class="empty">دادهٔ زنجیرهٔ شواهد در این نسخهٔ داشبورد ساخته نشده است؛ build_app.py را دوباره اجرا کنید.</div>';
+  }
+  if(apiInput)apiInput.placeholder=/^https?:/.test(location.protocol)?location.origin:"http://127.0.0.1:8000";
+  const btn=$("#ev-refresh");
+  if(btn)btn.addEventListener("click",fetchChain);
+})();
 /* ═══════════ [V5.2] گزارش‌ساز راهبردی ═══════════ */
 (function(){
   $("#btn-report").addEventListener("click",()=>{
