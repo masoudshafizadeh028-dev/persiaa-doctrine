@@ -1,0 +1,4 @@
+# وابستگی‌های سرورلس Vercel برای API موتور دکترین
+# فقط اپ FastAPI؛ uvicorn روی Vercel لازم نیست (سرورلس خودش اپ ASGI را صدا می‌زند).
+# doctrine_engine.py، doctrine_data.json و doctrine_evidence.py فقط از کتابخانهٔ استاندارد پایتون استفاده می‌کنند.
+fastapi>=0.110,<1.0

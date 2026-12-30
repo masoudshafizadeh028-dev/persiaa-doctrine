@@ -12,3 +12,7 @@ node_modules/
 
 # بستهٔ ساخته‌شدهٔ Worker (با worker/bundle.py تولید می‌شود)
 worker/dist/
+# وضعیت محلی ابزارهای دیپلوی (Vercel CLI و wrangler) — هرگز کامیت نشود
+.vercel/
+.wrangler/
+worker/.wrangler/

@@ -1,0 +1,9 @@
+# پیکربندی wrangler برای Worker خواندنی «persiaa-doctrine-api»
+# بستهٔ دیپلوی را اول با `python3 worker/bundle.py` بساز (worker/dist/ در گیت نیست).
+# account_id اینجا نیست تا همین پرونده برای حساب outlook یا Mini Flute قابل استفاده باشد:
+#   CLOUDFLARE_ACCOUNT_ID=<account id> npx wrangler@latest deploy
+# راهنمای کامل: docs/WORKER_DEPLOY_OTHER_ACCOUNTS_FA.md
+name = "persiaa-doctrine-api"
+main = "dist/persiaa-doctrine-api.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true

@@ -3,7 +3,7 @@
 یک Worker سبک جاوااسکریپت روی Cloudflare Workers (پلن رایگان، بدون کارت بانکی) که
 فقط **مسیرهای خواندنی عمومی** API موتور دکترین را از عکس‌های JSON پیش‌تولیدشده سرو می‌کند.
 
-- نشانی در نظر گرفته‌شده: <https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev>؛ استقرار و آزمون زنده هنوز کامل نشده‌اند. Cloudflare برای Worker آزمایشی این حساب پاسخ ۴۰۳ با پیام محدودیت سرویس داد.
+- نشانی در نظر گرفته‌شده: <https://persiaa-doctrine-api.masoudshafizadeh1.workers.dev>؛ استقرار و آزمون زنده هنوز کامل نشده‌اند. `workers.dev` این حساب (Gmail) پاسخ ۴۰۳ با پیام محدودیت سرویس می‌دهد؛ جزئیات در بخش «وضعیت ۴۰۳» و مسیر جایگزین در [`docs/WORKER_DEPLOY_OTHER_ACCOUNTS_FA.md`](../docs/WORKER_DEPLOY_OTHER_ACCOUNTS_FA.md).
 - مسیرهای نوشتن (`POST`/`PUT`/...) و وب‌هوک ورودی `/api/webhooks/inbound` روی Worker **نیستند** و
   همان‌جا روی `doctrine_api.py` می‌مانند. Worker به هر متد غیرخواندنی پاسخ `405` با JSON فارسی می‌دهد.
 - Worker بی‌حالت و فقط‌خواندنی است؛ هیچ کلید API، راز یا کد پایتون روی آن نیست.
@@ -64,9 +64,41 @@ python3 worker/bundle.py                   # worker/dist/persiaa-doctrine-api.mj
 
 ## دیپلوی
 
-برای استقرار، Worker با متد «Script Upload» کلاودفلر (multipart با `metadata`) بارگذاری می‌شود؛
-`main_module` فایل بسته (`persiaa-doctrine-api.mjs`)، `compatibility_date` برابر `2026-12-01` و
-`workers_dev` باید فعال باشد. نام پیشنهادی Worker در حساب کلاودفلر `persiaa-doctrine-api` است.
+دو راه برای استقرار هست؛ هیچ‌کدام هنوز روی حسابی اجرا نشده است:
+
+- **wrangler (پیشنهادی برای حساب‌های دیگر):** از پوشهٔ `worker/` با پروندهٔ آمادهٔ `worker/wrangler.toml`
+  (`name = persiaa-doctrine-api`، `main = dist/persiaa-doctrine-api.mjs`، `compatibility_date = 2026-12-01`،
+  `workers_dev = true`). `account_id` در آن نیست و با `CLOUDFLARE_ACCOUNT_ID` داده می‌شود.
+  دستورها و آزمون دود: [`docs/WORKER_DEPLOY_OTHER_ACCOUNTS_FA.md`](../docs/WORKER_DEPLOY_OTHER_ACCOUNTS_FA.md).
+- **Script Upload مستقیم:** بارگذاری multipart با `metadata`؛ `main_module` فایل بسته
+  (`persiaa-doctrine-api.mjs`)، `compatibility_date` برابر `2026-12-01` و `workers_dev` باید فعال باشد.
+
+نام Worker در حساب کلاودفلر `persiaa-doctrine-api` است.
+
+## وضعیت ۴۰۳ (به‌روزرسانی ۳۰ دسامبر ۲۰۲۶)
+
+- `workers.dev` حساب Gmail (`97e7b227ac1d7343b620cfed609b07d9`، زیردامنهٔ `masoudshafizadeh1`) روی هر دو میزبان
+  `persiaa-doctrine-api.masoudshafizadeh1.workers.dev` و `pershiaa2.masoudshafizadeh1.workers.dev`
+  پاسخ **۴۰۳** با صفحهٔ «Website Access Blocked — Please enable cookies» و متن
+  «Cloudflare has restricted access to this website due to Terms of Service» می‌دهد.
+- از مسیر ثالث (`r.jina.ai`) هم همین پاسخ آمد؛ پس محدودیت جغرافیایی (ژاپن) نیست.
+- API خود حساب هنوز کار می‌کند (`workers_list` موفق)، ولی `GET /accounts/.../workers/scripts/persiaa-doctrine-api`
+  پاسخ **۴۰۴** داد (یعنی اسکریپت Worker جدید بارگذاری/ثبت نشده) و `/subscriptions` با توکن فعلی **۴۰۳** می‌دهد.
+  از این ماشین روشن نیست که محدودیت فقط روی `workers.dev` است یا کل حساب.
+- **آزمون خواندنی تازه:** محدودیت فقط روی `workers.dev` حساب Gmail است، نه کل Cloudflare:
+  `https://pershiaa-api.masoudshafizadeh1-60f.workers.dev/` و
+  `https://mjt-automation.masoudshafizadeh1-60f.workers.dev/` (حساب **outlook**، زیردامنهٔ
+  `masoudshafizadeh1-60f`) پاسخ **۲۰۰** می‌دهند؛ و
+  `https://narrative-research-studio.imaginary-opera.workers.dev/` (حساب **Mini Flute**، زیردامنهٔ
+  `mini-flute`) صفحهٔ چالش «Just a moment...» می‌دهد نه ۴۰۳ (یعنی در دسترس است و فقط چالش مرورگر دارد).
+- **مسیر عملی:** دیپلوی روی حساب outlook با زیردامنهٔ `masoudshafizadeh1-60f` (پیشنهاد؛ دو Worker سالم دارد)
+  یا Mini Flute. نشانی پیشنهادی: `https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev`.
+  دستورها: [`docs/WORKER_DEPLOY_OTHER_ACCOUNTS_FA.md`](../docs/WORKER_DEPLOY_OTHER_ACCOUNTS_FA.md).
+- **آنچه مسعود در داشبورد Cloudflare (حساب Gmail) ببیند:** در Workers & Pages آیا Worker ای به نام
+  `persiaa-doctrine-api` وجود دارد و هشدار/بنری روی صفحه هست؛ در Account Home → Notifications و ایمیل‌های
+  Cloudflare هشدار Abuse یا نقض Terms of Service؛ در Workers & Pages → Workers Subdomain آیا `workers.dev`
+  فعال است یا مسدود/تعلیق شده.
+- مسیر جایگزین بدون Cloudflare: [`docs/VERCEL_DEPLOY_FA.md`](../docs/VERCEL_DEPLOY_FA.md) (آماده، فعال‌نشده).
 
 ## آزمون‌ها
 
