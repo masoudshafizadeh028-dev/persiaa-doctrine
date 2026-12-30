@@ -547,6 +547,8 @@ footer{margin-top:24px;border-top:1px solid var(--border);padding-top:12px;color
 .ev-chip.warn{color:var(--warn);border-color:rgba(255,176,32,.4)}
 .ev-chip.bad{color:var(--danger);border-color:rgba(255,51,102,.4)}
 .ev-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.ev-file-warn{color:var(--warn);border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);
+  border-radius:10px;padding:8px 11px;line-height:1.9;font-size:.79rem}
 .ev-dot.fact{background:var(--ok)}.ev-dot.assessment{background:#38bdf8}
 .ev-dot.hypothesis{background:var(--warn)}.ev-dot.recommendation{background:var(--violet)}
 .ev-type{display:inline-block;border-radius:999px;padding:1px 11px;font-size:.71rem;
@@ -3049,8 +3051,16 @@ const PluginSystem = (function(){
     list.push("http://127.0.0.1:8000");
     return list;
   }
+  const FILE_ORIGIN_MSG="داشبورد به‌صورت فایل محلی (file://) باز شده است؛ مرورگر درخواست به API محلی را از file:// مسدود می‌کند (Origin: null). برای دادهٔ زنده داشبورد را از http://127.0.0.1:8000 — نشانی سرور API — باز کنید، یا از دادهٔ آفلاینِ جاسازی‌شده در داشبورد استفاده کنید.";
   async function fetchChain(){
     const offline=DATA.evidence_chain||null;
+    if(location.protocol==="file:"){
+      statusEl.classList.add("ev-file-warn");
+      statusEl.textContent=FILE_ORIGIN_MSG;
+      toast("داشبورد از file:// باز شده؛ دریافت از API ممکن نیست");
+      return;
+    }
+    statusEl.classList.remove("ev-file-warn");
     statusEl.textContent="در حال دریافت از API…";
     for(const base of apiCandidates()){
       try{
