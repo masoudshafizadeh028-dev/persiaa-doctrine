@@ -155,8 +155,10 @@ def test_evidence_chain_statuses_reflect_recorded_evidence(engine):
     assert summary["claims_needing_review"] == 1
     assert summary["verified_facts"] == 2
     assert summary["unverified_facts"] == 0
-    assert summary["sources_with_url"] == summary["total_sources"] - 1
-    assert summary["sources_with_quote"] == summary["total_sources"] - 1
+    # هر منبع ثبت‌شده باید URL و نقل‌قول داشته باشد؛ تنها منبع بی‌شاهد، صفحهٔ خالی ادعای ۵ است.
+    assert summary["total_sources"] == 16
+    assert summary["sources_with_url"] == summary["sources_with_quote"] == 15
+    assert [c["source_count"] for c in chain["claims"]] == [4, 3, 4, 4, 1]
     first = chain["claims"][0]
     assert first["type_label"] == "واقعیت مستند"
     assert first["verified_fact"] is True
@@ -243,3 +245,65 @@ def test_dashboard_embedded_chain_has_recorded_evidence():
     assert chain["summary"]["claims_documented"] == 4
     assert chain["claims"][0]["sources"][0]["url"].startswith("https://farsi.khamenei.ir/")
     assert chain["claims"][4]["needs_review"] is True
+
+
+# ── شاهدهای رسمی افزوده‌شده در ۳۰ دسامبر ۲۰۲۶ (شناسه‌های ۱۷۲۲۶، ۱۷۵۹۷، ۲۵۷۹۵، ۵۱۰۴۸) ──
+OFFICIAL_PAGES = ("17226", "17597", "25993", "25795", "51048")
+NEW_QUOTES = [
+    (1, "17226", "مردم‌سالاری دینی که ابتکار امام بزرگوار ماست، میتواند نسخه‌ای برای همه‌ی این کشورها باشد؛ هم مردم‌سالاری است، هم از متن دین برخاسته است."),
+    (1, "17597", "جمهوری اسلامی یعنی نظامی که در آن، مردم‌سالاری از اسلام گرفته شده است و با ارزشهای اسلامی همراه است."),
+    (1, "17597", "یک مسئله، مسئله‌ی رهبری است؛ چیزی که در دنیا معمول نیست، در جمهوری اسلامی هست. ولایت فقیهی که امام بزرگوار ما معنا کردند، تعریف کردند، مطرح کردند و بعد پیاده کردند و بعد خود آن بزرگوار مظهر تام و تمام و کاملش بود"),
+    (2, "25795", "نکته ‌ ی پنجم، مردم ‌ محوری است که در این سیاستها ملاحظه شده."),
+    (3, "17597", "حلقه‌ی اول، انقلاب اسلامی است، بعد تشکیل نظام اسلامی است، بعد تشکیل دولت اسلامی است، بعد تشکیل جامعه‌ی اسلامی است، بعد تشکیل امت اسلامی است؛ این یک زنجیره‌ی مستمری است که به هم مرتبط است."),
+    (3, "17597", "بعد از آنکه دولت اسلامی تشکیل شد، مسئولیت و تعهد این دولت اسلامی این است که جامعه‌ی اسلامی را تحقق ببخشد."),
+    (3, "17597", "دولت اسلامی، یعنی سازوکارها و نهادسازیهای لازم برای ایجاد آن جامعه‌ی اسلامی؛ اینها چرا، ممکن است کهنه شود."),
+    (3, "17597", "ممکن است اقتضائات در دنیا جوری بشود که این سازوکار، این هندسه‌ی نظام، کامل نباشد، مطلوب نباشد، لازم باشد عوض شود؛ هیچ اشکال ندارد."),
+    (4, "51048", "امروز جنگهای دنیا جنگهای ترکیبی است. میدانید؛ جنگ سخت و جنگ نرم و جنگ فکری و جنگ فرهنگی و جنگ با سلاحهای گوناگون و جنگ شناختی و امثال اینها با همدیگر مایه‌ی تهاجم به یک ملّت یا یک کشور است."),
+    (4, "51048", "یا طرّاحی بازی‌های پیچیده‌ی جنگ ترکیبی."),
+    (4, "51048", "بازی‌های جنگ بایستی بتواند همه‌ی این لایه‌ها را با شیوه‌های نو، با شیوه‌های روزآمد، ان‌شاء‌الله تأمین کند."),
+    (4, "51048", "هوشمندسازی در آموزشها و در ابزارهای نظامی"),
+]
+
+
+def test_official_quotes_are_recorded_with_page_ids():
+    data = _evidence_data()
+    by_index = {c["index"]: c for c in data["claims"]}
+    for idx, page, needle in NEW_QUOTES:
+        quotes = [e["quote"] for e in by_index[idx]["evidence"]]
+        assert any(needle in q for q in quotes), (idx, page, needle)
+    all_quotes = [e for c in data["claims"] for e in c["evidence"]]
+    assert len(all_quotes) == 15
+    for entry in all_quotes:
+        assert any(pid in entry["url"] for pid in OFFICIAL_PAGES), entry["url"]
+        assert "khamenei.ir" in entry["url"]
+        assert entry["access_time"] == "2026-12-30"
+        assert 0 < entry["confidence"] <= 1
+    # هر نقل‌قول شناسهٔ یکتای ev-<ادعا>-<شماره> دارد و در زنجیره هم دیده می‌شود.
+    ids = [e.get("id") for e in all_quotes]
+    assert len(set(ids)) == 15 and all(ids)
+    assert ids[0] == "ev-1-1" and "ev-2-3" in ids and "ev-4-4" in ids
+    # صفحهٔ ۲۵۷۹۵ منبع تازهٔ ادعای ۲ است و تنها جایی است که «مردم‌محوری» در آن آمده.
+    c2 = by_index[2]["evidence"]
+    assert sum("25795" in e["url"] for e in c2) == 1
+
+
+def test_new_evidence_reaches_snapshot_and_dashboard():
+    # موتور تازه (نه fixture مشترک) چون تست رد شاهد ناقص دفتر ادعای ۵ را در fixture عوض می‌کند.
+    fresh = de.DoctrineEngine()
+    chain = build_evidence_chain(_engine_claims(fresh))
+    # منبع خالی ادعای ۵ (بی‌نقل‌قول) هم در فهرست می‌آید؛ نقل‌قول‌های واقعی ۱۵ تاست.
+    quotes = [s["quote"] for c in chain["claims"] for s in c["sources"] if s["quote"]]
+    assert len(quotes) == 15
+    assert any("مردم‌سالاری دینی که ابتکار" in q for q in quotes)
+    ids = [s["id"] for c in chain["claims"] for s in c["sources"] if s["quote"]]
+    assert len(set(ids)) == 15 and all(i.startswith("ev-") for i in ids)
+    assert any("نکته ‌ ی پنجم، مردم ‌ محوری" in q for q in quotes)
+    # ادعاهای seed و وضعیت‌ها دست‌نخورده مانده‌اند.
+    assert [c["status"] for c in chain["claims"]] == EXPECTED_STATUS
+    snap = os.path.join(_ROOT, "worker", "data", "evidence-chain.json")
+    with open(snap, encoding="utf-8") as fh:
+        raw = fh.read()
+    assert "25795" in raw and "51048" in raw
+    with open(_DASHBOARD, encoding="utf-8") as fh:
+        dash = fh.read()
+    assert "مردم‌سالاری دینی که ابتکار" in dash

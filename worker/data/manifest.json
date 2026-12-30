@@ -1,6 +1,6 @@
 {
   "schema": "persiaa.doctrine_worker_snapshot/v1",
-  "generated_at": "2026-12-30T15:56:13Z",
+  "generated_at": "2026-12-30T17:43:54Z",
   "source": "doctrine_api.dispatch (GET)",
   "read_only": true,
   "routes": [
@@ -125,8 +125,8 @@
       "bytes": 1676
     },
     "evidence-chain.json": {
-      "sha256": "1f9c27e481909848dd0c740a7918b2b6888068b7f908791d1b317beb08f7103f",
-      "bytes": 18346
+      "sha256": "21f5133ca65a3aea6fd6a3fa9c5b73d8112b8b646e7e5c601709a5133f1aec5c",
+      "bytes": 25737
     },
     "patterns.json": {
       "sha256": "69d62d2e78dc7319e2bf7ab4cb871b07a925b97a08e511ba1dc538137d8897dd",
@@ -161,7 +161,7 @@
       "bytes": 8236
     },
     "system.json": {
-      "sha256": "e9728cc5f8acc062cdf432ed1aa14e5d0ba70fdd6f669d35058f3c191deaf29d",
+      "sha256": "ea21745f8ad1be0432338ca0017f18b361d5d91fb4fcc9190741defbe156500b",
       "bytes": 3464
     }
   }

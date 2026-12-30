@@ -1,9 +1,9 @@
 # 🏛️ موتور دکترین — منظومه فکری و دکترین راهبردی
 
-> **نسخه ۶.۲.۰** — سامانه تحلیلی چندلایه با معماری پلاگین قابل توسعه · کارخانه نرم‌افزاری (تست property + ناوردایی)
+> **نسخه ۶.۳.۰** — سامانه تحلیلی چندلایه با معماری پلاگین قابل توسعه · کارخانه نرم‌افزاری (تست property + ناوردایی)
 
 [![tests](https://img.shields.io/badge/selftest-51%2F51-brightgreen)]()
-[![property-tests](https://img.shields.io/badge/tests-87%20pytest%20%2B%20node-green)]()
+[![tests](https://img.shields.io/badge/tests-129%20pytest%20%2B%204%20node-green)]()
 [![CI](https://img.shields.io/badge/CI-flake8%20%2B%20pytest%20%2B%20selftest-blue)]() [![python](https://img.shields.io/badge/python-3.10%2B-blue)]() [![license](https://img.shields.io/badge/license-MIT-lightgrey)]()
 
 ## 📦 چه چیزی در این مخزن است؟
@@ -17,7 +17,7 @@
 | `ocr_pipeline.py` | خط لوله OCR فارسی PDF (tesseract fas+eng + لایه متنی NFKC) |
 | `pdf_texts.json` | پایگاه متن استخراج‌شده ۸ سند (۱۱۴ صفحه) |
 | `doctrine_data.json` | داده‌های seed موتور (اسناد/درخت/گراف) — تفکیک داده از کد [v6.2] |
-| `tests/` | تست‌های property (hypothesis) + ناوردایی + تست node — ۸۷+۶ | [v6.2] |
+| `tests/` | تست‌های property (hypothesis) + ناوردایی + تست node — ۱۲۹ pytest + ۴ node | [v6.3] |
 | `Makefile` | درگاه‌های یک‌فرمانی: `make verify` / `make test` / `make release` | [v6.2] |
 | `COMPLAINTS.md` | گزارش شکایت عامل‌ها + شاخص بدهی ماژول‌ها | [v6.2] |
 | `CHANGELOG.md` | سیر نسخه‌ها و باگ‌ها (B1–B13) | [v6.2] |
