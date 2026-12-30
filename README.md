@@ -83,6 +83,55 @@ curl https://persiaa-doctrine-api.masoudshafizadeh1-60f.workers.dev/api/evidence
 داشبورد یکپارچه روی GitHub Pages مخزن `PerShiaA` در نشانی <https://pershiaa.qd.je/doctrine/> منتشر شده است؛ دامنه‌ای که در ایران باز می‌شود. کنارش `doctrine/data/evidence-chain.json` (کپی `worker/data/evidence-chain.json`) قرار دارد: دکمهٔ «دریافت از API» اول Worker را با مهلت ۴ ثانیه صدا می‌زند و اگر در دسترس نبود (workers.dev فیلتر)، همان فایل ثابت هم‌مبدأ را می‌خواند و وضعیت «نسخهٔ ثابت همین میزبان» را نشان می‌دهد. دادهٔ اصلی هم در خود HTML جاسازی شده، پس صفحه بدون هیچ درخواست شبکه‌ای کار می‌کند. برای به‌روزرسانی: `python3 build_app.py`، سپس کپی `doctrine_app.html` به `doctrine/index.html` و `worker/data/evidence-chain.json` به `doctrine/data/evidence-chain.json` در مخزن `PerShiaA`.
 
 یادداشت انتشار: Pages خود این مخزن هم با بیلد legacy روی `main` فعال است و `doctrine_app.html` از <https://masoudshafizadeh028-dev.github.io/persiaa-doctrine/doctrine_app.html> در دسترس است. پاسخ‌های Worker با سرصفحهٔ `Cache-Control: public, max-age=60` سرو می‌شوند؛ بنابراین تا حدود یک دقیقه پس از هر دیپلوی تازه، لبهٔ کلادفلر ممکن است نسخهٔ قبلی را برگرداند و بعد از آن پاسخ تازه دیده می‌شود. برای بازسازی بسته پس از تغییر `worker/data/`، اول `python3 worker/build_snapshot.py` و بعد `python3 worker/bundle.py` را از خود `main` اجرا کنید تا شمار اسناد و `generated` بسته با اسنپ‌شات یکی باشد.
+## 🧾 افزودن یک ادعای تازه با شاهد رسمی
+
+دفتر شاهد در `evidence/seed_claims_evidence.json` است و موتور هنگام seed آن را با شمارهٔ ادعا (`index`) و اثرانگشت SHA-256 متن ادعا (`statement_sha256`) تطبیق می‌دهد؛ اگر متن ادعا با فایل یکی نباشد، شاهد کنار گذاشته می‌شود. رکورد فقط وقتی پذیرفته می‌شود که هم `url` و هم `quote` داشته باشد؛ شاهد ناقص ثبت نمی‌شود و ادعا «نیازمند بازبینی» می‌ماند. متن ادعا، برچسب اطمینان و نوع ادعا با افزودن شاهد تغییر نمی‌کند.
+
+۱) ادعا را در `_seed_core_claims` در `doctrine_engine.py` اضافه کن (شماره‌اش `index` می‌شود؛ فعلاً ۵ ادعا داری، پس ادعای تازه `index: 6` است).
+۲) اثرانگشت متن ادعا را حساب کن:
+
+```bash
+python3 -c "import hashlib; print(hashlib.sha256('متن دقیق ادعا'.strip().encode()).hexdigest())"
+```
+
+۳) صفحهٔ رسمی را باز کن و نقل‌قول را کلمه‌به‌کلمه، با همان فاصله‌ها و نیم‌فاصله‌های صفحه، در فایل ثبت کن. نمونهٔ واقعی از ادعای ۱ (رکورد `ev-1-2`):
+
+```json
+{
+  "index": 1,
+  "statement": "نظام سیاسی ایران بر محور ولایت فقیه و مردم‌سالاری دینی استوار است",
+  "statement_sha256": "bf886a1d9be89d5b774a05329fdce78e8a97a4e400b9990a0cae66478ea1411d",
+  "status": "documented",
+  "evidence": [
+    {
+      "id": "ev-1-2",
+      "source": "KHAMENEI.IR — بیانات در دیدار اعضای مجلس خبرگان رهبری، ۱۳۹۰/۰۶/۱۷",
+      "url": "https://farsi.khamenei.ir/speech-content?id=17226",
+      "quote": "مردم‌سالاری دینی که ابتکار امام بزرگوار ماست، میتواند نسخه‌ای برای همه‌ی این کشورها باشد؛ هم مردم‌سالاری است، هم از متن دین برخاسته است.",
+      "access_time": "2026-12-30",
+      "confidence": 0.8,
+      "note": "نقل‌قول مستقیم از متن صفحه."
+    }
+  ]
+}
+```
+
+- `id` شناسهٔ یکتای نقل‌قول است با الگوی `ev-<شمارهٔ ادعا>-<شمارهٔ نقل‌قول>` (مثل `ev-6-1`).
+- `page` جداگانه در فایل نیست: از پارامتر `id` نشانی صفحه گرفته می‌شود (`…?id=17226` ← صفحهٔ ۱۷۲۲۶) و شمارندهٔ «صفحهٔ مستقل» از همان‌جا می‌آید. اگر نشانی پارامتر `id` نداشت، خود نشانی ملاک است.
+- `access_time` تاریخ دسترسی به صفحه است (میلادی، `YYYY-MM-DD`).
+- `confidence` بین ۰ و ۱؛ عدد را از پیش تعیین نکن، بازتاب اطمینان به تطبیق نقل‌قول است.
+- اگر برای ادعایی شاهد پیدا نشد، `status` را `needs_review` و `evidence` را خالی بگذار (مثل ادعای ۵)؛ ادعا را با ادعای دیگری جایگزین نکن.
+- `status` فقط `documented` یا `needs_review` است؛ شاهد بدون URL و نقل‌قول هر دو، ادعا را مستند نمی‌کند.
+
+۴) اسنپ‌شات، بسته و داشبورد را از نو بساز و تست کن:
+
+```bash
+python3 worker/build_snapshot.py && python3 worker/bundle.py && python3 build_app.py
+python3 -m pytest -q && python3 doctrine_engine.py --selftest && python3 worker/build_snapshot.py --check
+```
+
+۵) نتیجه را در تب «زنجیرهٔ شواهد» ببین: هر کارت شمارندهٔ نقل‌قول، صفحهٔ مستقل و رکورد منبع، نوار وضعیت، شناسهٔ `ev` و پیوند صفحه را نشان می‌دهد. برای انتشار زنده، `worker/dist/persiaa-doctrine-api.mjs` را روی Worker ببر و `doctrine_app.html` و `worker/data/evidence-chain.json` را در مخزن `PerShiaA` زیر `doctrine/` به‌روز کن.
+
 ## 🔁 وب‌هوک ورودی و خروجی
 
 `POST /api/webhooks/inbound` یک رویداد یا متن را می‌گیرد، آن را با ارزیابی `INTEL` تحلیل می‌کند و نتیجه را همان‌جا برمی‌گرداند. شکل‌های ورودی پشتیبانی‌شده:
