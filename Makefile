@@ -22,6 +22,7 @@ test: $(ENGINE) $(DATA) ## تست‌های property و ناوردایی (pytest 
 
 node-test: $(DASH) ## تست property سمت JS (store در opaque origin)
 	node tests/test_store_js.mjs
+	node tests/test_evidence_file_origin.mjs
 
 dashboard: $(ENGINE) $(DATA) build_app.py ## بازساخت داشبورد خودکفا
 	$(PY) build_app.py

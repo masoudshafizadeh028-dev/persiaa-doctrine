@@ -5,6 +5,8 @@ import importlib.util
 import json
 import os
 import re
+import shutil
+import subprocess
 import threading
 import urllib.error
 import urllib.request
@@ -306,3 +308,28 @@ def test_dashboard_embedded_chain_matches_engine(engine):
     for text in ("زنجیرهٔ شواهد", "منبع و نقل‌قول", "ادعای اتمی", "رابطهٔ شاهد",
                  "ارزیابی و فرضیهٔ رقیب", "اقدام پیشنهادی", "نیازمند بازبینی"):
         assert text in html, text
+
+
+def test_dashboard_has_file_origin_guard():
+    """رفع P2: در file:// دکمهٔ «دریافت از API» نباید بی‌صدا شکست بخورد."""
+    html = _dashboard_html()
+    assert 'location.protocol==="file:"' in html
+    assert "const FILE_ORIGIN_MSG=" in html
+    assert "مرورگر درخواست به API محلی را از file:// مسدود می‌کند" in html
+    assert "http://127.0.0.1:8000 — نشانی سرور API —" in html
+    assert ".ev-file-warn{" in html
+    # نگهبان پیش از حلقهٔ fetch و پیش از هر بازگشت بی‌صدا به دادهٔ تعبیه‌شده باشد
+    guard = html.index('location.protocol==="file:"')
+    assert guard < html.index("const res=await fetch(base+")
+    assert guard < html.index("if(offline)renderAll(offline)")
+
+
+def test_dashboard_file_origin_behaviour_node():
+    """تست node: در file:// هیچ fetchی صادر نمی‌شود و پیام فارسی دیده می‌شود."""
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node نصب نیست")
+    script = os.path.join(_ROOT, "tests", "test_evidence_file_origin.mjs")
+    assert os.path.exists(script), "تست node پیدا نشد"
+    proc = subprocess.run([node, script], capture_output=True, text=True, timeout=120)
+    assert proc.returncode == 0, proc.stdout + "\n" + proc.stderr
